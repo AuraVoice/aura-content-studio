@@ -54,3 +54,12 @@ Run all four before handing off changes. Do not run `npm run dev` without asking
 - Preserve locked prompt attributes when an instruction asks for one change.
 - Keep dependencies and architecture lightweight.
 - Do not push to GitHub without explicit approval.
+
+## tej-core harness
+
+`CLAUDE.md` is the router: read it first, then the `.context/1-docs/ARCH-*.md` doc for every
+path you touch and every file in `.claude/rules/`. `video-studio/` is the live subsystem; the
+Next.js app is dormant (docs in `.context/1-docs/dormant/`). Plans and bug fixes follow the
+tej-core `feature` and `bugfix` skills: spec in `.context/2-specs/`, stop for approval before
+code, design for the whole class including where a fix must not fire, and call something fixed
+only when the symptom is observed gone.

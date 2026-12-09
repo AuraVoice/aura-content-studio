@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "repos": ["C:/Users/varun/MobileApps/aura-content-studio", "C:/Users/varun/MobileApps/Aura", "C:/Users/varun/MobileApps/Aura-Desktop", "C:/Users/varun/MobileApps/Aura-Web"],
+  "never_touch": [],
+  "source_extensions": "ts|tsx|js|mjs|py|sql|html|css",
+  "fastfail_path_regex": "",
+  "forbid_project_memory": false
+}

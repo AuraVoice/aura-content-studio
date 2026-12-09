@@ -65,3 +65,45 @@ Always read DESIGN.md before making visual or UI decisions.
 All font choices, colors, spacing, and aesthetic direction are defined there.
 Do not deviate without explicit user approval.
 In QA mode, flag any code that does not match DESIGN.md.
+
+## tej-core router
+
+This section only routes; detail lives in `.claude/rules/` and `.context/1-docs/`. The live part
+of this repo is `video-studio/`. The Next.js campaign app (`src/`, `supabase/`, `workflows/`) is
+dormant since the daily cron was removed (9e3f476): keep it, do not extend it unless asked.
+
+| Repo | Path | Role |
+|---|---|---|
+| aura-content-studio (this) | `C:/Users/varun/MobileApps/aura-content-studio` | Live: video-studio. Remote `AuraVoice/aura-content-studio` |
+| Aura (mobile) | `C:/Users/varun/MobileApps/Aura` | What phone videos film; read its code only to know what is real |
+| Aura Desktop | `C:/Users/varun/MobileApps/Aura-Desktop` | What desktop videos film |
+| Aura Web | `C:/Users/varun/MobileApps/Aura-Web` | Marketing site, URLs on end cards |
+
+### STOP: before planning or editing any file, read its ARCH doc (`.context/1-docs/`)
+
+| Paths | Read first |
+|---|---|
+| `video-studio/` | `ARCH-video-studio.md` (primary) |
+| `src/app/api/research/`, `src/app/api/cron/`, `workflows/`, `src/lib/workflow/`, `src/lib/agents/`, `src/lib/ai/`, `src/lib/search/` | `dormant/ARCH-research-workflow.md` |
+| `src/app/api/telegram/`, `src/lib/telegram/`, `src/app/api/uploads/`, `src/app/api/media/`, `src/lib/upload-intent.ts` | `dormant/ARCH-telegram-and-uploads.md` |
+| `src/proxy.ts`, `src/lib/auth*.ts`, `src/app/api/auth/`, `src/app/api/chat/`, `src/app/dashboard/`, `src/app/login/`, `src/components/` | `dormant/ARCH-dashboard-auth.md` |
+| `src/lib/repository.ts`, `src/lib/supabase.ts`, `supabase/` | `dormant/ARCH-data.md` |
+
+Always-on rules: `.claude/rules/` (`architecture-invariants.md` hard constraints,
+`project-workflow.md` suites, evidence sources, release steps).
+
+### Core micro-invariants
+- Done means the symptom is observed gone on the real surface; otherwise say "unverified". For a
+  video that means rendered and looked at, not "check passed".
+- Real app only in every frame; every pixel edit logged in the video README and `video.json`.
+- Trace the path, never trust a comment. Failures keep their cause.
+
+### tej-core skills
+| Skill | Does |
+|---|---|
+| `/tej-core:feature` | ARCH read, `SPEC-<slug>.md`, approval stop, build, evaluator loop, compound |
+| `/tej-core:bugfix` | Taxonomy incl. must-not-fire cases, explain first, root-cause fix, evaluator, compound |
+| `/tej-core:search` | Read-only call graph + latency/resilience audit to `.context/4-scratchpad/` |
+| `/tej-core:pr` | Evaluator + duplication review, commit hygiene, PR draft to scratchpad |
+| `/tej-core:release` | Multi-repo preflight scorecard; asks before any build, tag, push or deploy |
+| `/tej-core:compound` | Updates ARCH docs, rules, in-flight audit, archives specs |
