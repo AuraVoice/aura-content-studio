@@ -51,3 +51,37 @@ index.html (1920x1080)  ----mounts---->  compositions/phone.html   <----mounts--
   `#1ec8b0`, dark teal `#148474` (use `#0e6e61` for small text on mint to pass 4.5:1), amber `#e8a020`.
 - Every reading size is at least 28 px at 1080p. Headlines 5 words or fewer.
 - Ground: `#f5f8f7` with soft teal (top left) and amber (bottom right) haze. Not pure white.
+
+## Review after render
+
+Borrowed from a 2.5D animation course's review loop: never rewatch a full export ten times, make
+the frames come to you, and let someone who did not build the video judge it.
+
+1. `python video-studio/tools/studio.py review <slug>`. Per video format it prints the export's size,
+   fps and duration against `video.json` (a format may set its own `duration_s` for a cut-down
+   edit) and exits 1 on a mismatch. It writes `.snapshots/review/<format>/contact.png`, one frame
+   per second stamped with the second, and `phone.png`, one frame every 3 s at 360 px wide: how the
+   film reads on a phone in a feed.
+2. Critic pass. Hand a fresh agent the two sheets and the README beat table, nothing else:
+   "You did not make this. Check every beat against the table: is the real screen readable at phone
+   size, is any caption cut off, cramped or outside the safe area, does any shot hold over 3 s
+   without a new idea, is there leftover old brand text, ghosting, or a claim the app does not make?
+   List every problem with its second. Pick the 3 worst."
+3. Write each fix with four fields, so the edit cannot wander:
+
+   ```
+   WHERE    vertical, 12.0-14.5 s (frames 360-435), compositions/phone.html punch 3
+   PROBLEM  Writing Tools result is 22 px tall on the phone sheet, unreadable
+   CHANGE   only the punch scale, 1.35 -> 1.6, same transform origin
+   KEEP     headline timing, the cut at frame 435, every other beat
+   ```
+
+4. Fix in this order: anything wrong or missing, then readability, then timing, then detail.
+   Recheck only the fixed seconds with `snapshot --at`, re-render, run `review` again.
+5. Count it in the video README:
+
+   | Pass | Sheets | Critic listed | Fixed | Rejected (why) | Owner found, critic missed |
+   |---|---|---|---|---|---|
+
+   Kill date for the critic step: 2027-01-15. If by then it has caught nothing the owner did not
+   spot first, drop it and keep only the sheets.

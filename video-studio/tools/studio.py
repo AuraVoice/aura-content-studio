@@ -11,6 +11,7 @@ HyperFrames CLI against it.
   python video-studio/tools/studio.py snapshot <slug> --format F --at 0,2.5,6
   python video-studio/tools/studio.py preview <slug> --format F
   python video-studio/tools/studio.py render <slug> [--format F] [--silent]
+  python video-studio/tools/studio.py review <slug> [--format F]  # contact + phone sheets, export check
   python video-studio/tools/studio.py catalog                   # regenerate CATALOG.md
 
 F is one of the formats declared in video.json (landscape, vertical, feature-graphic) or "all".
@@ -25,6 +26,7 @@ import subprocess
 import sys
 import time
 from datetime import date
+from fractions import Fraction
 from pathlib import Path
 
 STUDIO = Path(__file__).resolve().parent.parent
@@ -232,6 +234,92 @@ def cmd_render(a):
     print("studio: done. Update video.json deliverables/status, then `studio.py catalog`.")
 
 
+def ffmpeg_tool(name: str) -> str:
+    path = shutil.which(name)
+    if not path:
+        die(f"{name} not on PATH; install ffmpeg")
+    return str(path)
+
+
+def probe(mp4: Path) -> tuple[int, int, Fraction, float]:
+    """Width, height, frame rate and duration of a rendered MP4, read with ffprobe."""
+    out = subprocess.run(
+        [ffmpeg_tool("ffprobe"), "-v", "error",
+         "-select_streams", "v:0", "-show_entries", "stream=width,height,avg_frame_rate:format=duration",
+         "-of", "json", str(mp4)], capture_output=True, text=True)
+    if out.returncode:
+        die(f"ffprobe failed on {mp4} ({out.returncode}): {out.stderr.strip()}")
+    info = json.loads(out.stdout)
+    if not info.get("streams"):
+        die(f"{mp4} has no video stream")
+    s = info["streams"][0]
+    return s["width"], s["height"], Fraction(s["avg_frame_rate"]), float(info["format"]["duration"])
+
+
+def sampled_count(fmt: str, mp4: Path, every_s: int) -> int:
+    """How many frames ffmpeg's fps=1/every_s filter really emits for this file. Counted, not
+    predicted: its rounding at the end of the stream does not follow the duration or nb_frames."""
+    out = subprocess.run([ffmpeg_tool("ffmpeg"), "-v", "error", "-i", str(mp4), "-an", "-vf", f"fps=1/{every_s}",
+                          "-f", "framemd5", "-"], capture_output=True, text=True)
+    if out.returncode:
+        die(f"{fmt}: ffmpeg failed counting frames ({out.returncode}): {out.stderr.strip()}")
+    return sum(1 for line in out.stdout.splitlines() if line and not line.startswith("#"))
+
+
+def sheet(fmt: str, mp4: Path, png: Path, every_s: int, width: int, cols: int) -> None:
+    """Tile one frame every `every_s` seconds, each stamped with its second, into one image.
+    Runs from STUDIO so the font path has no drive colon (a colon breaks the filter syntax)."""
+    tiles = sampled_count(fmt, mp4, every_s)
+    rows = -(-tiles // cols)
+    font = (SHARED / "fonts" / "GeistMono-Medium.ttf").relative_to(STUDIO).as_posix()
+    size = max(14, width // 12)
+    vf = (f"fps=1/{every_s},scale={width}:-2,"
+          f"drawtext=fontfile={font}:text='%{{eif\\:t\\:d}} s':x=6:y=6:fontsize={size}:"
+          f"fontcolor=white:box=1:boxcolor=black@0.6:boxborderw=4,"
+          f"tile={cols}x{rows}:padding=4:color=0x333333")
+    code = subprocess.call([ffmpeg_tool("ffmpeg"), "-v", "error", "-y",
+                            "-i", str(mp4), "-vf", vf, "-frames:v", "1", "-update", "1", str(png)], cwd=STUDIO)
+    if code:
+        die(f"{fmt}: ffmpeg failed making {png.name} ({code})")
+
+
+def cmd_review(a):
+    """Contact sheet (1 frame/s) and phone sheet (1 frame/3 s at 360 px) per rendered video format,
+    plus an export check of size, fps and duration against video.json. Exit 1 on any mismatch."""
+    vdir, meta = load_video(a.slug)
+    fps_want = Fraction(CONFIG["fps"])
+    failed = False
+    for f in pick_formats(meta, a.format):
+        spec = meta["formats"][f]
+        if spec.get("kind") == "still":
+            print(f"studio: {f}: still, skipped (render checks its size)")
+            continue
+        mp4 = vdir / "renders" / spec["output"]
+        if not mp4.exists():
+            print(f"studio: {f}: not rendered ({mp4.relative_to(vdir)} missing)")
+            failed = failed or a.format == f
+            continue
+        w, h, fps, dur = probe(mp4)
+        problems = []
+        if [w, h] != list(spec["size"]):
+            problems.append(f"size {w}x{h}, expected {spec['size'][0]}x{spec['size'][1]}")
+        if fps != fps_want:
+            problems.append(f"fps {fps}, expected {fps_want}")
+        want_s = float(spec.get("duration_s", meta["duration_s"]))  # a cut-down format may set its own
+        if abs(dur - want_s) > 1 / CONFIG["fps"]:
+            problems.append(f"duration {dur:.2f} s, expected {want_s} s")
+        out = vdir / ".snapshots" / "review" / f
+        out.mkdir(parents=True, exist_ok=True)
+        sheet(f, mp4, out / "contact.png", every_s=1, width=240, cols=8)
+        sheet(f, mp4, out / "phone.png", every_s=3, width=360, cols=6)
+        state = "EXPORT MISMATCH: " + "; ".join(problems) if problems else "export ok"
+        print(f"studio: {f}: {w}x{h} {fps} fps {dur:.2f} s, {state}")
+        print(f"studio:   {(out / 'contact.png').relative_to(STUDIO.parent)}")
+        print(f"studio:   {(out / 'phone.png').relative_to(STUDIO.parent)}")
+        failed = failed or bool(problems)
+    sys.exit(1 if failed else 0)
+
+
 def cmd_catalog(_args):  # noqa: ARG001
     rows = []
     for slug in list_slugs():
@@ -262,6 +350,7 @@ def main():
     p = sub.add_parser("render"); p.add_argument("slug"); p.add_argument("--format")
     p.add_argument("--silent", action="store_true", help="render without music when the track is absent")
     p.set_defaults(fn=cmd_render)
+    p = sub.add_parser("review"); p.add_argument("slug"); p.add_argument("--format"); p.set_defaults(fn=cmd_review)
     p = sub.add_parser("catalog"); p.set_defaults(fn=cmd_catalog)
     a = ap.parse_args()
     a.fn(a)

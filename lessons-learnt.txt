@@ -69,3 +69,15 @@ Problem: Erasing and redrawing text in real screen recordings left descender stu
 Issue: The search boxes stopped at the baseline, light glyphs fell under the ink threshold, and the voice transcript moved between frames, so a box measured on one frame missed others.
 Solution: Include descenders, erase past the old text's right edge, take the union of text rows across every frame, cache one patch per layout state and fail the recipe if any frame matches no state.
 Justification: The recipe now refuses to produce a clip where old text could leak, and every rule is listed in video-studio/docs/pixel-patching.md.
+
+2026-11-23
+Problem: Contact sheets of adb screen recordings showed timestamps about 7 seconds off from where the frames really were, so cut points picked from them landed on the wrong moments.
+Issue: screenrecord writes variable frame rate video that only emits frames when the screen changes; ffmpeg's fps filter on its own relabels the resampled frames, so the drawtext pts no longer matched the source time. A fast -ss before -i also snaps to a keyframe.
+Solution: Build sheets with fps=N followed by trim=start=A:end=B (which keeps source pts) and confirm key moments with an accurate seek (-ss after -i) on single frames before cutting.
+Justification: Every cut in recipes/prepare.py for 2026-11-23-buddy-keyboard was checked against exact frames, and the prepared clips' own sheets show each action landing where intended.
+
+2026-12-08
+Problem: The new `studio.py review` contact sheet came out with an empty last row, even after switching from the container duration to the video stream's frame count.
+Issue: ffmpeg's fps filter decides at the end of the stream whether to emit a last sampled frame, and that choice does not follow the duration (40.17 s, which includes trailing audio) or nb_frames (1205): fps=1 emitted 40 frames, fps=1/3 emitted 14. Any prediction was off by one for one of the two sheets.
+Solution: Count instead of predict: `sampled_count` runs the same fps filter to framemd5 and counts the frames, then the tile grid uses that count.
+Justification: The grid now matches what ffmpeg draws for every duration, at the cost of one extra decode pass (review stays about 9 s for a 40 s video in two formats).

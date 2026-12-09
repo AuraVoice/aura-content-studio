@@ -43,7 +43,9 @@ README "Pixel edits" table and `video.json` `pixel_edits`. Verify each patched f
 
 ## 4. Beat table, then build
 
-Write the beat table in the video's README (time, real screen, caption of 5 words or fewer). Hook
+Write the beat table in the video's README (time and global frame at 30 fps, real screen, caption
+of 5 words or fewer, music cue on the same frame). Frames make every later fix a number nobody can
+misread ("move the cut to frame 412"). Hook
 in the first 1.5 s with real UI, one benefit per beat, end card held 2 s or more with the URL.
 If a human is driving the session, show the beat table and wait for approval before building.
 
@@ -70,7 +72,18 @@ python video-studio/tools/studio.py render <slug>
 python video-studio/tools/studio.py catalog
 ```
 
-Then sample the rendered MP4s (ffmpeg contact sheet at 1 fps) and look. Update `video.json`
+Then run the review loop in `docs/scene-authoring.md` (Review after render):
+
+```powershell
+python video-studio/tools/studio.py review <slug>
+```
+
+It checks each export's size, fps and duration against `video.json` (exit 1 on a mismatch) and
+writes `.snapshots/review/<format>/contact.png` (1 frame/s) and `phone.png` (1 frame/3 s at 360 px).
+Look at both, then run the critic pass: a fresh agent that did not build the video gets only the
+sheets and the README beat table, lists every problem with a timestamp, and the 3 worst are fixed,
+each written as WHERE / PROBLEM / CHANGE / KEEP. Recheck the fixed seconds with `snapshot --at`,
+re-render, review again. Record each pass in the README "Review passes" table. Update `video.json`
 (`status`, `deliverables`, `open_items`) and the README. Deliver to the user with exact paths.
 Commit only when asked; renders go through Git LFS, music never goes to git.
 

@@ -36,7 +36,7 @@ video-studio/
   CATALOG.md                    generated list of every video (studio.py catalog), never hand-edited
   studio.json                   pinned HyperFrames version, format sizes, safe areas, type floor
   tools/
-    studio.py                   the only entry point: new, prepare, check, snapshot, preview, render, catalog
+    studio.py                   the only entry point: new, prepare, check, snapshot, preview, render, review, catalog
     patchlib.py                 erase-and-redraw text in real screenshots and recordings
   shared/
     fonts/                      Aura's fonts (Outfit, Plus Jakarta Sans, Geist Mono, JetBrains Mono) + OFL texts
@@ -88,6 +88,7 @@ python video-studio/tools/studio.py prepare  2026-12-03-reels-memory
 python video-studio/tools/studio.py preview  2026-12-03-reels-memory --format vertical
 python video-studio/tools/studio.py snapshot 2026-12-03-reels-memory --format landscape --at 0,2.5,6,10
 python video-studio/tools/studio.py render   2026-12-03-reels-memory
+python video-studio/tools/studio.py review   2026-12-03-reels-memory   # contact + phone sheets, export check
 python video-studio/tools/studio.py catalog
 ```
 
