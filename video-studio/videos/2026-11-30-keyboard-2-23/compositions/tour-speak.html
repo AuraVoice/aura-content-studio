@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0c10; }
+    #ts-cam { position: absolute; left: 0; top: 0; width: 576px; height: 1296px; transform-origin: 0 0; }
+    #ts-cam video, #ts-cam img { position: absolute; left: 0; top: 0; width: 576px; height: 1296px; }
+    #ts-loop { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="tour-speak" data-layout-allow-overflow>
+    <div id="ts-cam" data-layout-allow-overflow>
+      <video id="ts-video" class="clip" src="assets/screens/speak-tour.mp4" muted playsinline
+        data-start="0" data-duration="7.5" data-media-start="0" data-track-index="0"></video>
+      <img id="ts-loop" src="assets/screens/speak-tour-first.png" alt="" />
+    </div>
+  </div>
+  <script>
+    // Source is speak-tour.mp4 (recipes/prepare.py tour_sources), already cut and re-timed.
+    // Output beats: 0-0.5 mic on | 0.5-2.6 words pour in (4x) | 2.6-3.6 messy sentence |
+    // 3.6-4.4 "Cleaning up..." | 4.4-6.1 cleaned text + Undo | 6.1-6.9 sent | 6.9-7.5 loop fade.
+    // Camera only: push in on each moment, pull back to the full screen between them.
+    const W = 576, H = 1296;
+    const tl = gsap.timeline({ paused: true });
+
+    // scale s with the view's top-left at (left, top) in source pixels, clamped to the frame
+    const shot = (s, left, top) => {
+      const l = Math.min(Math.max(left, 0), W - W / s), t = Math.min(Math.max(top, 0), H - H / s);
+      return { scale: s, x: -l * s, y: -t * s };
+    };
+    const FULL = shot(1, 0, 0);
+    let cam = FULL;
+    tl.set("#ts-cam", cam, 0);
+    const move = (t, d, ease, to) => {
+      tl.fromTo("#ts-cam", cam, { ...to, duration: d, ease, immediateRender: false }, t);
+      cam = to;
+    };
+
+    // 1. in close on the text box and the voice bar while the words pour in
+    //    (the four-line messy text ends near x 416, so the view keeps x 55..427)
+    move(0.10, 0.45, "power3.out", shot(1.55, 55, 420));
+    // 2. out to the full screen while it cleans up
+    move(3.45, 0.50, "power2.inOut", FULL);
+    // 3. in on the cleaned sentence and the Undo chip (text x 71..444, Undo to x 505)
+    move(4.35, 0.50, "power3.out", shot(1.28, 56, 314));
+    move(4.85, 1.15, "power1.out", shot(1.30, 60, 330));
+    // 4. out for the send, then a push on the green bubble (x 84..564)
+    move(6.05, 0.40, "power2.inOut", FULL);
+    move(6.45, 0.35, "power3.out", shot(1.14, 66, 159));
+    // 5. loop: back to the full frame, frame 0 fades in so the last frame equals the first
+    move(6.85, 0.45, "power2.inOut", FULL);
+    tl.fromTo("#ts-loop", { opacity: 0 }, { opacity: 1, duration: 0.43, ease: "power2.inOut", immediateRender: false }, 7.02);
+
+    window.__timelines["tour-speak"] = tl;
+  </script>
+</template>

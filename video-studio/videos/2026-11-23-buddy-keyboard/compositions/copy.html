@@ -1,0 +1,75 @@
+<template>
+  <style>
+    @font-face { font-family: "PlusJakartaSans"; src: url("assets/fonts/PlusJakartaSans-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "GeistMono"; src: url("assets/fonts/GeistMono-Medium.ttf"); font-weight: 500; }
+    #root { position: absolute; inset: 0; }
+    #cp-layout { position: absolute; inset: 0; }
+    .beat { position: absolute; left: 192px; top: 0; height: 1080px; width: 660px; display: flex; flex-direction: column; justify-content: center; }
+    .kick { font-family: "GeistMono", monospace; font-weight: 500; font-size: 28px; letter-spacing: 0.12em; color: #148474; text-transform: uppercase; margin-bottom: 26px; display: flex; align-items: center; gap: 14px; }
+    .kick i { width: 10px; height: 10px; border-radius: 50%; background: #1ec8b0; display: block; }
+    .head { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 104px; line-height: 1.0; letter-spacing: -0.035em; color: #1a1a1a; }
+    .head span { display: inline-block; }
+    .head em { font-style: normal; color: #148474; }
+    .sub { font-family: "PlusJakartaSans", sans-serif; font-weight: 400; font-size: 36px; line-height: 1.35; color: #3f3f44; margin-top: 30px; max-width: 600px; }
+
+    /* 9:16: the headline stacks above the phone, centred, inside the Reels safe area (y 270-590) */
+    #cp-layout.v .beat { left: 170px; width: 700px; top: 300px; height: 300px; align-items: center; text-align: center; }
+    #cp-layout.v .kick { justify-content: center; margin-bottom: 20px; }
+    #cp-layout.v .head { font-size: 78px; }
+    #cp-layout.v .sub { font-size: 32px; margin-top: 18px; max-width: 700px; }
+  </style>
+  <div id="root" data-composition-id="copy"
+    data-composition-variables='[{"id":"layout","type":"enum","label":"Layout","default":"landscape","options":[{"value":"landscape","label":"16:9"},{"value":"vertical","label":"9:16"}]}]'>
+    <div id="cp-layout">
+      <div id="cp-b1" class="beat clip" data-start="0" data-duration="3.5" data-track-index="0">
+        <div class="kick" id="cp-k1"><i></i>Buddy Keyboard</div>
+        <div class="head" id="cp-h1"><span>Type</span> <span>the</span> <span>way</span> <span>you</span> <span><em>think.</em></span></div>
+        <div class="sub" id="cp-s1">Messy is fine. Buddy has your back.</div>
+      </div>
+      <div id="cp-b2" class="beat clip" data-start="3.55" data-duration="5.85" data-track-index="0">
+        <div class="kick" id="cp-k2"><i></i>Proofread</div>
+        <div class="head" id="cp-h2"><span>Fixed</span> <span>in</span> <span>one</span> <span><em>tap.</em></span></div>
+        <div class="sub" id="cp-s2">Typos and grammar, cleaned up in place.</div>
+      </div>
+      <div id="cp-b3" class="beat clip" data-start="9.45" data-duration="5.8" data-track-index="0">
+        <div class="kick" id="cp-k3"><i></i>Change the tone</div>
+        <div class="head" id="cp-h3"><span>Sound</span> <span><em>professional,</em></span> <span>instantly.</span></div>
+        <div class="sub" id="cp-s3">Same message, the right voice.</div>
+      </div>
+      <div id="cp-b4" class="beat clip" data-start="15.45" data-duration="10.5" data-track-index="0">
+        <div class="kick" id="cp-k4"><i></i>Select any text</div>
+        <div class="head" id="cp-h4"><span>Confusing</span> <span>text?</span> <span><em>Ask.</em></span></div>
+        <div class="sub" id="cp-s4">Select it, tap Ask Aura, get plain English.</div>
+      </div>
+      <div id="cp-b5" class="beat clip" data-start="26.15" data-duration="10.62" data-track-index="0">
+        <div class="kick" id="cp-k5"><i></i>Translate</div>
+        <div class="head" id="cp-h5"><span>Translate</span> <span>as</span> <span>you</span> <span><em>type.</em></span></div>
+        <div class="sub" id="cp-s5">Type in English, send it in French.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const vars = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+    if (vars.layout === "vertical") document.getElementById("cp-layout").classList.add("v");
+
+    const tl = gsap.timeline({ paused: true });
+    // each beat leaves in 150 ms; the next one starts 50 ms after it is gone
+    const beats = [
+      { n: 1, s: 0, e: 3.5, held: true },
+      { n: 2, s: 3.55, e: 9.4 },
+      { n: 3, s: 9.45, e: 15.25 },
+      { n: 4, s: 15.45, e: 25.95 },
+      { n: 5, s: 26.15, e: 36.77 },
+    ];
+    beats.forEach(({ n, s, e, held }) => {
+      if (!held) {
+        tl.fromTo(`#cp-k${n}`, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, s);
+        tl.fromTo(`#cp-h${n} span`, { opacity: 0, y: 46 },
+          { opacity: 1, y: 0, duration: 0.42, ease: "power3.out", stagger: 0.07, immediateRender: false }, s + 0.06);
+        tl.fromTo(`#cp-s${n}`, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, s + 0.4);
+      }
+      tl.fromTo(`#cp-b${n}`, { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power1.in", immediateRender: false }, e - 0.15);
+    });
+    window.__timelines["copy"] = tl;
+  </script>
+</template>

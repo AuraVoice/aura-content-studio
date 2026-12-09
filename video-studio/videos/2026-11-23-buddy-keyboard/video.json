@@ -1,0 +1,50 @@
+{
+  "slug": "2026-11-23-buddy-keyboard",
+  "title": "Buddy Keyboard: your AI keyboard buddy",
+  "status": "rendered",
+  "created": "2026-11-23",
+  "campaign": "Buddy Keyboard on Android: AI writing tools in every app, Ask Aura on any selected text",
+  "app": {
+    "name": "Aura (Android), Buddy Keyboard",
+    "version": "2.22.0+40",
+    "device": "Pixel 10 Pro XL, owner's phone, new blank Keep notes and public Wikipedia pages only"
+  },
+  "duration_s": 40.15,
+  "formats": {
+    "landscape": {
+      "root": "index.html",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "landscape-1920x1080.mp4"
+    },
+    "vertical": {
+      "root": "vertical.html",
+      "size": [
+        1080,
+        1920
+      ],
+      "output": "vertical-1080x1920.mp4"
+    }
+  },
+  "music": {
+    "file": "assets/music/song-570.mp3",
+    "source": "song_570.mp3 from the Aura ad kit (same track as 2026-11-21-play-store-launch)",
+    "license": "UNVERIFIED: confirm the track's license allows paid ads before publishing",
+    "committed": false
+  },
+  "deliverables": {
+    "landscape": "renders/landscape-1920x1080.mp4",
+    "vertical": "renders/vertical-1080x1920.mp4"
+  },
+  "pixel_edits": [
+    "Chrome text-selection overflow menu (web_explain 3.1 to 4.4 s, every menu frame): every row except 'Ask Aura' blurred (third-party assistant names)",
+    "re-timing only elsewhere: typing sped up 4x, toolbar opening 1.5x, model waits and idle time cut; no text redrawn"
+  ],
+  "open_items": [
+    "music license unverified: do not publish until confirmed",
+    "app bug: first-use 'Heads up' consent card in Writing Tools clips its buttons and keeps its title after consent",
+    "app detail: chosen language chip in Translate is not highlighted"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "slug": "2026-11-30-keyboard-2-23",
+  "title": "Buddy Keyboard 2.23: talk, reply, write",
+  "status": "draft",
+  "created": "2026-11-30",
+  "campaign": "Buddy Keyboard 2.23 on Android: voice typing with clean-up, Reply as me from the chat, the pencil, Ask follow-ups",
+  "app": {
+    "name": "Aura (Android), Buddy Keyboard",
+    "version": "2.23.0+41 (unreleased debug build)",
+    "device": "Pixel 10 Pro XL, owner's phone, recorded with the phone's screen recorder; WhatsApp chats with a second phone; Ask on Select in Chrome on a public NVIDIA blog post"
+  },
+  "duration_s": 40.15,
+  "formats": {
+    "landscape": {
+      "root": "index.html",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "landscape-1920x1080.mp4"
+    },
+    "vertical": {
+      "root": "vertical.html",
+      "size": [
+        1080,
+        1920
+      ],
+      "output": "vertical-1080x1920.mp4"
+    },
+    "in-app-speak": {
+      "root": "in-app-speak.html",
+      "size": [
+        576,
+        1296
+      ],
+      "output": "in-app-speak-576x1296.mp4"
+    },
+    "in-app-reply": {
+      "root": "in-app-reply.html",
+      "size": [
+        576,
+        1296
+      ],
+      "output": "in-app-reply-576x1296.mp4"
+    },
+    "in-app-ask": {
+      "root": "in-app-ask.html",
+      "size": [
+        576,
+        1296
+      ],
+      "output": "in-app-ask-576x1296.mp4"
+    }
+  },
+  "music": {
+    "file": "assets/music/song-570.mp3",
+    "source": "song_570.mp3 from the Aura ad kit (same track as 2026-11-21-play-store-launch)",
+    "license": "UNVERIFIED: confirm the track's license allows paid ads before publishing",
+    "committed": false
+  },
+  "deliverables": {
+    "in-app-speak": "renders/in-app-speak-576x1296.mp4 (7.5 s; in-app copy assets/in-app/speak.mp4)",
+    "in-app-reply": "renders/in-app-reply-576x1296.mp4 (6.8 s; in-app copy assets/in-app/reply.mp4)",
+    "in-app-ask": "renders/in-app-ask-576x1296.mp4 (9.15 s; in-app copy assets/in-app/ask.mp4)"
+  },
+  "pixel_edits": [
+    "dictation: WhatsApp contact name 'Abroad Tej!' redrawn as 'Sam' (Roboto, fitted); profile photo kept",
+    "dictation: older chat history replaced by the real screen-fixed wallpaper and a four-message example thread with Sam, drawn in WhatsApp's measured bubble shape, colours and font, real Today chip and tick",
+    "dictation: WhatsApp 'Touch and hold to schedule a message' hint removed (wallpaper plate, clean-frame bubble, and the reply's first line from the first clean frame with the same words)",
+    "dictation: re-timed only otherwise (talking 1.7x, Undo wait 2.5x); every keyboard pixel is real",
+    "reply: status bar blanked (recorder timer and mic dot)",
+    "reply: 'Abroad Tej!' -> 'Sam' in the WhatsApp header (both layouts) and in the keyboard chip 'Replying to Sam' (chip end shifted 55 px); photo kept",
+    "reply: keyboard panel title 'Heads up' shown as 'Writing Tools' (stale consent title, app bug)",
+    "reply: history above '3 unread messages' replaced by the wallpaper plate and a three-message example thread",
+    "reply: cuts (shade with Wi-Fi name, one-time consent, WhatsApp's own 'Me' notification) and re-timing; the draft and every other keyboard pixel are real",
+    "ask: Ask on Select capture cut and re-timed only (Chrome menu scroll and a stray selection after the answer cut); no pixel redrawn",
+    "in-app tour clips: own cuts and re-timing of the cleaned clips, plus camera push-ins and pull-backs and a fade to frame 0 for the loop; no pixel of the app redrawn"
+  ],
+  "open_items": [
+    "both captures are 576 px wide (phone recorder low quality)",
+    "Undo/Redo not tapped in the dictation take",
+    "music license unverified: do not publish until confirmed",
+    "app bug: Writing Tools panel keeps the 'Heads up' title after the one-time consent"
+  ]
+}
