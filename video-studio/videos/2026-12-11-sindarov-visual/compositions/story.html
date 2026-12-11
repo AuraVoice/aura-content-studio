@@ -1,0 +1,403 @@
+<template>
+  <style>
+    @font-face { font-family: "Outfit"; src: url("assets/fonts/Outfit-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Outfit"; src: url("assets/fonts/Outfit-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "GeistMono"; src: url("assets/fonts/GeistMono-Medium.ttf"); font-weight: 500; }
+    #root { position: absolute; inset: 0; color: #f3ecdc; overflow: hidden; }
+    #s-layout { position: absolute; inset: 0; }
+    .h { font-family: "Outfit", sans-serif; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+    .m { font-family: "GeistMono", monospace; font-weight: 500; letter-spacing: 0.08em; }
+
+    /* every shot fills the frame; only one is visible at a time (hard cuts) */
+    .shot { position: absolute; inset: 0; overflow: hidden; opacity: 0; background: #121614; }
+    .shot .fg { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .shot .fg img { width: 100%; height: 100%; display: block; }
+    /* card: a blurred, darkened copy of the image fills the frame behind the sharp one */
+    .shot .bk { position: absolute; left: -10%; top: -10%; width: 120%; height: 120%; object-fit: cover;
+      filter: blur(42px) brightness(0.42) saturate(1.2); }
+    .shot.card .fg { border-radius: 22px; overflow: hidden; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6); }
+    .hl { position: absolute; left: 3%; width: 94%; height: 62px; border: 6px solid #f5e400; border-radius: 10px; opacity: 0; }
+    .hl.red { border-color: #ff5a4a; }
+
+    /* graphics */
+    .gfx { position: absolute; inset: 0; opacity: 0; background: #121614; overflow: hidden; }
+    .board-bg { position: absolute; inset: -200px; opacity: 0.06;
+      background: repeating-conic-gradient(#f3ecdc 0% 25%, transparent 0% 50%) 0 0 / 240px 240px; }
+
+    /* flag of Uzbekistan, filling the frame */
+    #g-flag { background: #f3f1ea; }
+    #g-flag .st { position: absolute; left: 0; width: 100%; }
+
+    /* the board file: rank r spans top = 1250 - r*120, so rank 1 ends at the caption strip */
+    .sq { position: absolute; left: 190px; width: 120px; height: 120px; }
+    .sq.l { background: #4a5a4f; } .sq.d { background: #26302a; }
+    .lab { position: absolute; left: 360px; height: 120px; display: flex; flex-direction: column; justify-content: center; }
+    .lab .m { font-size: 32px; color: #a39e90; }
+    .lab .h { font-size: 72px; color: #f3ecdc; }
+    #g-pawn, #g-queen { position: absolute; left: 196px; top: 1010px; width: 108px; height: 120px; }
+    #g-queen { opacity: 0; }
+
+    /* 206 players */
+    .tile { position: absolute; width: 60px; height: 60px; border-radius: 10px; background: #f3ecdc; }
+
+    /* podium */
+    .pod { position: absolute; width: 290px; bottom: 830px; border-radius: 18px 18px 0 0; transform-origin: 50% 100%;
+      display: flex; flex-direction: column; align-items: center; padding-top: 26px; }
+    .pod .h { font-size: 150px; color: #121614; line-height: 1; }
+    .pod .nm { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 50px; color: #121614; margin-top: 10px; }
+
+    /* rounds and games */
+    .rd { position: absolute; width: 430px; height: 112px; border-radius: 16px; background: #222a25; border: 3px solid #3a453d;
+      display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .rd .h { font-size: 64px; color: #121614; opacity: 0; }
+    .cell { position: absolute; width: 100px; height: 100px; border-radius: 16px; background: rgba(34, 42, 37, 0.85);
+      border: 3px solid #4a5a4f; opacity: 0; }
+    .cell .n { position: absolute; left: 9px; top: 5px; font-family: "GeistMono", monospace; font-size: 28px; color: #b9b4a6; }
+    .cell .r { position: absolute; right: 10px; bottom: 5px; font-family: "Outfit", sans-serif; font-weight: 700; font-size: 54px;
+      line-height: 1; color: #121614; opacity: 0; }
+    #g-match .bkimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%;
+      filter: brightness(0.3) saturate(0.9); }
+    .sn { position: absolute; top: 610px; width: 340px; text-align: center; font-size: 40px; color: #d8d2c4; }
+    .sv { position: absolute; top: 670px; width: 340px; text-align: center; font-size: 240px; line-height: 1; color: #f3ecdc; }
+    #g-score .bkimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(30px) brightness(0.35); }
+    #g-score .big { position: absolute; left: 0; width: 1000px; text-align: center; font-size: 330px; line-height: 1; }
+
+    /* stamps: one big number or up to 3 words, on a dark plate */
+    .stamp { position: absolute; left: 140px; width: 680px; text-align: center; opacity: 0; white-space: nowrap; }
+    .stamp span { display: inline-block; padding: 10px 44px 18px; border-radius: 28px; background: rgba(10, 12, 11, 0.72);
+      font-family: "Outfit", sans-serif; font-weight: 700; font-size: 170px; line-height: 1; color: #fff; letter-spacing: -0.03em; }
+    .stamp.sm span { font-size: 92px; }
+    .stamp.gold span { color: #ffd84a; }
+
+    /* captions: low in the frame, just above the platforms' own text (y 1536), over the full-frame picture.
+       Bold white with a thick black outline so they read on any picture; the key word in a yellow box. */
+    .cap { position: absolute; left: 70px; top: 1370px; width: 940px; text-align: center; opacity: 0;
+      font-family: "Outfit", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.18; color: #fff;
+      letter-spacing: 0.01em;
+      /* outline from shadows (paint-order on HTML text draws the stroke over the fill in this Chrome) */
+      text-shadow: 4px 0 0 #000, -4px 0 0 #000, 0 4px 0 #000, 0 -4px 0 #000, 3px 3px 0 #000, -3px 3px 0 #000,
+        3px -3px 0 #000, -3px -3px 0 #000, 0 8px 22px rgba(0, 0, 0, 0.9); }
+    /* one box per word, revealed as it is spoken; boxes touch, so a line reads as one backing that grows */
+    .cap .w { display: inline-block; opacity: 0; background: rgba(8, 10, 9, 0.66); padding: 2px 11px 8px; margin: 0 -1px; }
+    .cap .w.em { color: #111; background: #ffd84a; text-shadow: none; border-radius: 12px; margin: 0 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55); }
+  </style>
+  <div id="root" data-composition-id="story"
+    data-composition-variables='[{"id":"layout","type":"enum","label":"Layout","default":"vertical","options":[{"value":"vertical","label":"9:16"}]}]'>
+    <div id="s-layout">
+      <div id="shots" data-layout-allow-occlusion data-layout-allow-overflow></div>
+
+      <!-- Uzbekistan: blue, red, white, red, green; crescent and 12 stars on the blue -->
+      <div id="g-flag" class="gfx" data-layout-allow-occlusion>
+        <div class="st" style="top:0;height:620px;background:#0099b5"></div>
+        <div class="st" style="top:620px;height:28px;background:#ce1126"></div>
+        <div class="st" style="top:1272px;height:28px;background:#ce1126"></div>
+        <div class="st" style="top:1300px;height:620px;background:#1eb53a"></div>
+        <svg style="position:absolute;left:90px;top:290px;width:560px;height:280px" viewBox="0 0 200 100" fill="#fff">
+          <circle cx="40" cy="50" r="36" /><circle cx="54" cy="50" r="31" fill="#0099b5" />
+          <g id="g-stars"></g>
+        </svg>
+      </div>
+
+      <!-- the board file -->
+      <div id="g-file" class="gfx" data-layout-allow-occlusion>
+        <div class="board-bg"></div>
+        <div class="sq d" style="top:1130px"></div><div class="sq l" style="top:1010px"></div>
+        <div class="sq d" style="top:890px"></div><div class="sq l" style="top:770px"></div>
+        <div class="sq d" style="top:650px"></div><div class="sq l" style="top:530px"></div>
+        <div class="sq d" style="top:410px"></div><div class="sq l" style="top:290px"></div>
+        <div id="g-lab4" class="lab" style="top:770px"><div class="m">STEP 1</div><div class="h" id="g-lab4t">World Cup</div></div>
+        <div id="g-lab6" class="lab" style="top:530px"><div class="m">STEP 2</div><div class="h" id="g-lab6t">Candidates</div></div>
+        <div id="g-lab8" class="lab" style="top:290px"><div class="m">STEP 3</div><div class="h" id="g-lab8t">Title match</div></div>
+        <svg id="g-pawn" viewBox="0 0 70 80" fill="#f3ecdc">
+          <circle cx="35" cy="17" r="12" /><path d="M26 32 H44 L50 62 H20 Z" /><rect x="12" y="62" width="46" height="12" rx="4" />
+        </svg>
+        <svg id="g-queen" viewBox="0 0 70 80" fill="#ffd84a">
+          <path d="M6 20 L18 50 L27 24 L35 52 L43 24 L52 50 L64 20 L58 62 H12 Z" />
+          <circle cx="6" cy="16" r="5" /><circle cx="27" cy="19" r="5" /><circle cx="43" cy="19" r="5" /><circle cx="64" cy="16" r="5" />
+          <circle cx="35" cy="10" r="6" /><rect x="10" y="64" width="50" height="11" rx="4" />
+        </svg>
+      </div>
+
+      <!-- 206 players, 14 a row -->
+      <div id="g-tiles" class="gfx" data-layout-allow-occlusion><div id="g-tilebox" style="position:absolute;inset:0;transform-origin:0 0"></div></div>
+
+      <!-- top three of the World Cup (FIDE report: Sindarov won, Wei Yi lost the final, Esipenko took third) -->
+      <div id="g-podium" class="gfx" data-layout-allow-occlusion>
+        <div class="board-bg"></div>
+        <div id="g-pod2" class="pod" style="left:70px;height:470px;background:#c9cdd1"><div class="h">2</div><div class="nm">Wei Yi</div></div>
+        <div id="g-pod1" class="pod" style="left:380px;height:700px;background:#ffd84a"><div class="h">1</div><div class="nm">Sindarov</div></div>
+        <div id="g-pod3" class="pod" style="left:690px;height:360px;background:#d39a6a"><div class="h">3</div><div class="nm">Esipenko</div></div>
+      </div>
+
+      <!-- the Candidates: 14 rounds, 6 wins, 8 draws, 0 losses (a tally, not the round order) -->
+      <div id="g-rounds" class="gfx" data-layout-allow-occlusion><div class="board-bg"></div></div>
+
+      <!-- the title match: 14 games over the board photo -->
+      <div id="g-match" class="gfx" data-layout-allow-occlusion>
+        <img class="bkimg" src="assets/photos/vs-gukesh-at-the-board.png" alt="" />
+        <div id="g-cells"></div>
+        <div class="sn m" style="left:110px">SINDAROV</div><div class="sn m" style="left:500px">GUKESH</div>
+        <div id="g-sv-a" class="sv h" style="left:110px">0</div><div id="g-sv-b" class="sv h" style="left:500px">0</div>
+      </div>
+
+      <!-- the final score -->
+      <div id="g-score" class="gfx" data-layout-allow-occlusion>
+        <img class="bkimg" src="assets/crops/hero-g13.png" alt="" />
+        <div class="big h" style="top:320px;color:#ffd84a">7½</div>
+        <div class="big h" style="top:640px;font-size:110px;color:#d8d2c4">to</div>
+        <div class="big h" style="top:760px;color:#f3ecdc">5½</div>
+      </div>
+
+      <div id="stamps" data-layout-allow-occlusion></div>
+      <div id="caps" data-layout-allow-occlusion></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const $ = (s) => document.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      const GOLD = "#ffd84a", GREEN = "#6fcf8e", GREY = "#b9b4a6", RED = "#ff5a4a";
+
+      // Beat times and the voice mix are unchanged from v3 (recipes/timing.json). Shot times below are
+      // word starts from assets/voice/words.json, so every cut lands on the word it shows.
+
+      // ---------- shots ----------
+      // kind page: a 1080x1920 source screenshot (assets/proof). kind card: any image, sharp on a blurred copy.
+      // move: [from, to] focus states [px, py, scale]: the point (px, py) of the image sits at the frame
+      // point (tx, ty) at that scale. Pages are clamped so the frame stays covered.
+      const IMG = {
+        heroG13: ["assets/crops/hero-g13.png", 960, 548], heroWC: ["assets/crops/hero-wc.png", 960, 548],
+        portrait: ["assets/crops/wiki-portrait.png", 624, 856], fide: ["assets/crops/fide-photo.png", 968, 640],
+        ajBoard: ["assets/crops/aj-board.png", 1080, 716], vsG: ["assets/photos/vs-gukesh-at-the-board.png", 2351, 1568],
+        celeb: ["assets/photos/sindarov-celebrating.png", 465, 372], top10: ["assets/photos/top10-performance-2026.png", 399, 501],
+        g5: ["assets/pages/game05-first-blood.png", 612, 585], g6: ["assets/pages/game06-kasparov-echoes.png", 635, 745],
+        g11: ["assets/pages/game11-gukesh-strikes-back.png", 612, 585], g12: ["assets/pages/game12-queen-sacrifice.png", 612, 585],
+      };
+      const P = (f) => "assets/proof/" + f + ".png";
+      const SHOTS = [
+        // 1. "Two years ago, he was ranked forty-sixth in the world. Today, he's the world chess champion."
+        { t: 0.0, kind: "card", img: "heroG13", w: 1080, move: [[0.56, 0.5, 1.45], [0.6, 0.45, 1.6]] },
+        { t: 1.37, kind: "page", src: P("chesscom-g13-mark"), move: [[0.5, 0.5, 1.0], [0.5, 0.5, 1.08]] },
+        { t: 2.79, kind: "page", src: P("chesscom-g13-top"), move: [[0.5, 0.45, 1.0], [0.5, 0.52, 1.1]] },
+        // 2. "This is Javokhir Sindarov. He's twenty-one, from Uzbekistan. So how does a player even get a shot at the world title?"
+        { t: 4.48, kind: "card", img: "portrait", w: 660, move: [[0.5, 0.45, 1.0], [0.5, 0.32, 1.15]] },
+        { t: 6.67, kind: "gfx", el: "#g-flag" },
+        { t: 8.43, kind: "card", img: "vsG", w: 1080, move: [[0.5, 0.5, 1.0], [0.62, 0.42, 1.25]] },
+        { t: 10.76, kind: "gfx", el: "#g-file" },
+        // 3. "Step one: the World Cup. Two hundred and six of the world's best players, in a pure knockout. Lose a match, and you're out."
+        { t: 12.49, kind: "card", img: "heroWC", w: 1080, move: [[0.5, 0.5, 1.0], [0.35, 0.45, 1.15]] },
+        { t: 14.27, kind: "page", src: P("fide-206-mark"), move: [[0.5, 0.5, 1.0], [0.5, 0.52, 1.08]] },
+        { t: 16.29, kind: "gfx", el: "#g-tiles" },
+        // 4. "Last November, at just nineteen, Sindarov won it, the youngest World Cup winner ever. The top three qualify for the Candidates tournament."
+        { t: 19.64, kind: "card", img: "fide", w: 1080, move: [[0.5, 0.5, 1.0], [0.3, 0.4, 1.2]] },
+        { t: 21.26, kind: "page", src: P("chesscom-final-mark"), move: [[0.5, 0.35, 1.0], [0.5, 0.45, 1.08]] },
+        { t: 23.71, kind: "gfx", el: "#g-podium" },
+        // 5. "Step two: the Candidates, in Cyprus. Eight challengers, fourteen rounds. He won six, lost none, and finished a point and a half clear of everyone."
+        { t: 26.14, kind: "gfx", el: "#g-file" },
+        { t: 27.37, kind: "page", src: P("wiki-candidates-mark"), move: [[0.5, 0.3, 1.0], [0.5, 0.62, 1.12]] },
+        { t: 29.96, kind: "gfx", el: "#g-rounds" },
+        { t: 32.70, kind: "page", src: P("wiki-candidates-mark"), move: [[0.5, 0.72, 1.15], [0.5, 0.78, 1.25]] },
+        // 6. "Step three: a fourteen-game match against the reigning world chess champion, India's Gukesh. Every game won is worth two hundred thousand dollars."
+        { t: 34.82, kind: "gfx", el: "#g-file" },
+        { t: 36.47, kind: "gfx", el: "#g-match" },
+        { t: 38.30, kind: "page", src: P("aljazeera-top"), move: [[0.5, 0.3, 1.0], [0.45, 0.2, 1.12]] },
+        { t: 40.99, kind: "page", src: P("wiki-wcc-players-mark"), move: [[0.5, 0.55, 1.1], [0.5, 0.62, 1.4]] },
+        { t: 42.21, kind: "gfx", el: "#g-match" },
+        // 7 to 11. the match, game by game; the four match reports are the proof
+        { t: 47.66, kind: "card", img: "g5", w: 1000, move: [[0.5, 0.5, 1.0], [0.5, 0.3, 1.18]] },
+        { t: 50.21, kind: "gfx", el: "#g-match" },
+        { t: 51.11, kind: "card", img: "g6", w: 900, move: [[0.5, 0.5, 1.0], [0.5, 0.25, 1.2]] },
+        { t: 53.46, kind: "gfx", el: "#g-match" },
+        { t: 55.16, kind: "card", img: "g11", w: 1000, move: [[0.5, 0.5, 1.0], [0.5, 0.3, 1.18]] },
+        { t: 57.05, kind: "gfx", el: "#g-match" },
+        { t: 58.29, kind: "card", img: "g12", w: 1000, move: [[0.5, 0.5, 1.0], [0.5, 0.3, 1.18]] },
+        { t: 60.75, kind: "gfx", el: "#g-match" },
+        // 12. "A draw in game thirteen makes the score seven and a half to five and a half. The title is his, with a game to spare."
+        { t: 64.07, kind: "gfx", el: "#g-score" },
+        { t: 66.29, kind: "page", src: P("wiki-wcc-mark"), move: [[0.5, 0.5, 1.0], [0.5, 0.5, 1.08]] },
+        // 13. "And his whole year backs it up: the best classical performance rating of anyone in 2026, 2831. Gukesh is thirty-third on that list."
+        { t: 68.52, kind: "card", img: "ajBoard", w: 1080, move: [[0.5, 0.5, 1.0], [0.6, 0.45, 1.2]] },
+        // rows sit at 26.0% (row 1) and 89.6% (row 33) of the table's height; boxes are 62 px tall, centred on them
+        { t: 70.67, kind: "card", img: "top10", w: 800, extra: '<div class="hl" id="hl1" style="top:230px"></div>',
+          move: [[0.5, 0.5, 0.98], [0.5, 0.5, 1.04]], at: 71.43 },
+        { t: 74.98, kind: "card", img: "top10", w: 800, extra: '<div class="hl red" id="hl33" style="top:869px"></div>',
+          move: [[0.5, 0.6, 1.1], [0.5, 0.62, 1.15]] },
+        // 14. "The pawn has reached the last rank. Javokhir Sindarov is the nineteenth undisputed world chess champion."
+        { t: 76.85, kind: "gfx", el: "#g-file" },
+        { t: 79.62, kind: "card", img: "heroG13", w: 1080, move: [[0.5, 0.5, 1.15], [0.5, 0.5, 1.0]] },
+        { t: 82.15, kind: "card", img: "portrait", w: 660, move: [[0.5, 0.4, 1.2], [0.5, 0.5, 1.0]] },
+      ];
+      const END = 85;
+      const box = $("#shots");
+      const focus = (W, H, [px, py, s], tx, ty, clamp) => {
+        let x = tx - px * W * s, y = ty - py * H * s;
+        if (clamp) { x = Math.min(0, Math.max(1080 - W * s, x)); y = Math.min(0, Math.max(1920 - H * s, y)); }
+        return { x, y, scale: s };
+      };
+      SHOTS.forEach((sh, i) => {
+        const t1 = i + 1 < SHOTS.length ? SHOTS[i + 1].t : END;
+        let el = sh.el ? $(sh.el) : null;
+        if (!el) {
+          el = document.createElement("div");
+          el.className = "shot " + sh.kind;
+          el.id = "shot" + i;
+          let src, W, H;
+          if (sh.kind === "page") { src = sh.src; W = 1080; H = 1920; }
+          else { const [s, iw, ih] = IMG[sh.img]; src = s; W = sh.w; H = Math.round((sh.w * ih) / iw); }
+          el.innerHTML = (sh.kind === "card" ? `<img class="bk" src="${src}" alt="" />` : "") +
+            `<div class="fg" style="width:${W}px;height:${H}px"><img src="${src}" alt="" />${sh.extra || ""}</div>`;
+          box.appendChild(el);
+          const fg = el.querySelector(".fg");
+          const page = sh.kind === "page";
+          const ty = page ? 960 : 720; // cards sit above the caption band
+          const a = focus(W, H, sh.move[0], 540, ty, page), b = focus(W, H, sh.move[1], 540, ty, page);
+          tl.set(fg, a, 0);
+          tl.fromTo(fg, a, { ...b, duration: t1 - (sh.at || sh.t), ease: sh.at ? "power2.inOut" : "none", immediateRender: false }, sh.at || sh.t);
+        }
+        tl.set(el, { opacity: 1 }, sh.t);
+        tl.set(el, { opacity: 0 }, t1);
+      });
+
+      // ---------- graphics ----------
+      // flag stars: 3, 4 and 5 in rows, right of the crescent
+      const stars = $("#g-stars");
+      [[3, 22], [4, 50], [5, 78]].forEach(([n, cy], r) => {
+        for (let k = 0; k < n; k++) {
+          const cx = 164 - (n - 1 - k) * 20; // rows of 3, 4, 5, right-aligned beside the crescent
+          stars.insertAdjacentHTML("beforeend",
+            `<polygon transform="translate(${cx} ${cy}) scale(0.9)" points="0,-8 2.4,-2.5 8,-2.5 3.5,1.2 5.2,7 0,3.6 -5.2,7 -3.5,1.2 -8,-2.5 -2.4,-2.5" />`);
+        }
+      });
+      tl.fromTo("#g-flag", { scale: 1.08 }, { scale: 1, duration: 1.76, ease: "power2.out", immediateRender: false }, 6.67);
+
+      // board file: pawn on rank 2; steps light up as he climbs
+      const RANK_Y = (r) => -(r - 2) * 120;
+      tl.set(["#g-lab4", "#g-lab6", "#g-lab8"], { opacity: 0 }, 0);
+      tl.fromTo(["#g-lab4", "#g-lab6", "#g-lab8"], { opacity: 0, x: -30 },
+        { opacity: 1, x: 0, duration: 0.3, stagger: 0.35, ease: "power2.out", immediateRender: false }, 10.9);
+      tl.fromTo("#g-pawn", { y: RANK_Y(2) }, { y: RANK_Y(4), duration: 0.6, ease: "power2.inOut", immediateRender: false }, 26.3);
+      tl.to("#g-lab4t", { color: GOLD, duration: 0.3 }, 26.8);
+      tl.to("#g-pawn", { y: RANK_Y(6), duration: 0.6, ease: "power2.inOut" }, 35.0);
+      tl.to("#g-lab6t", { color: GOLD, duration: 0.3 }, 35.5);
+      tl.to("#g-pawn", { y: RANK_Y(8), duration: 0.7, ease: "power2.inOut" }, 77.4);
+      tl.to("#g-pawn", { opacity: 0, scale: 0.4, duration: 0.25, ease: "power2.in" }, 78.6);
+      tl.fromTo("#g-queen", { opacity: 0, y: RANK_Y(8), scale: 0.3 },
+        { opacity: 1, y: RANK_Y(8), scale: 1, duration: 0.5, ease: "back.out(2.4)", immediateRender: false }, 78.96);
+      tl.to("#g-lab8t", { color: GOLD, duration: 0.3 }, 79.1);
+
+      // 206 tiles; knocked out in a seeded order (identical every render) until one is left, then the camera dives in
+      const tb = $("#g-tilebox"), tiles = [];
+      for (let i = 0; i < 206; i++) {
+        const d = document.createElement("div");
+        d.className = "tile";
+        d.style.left = 64 + (i % 14) * 68 + "px";
+        d.style.top = 200 + Math.floor(i / 14) * 68 + "px";
+        tb.appendChild(d); tiles.push(d);
+      }
+      let seed = 2025;
+      const rnd = () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const SURV = 103, order = tiles.map((_, i) => i).filter((i) => i !== SURV);
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      tl.set(tiles, { scale: 0 }, 0);
+      tl.to(tiles, { scale: 1, duration: 0.2, ease: "back.out(2)", stagger: 0.0025 }, 16.29);
+      order.forEach((i, k) => tl.to(tiles[i], { opacity: 0.07, duration: 0.12 }, 17.46 + k * (1.5 / order.length)));
+      tl.to(tiles[SURV], { backgroundColor: GOLD, duration: 0.25 }, 19.0);
+      const sx = 64 + (SURV % 14) * 68 + 30, sy = 200 + Math.floor(SURV / 14) * 68 + 30;
+      tl.fromTo("#g-tilebox", { x: 0, y: 0, scale: 1 }, { x: 540 - sx * 4, y: 760 - sy * 4, scale: 4, duration: 0.6, ease: "power2.in", immediateRender: false }, 19.04);
+
+      // podium
+      tl.set(["#g-pod1", "#g-pod2", "#g-pod3"], { scaleY: 0 }, 0);
+      tl.to("#g-pod1", { scaleY: 1, duration: 0.45, ease: "back.out(1.4)" }, 23.75);
+      tl.to("#g-pod2", { scaleY: 1, duration: 0.45, ease: "back.out(1.4)" }, 23.95);
+      tl.to("#g-pod3", { scaleY: 1, duration: 0.45, ease: "back.out(1.4)" }, 24.1);
+
+      // 14 Candidates rounds: two columns of 7
+      const rb = $("#g-rounds"), rounds = [];
+      for (let i = 0; i < 14; i++) {
+        rb.insertAdjacentHTML("beforeend", `<div class="rd" id="rd${i}" style="left:${i < 7 ? 80 : 550}px;top:${280 + (i % 7) * 128}px"><span class="h"></span></div>`);
+        rounds.push("#rd" + i);
+      }
+      tl.to(rounds, { opacity: 1, duration: 0.2, stagger: 0.04 }, 29.98);
+      const RES = (sel, txt, col, t) => {
+        tl.set(sel + " .h", { innerHTML: txt }, t);
+        tl.to(sel, { backgroundColor: col, borderColor: col, duration: 0.18 }, t);
+        tl.to(sel + " .h", { opacity: 1, duration: 0.18 }, t);
+      };
+      [0, 1, 2, 3, 4, 5].forEach((i, k) => RES("#rd" + i, "WIN", GREEN, 31.11 + k * 0.07));
+      [6, 7, 8, 9, 10, 11, 12, 13].forEach((i, k) => RES("#rd" + i, "DRAW", GREY, 31.6 + k * 0.03));
+
+      // the match grid: 7 by 2, results land as the voice names them
+      const cb = $("#g-cells");
+      for (let g = 1; g <= 14; g++) {
+        cb.insertAdjacentHTML("beforeend", `<div class="cell" id="c${g}" style="left:${135 + ((g - 1) % 7) * 110}px;top:${g <= 7 ? 340 : 450}px">` +
+          `<span class="n">${g}</span><span class="r" id="r${g}"></span></div>`);
+      }
+      for (let g = 1; g <= 14; g++) tl.to("#c" + g, { opacity: 1, duration: 0.15 }, 36.55 + g * 0.06);
+      const COL = { "½": GREY, "1": GREEN, "0": RED };
+      const games = [ // [game, Sindarov's result, time, Sindarov total, Gukesh total]
+        [1, "½", 46.14, "½", "½"], [2, "½", 46.5, "1", "1"], [3, "½", 46.81, "1½", "1½"], [4, "½", 46.99, "2", "2"],
+        [5, "1", 50.3, "3", "2"], [6, "1", 53.55, "4", "2"],
+        [7, "½", 57.1, "4½", "2½"], [8, "½", 57.18, "5", "3"], [9, "½", 57.26, "5½", "3½"], [10, "½", 57.34, "6", "4"],
+        [11, "0", 57.5, "6", "5"], [12, "1", 60.85, "7", "5"], [13, "½", 63.22, "7½", "5½"] ];
+      games.forEach(([g, r, t, a, b]) => {
+        tl.to("#c" + g, { backgroundColor: COL[r], borderColor: COL[r], duration: 0.15 }, t);
+        tl.to("#c" + g + " .n", { color: "#1d211f", duration: 0.15 }, t);
+        tl.set("#r" + g, { innerHTML: r }, t);
+        tl.fromTo("#r" + g, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)", immediateRender: false }, t);
+        tl.set("#g-sv-a", { innerHTML: a }, t);
+        tl.set("#g-sv-b", { innerHTML: b }, t);
+      });
+      tl.to("#c14", { opacity: 0.3, duration: 0.3 }, 63.5);
+      tl.fromTo("#g-match .bkimg", { scale: 1 }, { scale: 1.15, duration: 64.07 - 36.47, ease: "none", immediateRender: false }, 36.47);
+      tl.fromTo("#g-score .big", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, stagger: 0.12, ease: "back.out(1.8)", immediateRender: false }, 64.1);
+
+      // top-10 table boxes
+      tl.fromTo("#hl1", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 72.9);
+      tl.fromTo("#hl33", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 75.3);
+
+      // ---------- stamps (max 3 words) ----------
+      const STAMPS = [ // [in, out, text, top, extra class]
+        [6.93, 8.43, "21", 760, ""],
+        [16.35, 17.45, "206", 300, "gold"],
+        [20.51, 21.26, "19", 300, "gold"],
+        [43.92, 45.06, "$200,000", 950, "sm gold"],
+        [53.68, 55.16, "2 in a row", 950, "sm"],
+        [61.02, 62.36, "Birthday win", 950, "sm gold"],
+        [80.74, 82.15, "19th", 280, "gold"],
+      ];
+      const sb = $("#stamps");
+      STAMPS.forEach(([a, b, txt, top, cls], i) => {
+        sb.insertAdjacentHTML("beforeend", `<div class="stamp ${cls}" id="st${i}" style="top:${top}px"><span>${txt}</span></div>`);
+        tl.fromTo("#st" + i, { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.2)", immediateRender: false }, a);
+        tl.set("#st" + i, { opacity: 0 }, b);
+      });
+
+      // ---------- captions (recipes/captions.json) ----------
+      const CAPS = [[0.16, 0.7, [["Two", 0.16], ["years", 0.23], ["ago", 0.43]], -1], [0.7, 2.59, [["he", 0.7], ["was", 0.9], ["ranked", 0.96], ["46th", 1.4], ["in", 1.72], ["the", 1.88], ["world", 1.98]], 3], [2.59, 4.22, [["Today", 2.59], ["he's", 2.89], ["the", 3.1], ["world", 3.26], ["chess", 3.52], ["champion!", 3.78]], 5], [4.22, 6.14, [["This", 4.22], ["is", 4.61], ["Javokhir", 5.0], ["Sindarov", 5.26]], 2], [6.14, 8.21, [["He's", 6.14], ["21", 6.46], ["from", 7.18], ["Uzbekistan", 7.59]], 1], [8.21, 9.0, [["So", 8.21], ["how", 8.4], ["does", 8.47], ["a", 8.67], ["player", 8.7]], -1], [9.0, 9.67, [["even", 9.0], ["get", 9.2], ["a", 9.34], ["shot", 9.38], ["at", 9.64]], -1], [9.67, 10.49, [["the", 9.67], ["world", 9.81], ["title?", 10.05]], -1], [10.49, 12.27, [["Step", 10.49], ["1", 11.38]], 1], [12.27, 13.95, [["The", 12.27], ["World", 12.48], ["Cup", 13.24]], 1], [13.95, 15.49, [["206", 13.95], ["of", 14.65], ["the", 14.72], ["world's", 14.85], ["best", 15.21]], 0], [15.49, 17.34, [["players", 15.49], ["in", 15.93], ["a", 16.05], ["pure", 16.14], ["knockout", 16.4]], 4], [17.34, 18.3, [["Lose", 17.34], ["a", 17.35], ["match", 17.41], ["and", 17.62], ["you're", 17.75], ["out!", 18.08]], -1], [18.3, 21.07, [["Last", 18.3], ["November", 18.76], ["at", 19.99], ["just", 20.28], ["19", 20.44]], 4], [21.07, 21.96, [["Sindarov", 21.07], ["won", 21.49], ["it", 21.75]], 0], [21.96, 23.54, [["the", 21.96], ["youngest", 22.33], ["World", 22.7], ["Cup", 22.77], ["winner", 22.92], ["ever!", 23.21]], 1], [23.54, 24.55, [["The", 23.54], ["top", 23.68], ["three", 23.93], ["qualify", 24.07], ["for", 24.41]], -1], [24.55, 25.9, [["the", 24.55], ["Candidates", 24.69], ["tournament", 25.19]], 1], [25.9, 26.77, [["Step", 25.9], ["2", 26.54]], 1], [26.77, 28.5, [["The", 26.77], ["Candidates", 26.9], ["in", 27.67], ["Cyprus", 27.94]], 1], [28.5, 30.85, [["Eight", 28.5], ["challengers", 29.12], ["14", 29.89], ["rounds", 30.35]], 2], [30.85, 32.06, [["He", 30.85], ["won", 31.19], ["six", 31.64]], -1], [32.06, 32.94, [["lost", 32.06], ["none", 32.12], ["and", 32.38], ["finished", 32.52], ["a", 32.9]], -1], [32.94, 34.64, [["1½ points", 32.94], ["clear", 33.7], ["of", 33.93], ["everyone", 34.03]], 0], [34.64, 35.94, [["Step", 34.64], ["3", 35.29]], 1], [35.94, 38.32, [["A", 35.94], ["14-game", 36.59], ["match", 37.24], ["against", 37.89], ["the", 38.02]], 1], [38.32, 41.41, [["reigning", 38.32], ["world", 39.12], ["chess", 39.63], ["champion", 40.24]], 3], [41.41, 42.26, [["India's", 41.41], ["Gukesh", 41.67]], 1], [42.26, 45.2, [["Every", 42.26], ["game", 42.6], ["won", 42.86], ["is", 43.08], ["worth", 43.21], ["$200,000!", 43.61]], 5], [45.2, 48.24, [["The", 45.2], ["first", 45.39], ["four", 45.74], ["games", 46.33], ["are", 46.36], ["all", 46.56], ["draws", 46.76]], 1], [48.54, 50.5, [["Then", 48.54], ["Sindarov", 48.68], ["draws", 49.32], ["first", 49.76], ["blood", 50.11]], 1], [50.5, 53.51, [["in", 50.5], ["game", 50.94], ["5", 50.98], ["and", 51.46], ["wins", 51.61], ["game", 51.93], ["6 too", 52.25]], 2], [53.51, 54.26, [["brilliantly", 53.51], ["back to back!", 53.68]], -1], [54.26, 55.88, [["Gukesh", 54.26], ["strikes", 54.74], ["back", 55.21], ["in", 55.4], ["game", 55.54]], 0], [55.88, 57.08, [["11", 55.88], ["his", 56.21], ["first", 56.41], ["win", 56.74], ["of", 56.94]], 0], [57.08, 58.99, [["the", 57.08], ["match", 57.56], ["and", 57.8], ["Sindarov", 58.5], ["answers", 58.68]], 3], [58.99, 60.39, [["right", 58.99], ["away", 59.4], ["in", 59.58], ["game", 59.72], ["12", 59.98]], 4], [60.39, 62.02, [["on", 60.39], ["his", 60.51], ["21st", 60.7], ["birthday!", 61.23]], 2], [62.02, 63.37, [["A", 62.02], ["draw", 62.29], ["in", 62.56], ["game", 62.82], ["13", 62.89]], 4], [63.37, 66.25, [["makes", 63.37], ["the", 63.76], ["score", 64.06], ["7½", 64.4], ["to", 65.23], ["5½", 65.27]], 3], [66.25, 67.31, [["The", 66.25], ["title", 66.43], ["is", 66.76], ["his", 66.87], ["with", 66.97]], -1], [67.31, 68.07, [["a", 67.31], ["game", 67.37], ["to", 67.59], ["spare!", 67.8]], 3], [68.07, 70.47, [["And", 68.07], ["his", 68.43], ["whole", 68.8], ["year", 69.17], ["backs", 69.4], ["it", 69.89], ["up", 70.01]], -1], [70.47, 72.1, [["The", 70.47], ["best", 70.67], ["classical", 70.8], ["performance", 71.24], ["rating", 71.67]], -1], [72.1, 74.07, [["of", 72.1], ["anyone", 72.16], ["in", 72.51], ["2026", 72.65]], 3], [74.07, 74.98, [["2831!", 74.07]], 0], [74.98, 76.99, [["Gukesh", 74.98], ["is", 75.2], ["33rd", 75.33], ["on", 75.96], ["that", 76.12], ["list", 76.44]], 0], [76.99, 79.65, [["The", 76.99], ["pawn", 77.23], ["has", 77.59], ["reached", 77.78], ["the", 78.33], ["last", 78.61], ["rank", 78.89]], -1], [79.65, 81.07, [["Javokhir", 79.65], ["Sindarov", 79.88], ["is", 80.38], ["the", 80.45], ["19th", 80.62]], 0], [81.07, 85.0, [["undisputed", 81.07], ["world", 81.66], ["chess", 82.07], ["champion!", 82.24]], 3]];
+      const cbx = $("#caps");
+      CAPS.forEach(([a, b, words, em], i) => {
+        // inline-blocks with no space between them, so the line can wrap between words and boxes touch
+        const html = words.map(([w], k) => `<span class="w${k === em ? " em" : ""}" id="cw${i}_${k}">${w}</span>`).join("");
+        cbx.insertAdjacentHTML("beforeend", `<div class="cap" id="cap${i}">${html}</div>`);
+        tl.set("#cap" + i, { opacity: 1 }, a);
+        words.forEach(([, t], k) => {
+          const pop = k === em ? { from: 0.6, ease: "back.out(3)" } : { from: 0.85, ease: "back.out(2)" };
+          tl.fromTo(`#cw${i}_${k}`, { opacity: 0, scale: pop.from }, { opacity: 1, scale: 1, duration: 0.14, ease: pop.ease, immediateRender: false }, t);
+        });
+        tl.set("#cap" + i, { opacity: 0 }, b);
+      });
+
+      tl.set({}, {}, END);
+
+      // Every time above is authored against the v3 voice at its recorded speed. The mix now plays the
+      // same lines at VOICE_TEMPO (recipes/timing.json voice_tempo), so the whole film plays slower by
+      // the same factor: one outer timeline drives the authored one, and every cut stays on its word.
+      const VOICE_TEMPO = 0.88;
+      const film = gsap.timeline({ paused: true });
+      film.fromTo(tl, { progress: 0 }, { progress: 1, duration: END / VOICE_TEMPO, ease: "none", immediateRender: false }, 0);
+      window.__timelines["story"] = film;
+    })();
+  </script>
+</template>

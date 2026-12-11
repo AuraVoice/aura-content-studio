@@ -1,0 +1,43 @@
+{
+  "slug": "2026-12-10-aura-mobile-short",
+  "title": "Aura mobile short: word rebus",
+  "status": "rendered",
+  "created": "2026-12-10",
+  "campaign": "Reels, Shorts, TikTok. Creative modeled on the Muse short (Video-Inspirations/Muse-short.mp4): words land one by one, real Aura UI pops into the gaps",
+  "app": {
+    "name": "Aura (Android)",
+    "version": "2.24.0+42",
+    "device": "Pixel 10 Pro XL, owner's account, launch home screen only; Memory switch from the 2.21.0 demo captures"
+  },
+  "duration_s": 13.0,
+  "formats": {
+    "vertical": {
+      "root": "vertical.html",
+      "size": [
+        1080,
+        1920
+      ],
+      "output": "vertical-1080x1920.mp4"
+    }
+  },
+  "music": {
+    "file": "assets/music/drums.mp3",
+    "source": "synthesized in code by recipes/drums.py (kick, snare, hats, pops, crash, sub; no samples), rebuilt by studio.py prepare",
+    "license": "original, owned: no third-party audio",
+    "committed": false
+  },
+  "deliverables": {
+    "vertical": "renders/vertical-1080x1920.mp4"
+  },
+  "pixel_edits": [
+    "home 2.24: status bar blanked (owner's notification icons)",
+    "home 2.24: 'Ask Buddy anything...' -> 'Ask Aura anything...'",
+    "crops only otherwise: call button and 'Wake me up with my day' card from home 2.24, Aura Memory switch from the 2.21 Your Aura screen"
+  ],
+  "open_items": [
+    "capture/home-2.24.png (raw) shows the owner's status bar notification icons (blanked in every film frame); owner to accept or recapture; do not commit it until decided",
+    "Memory switch crop is from 2.21; recapture from 2.24 on a demo account if its look changed",
+    "the composer shows 'Aura' where the shipping app still shows 'Buddy'; publish once the app ships the rename",
+    "TikTok right-edge warnings on 'you', 'memory,', 'rules' (check passes)"
+  ]
+}

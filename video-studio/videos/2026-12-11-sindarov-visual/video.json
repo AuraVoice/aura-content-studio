@@ -1,0 +1,66 @@
+{
+  "slug": "2026-12-11-sindarov-visual",
+  "title": "Explainer (visual-first re-cut): how Sindarov became world champion",
+  "status": "rendered",
+  "created": "2026-12-11",
+  "campaign": "Explainer short (Reels, Shorts, TikTok), not an Aura ad. Fish voiceover, synthesized music and effects.",
+  "app": {
+    "name": "none (explainer, no app screens)",
+    "version": "n/a",
+    "device": "n/a"
+  },
+  "duration_s": 96.6,
+  "formats": {
+    "vertical": {
+      "root": "vertical.html",
+      "size": [
+        1080,
+        1920
+      ],
+      "output": "vertical-1080x1920.mp4"
+    }
+  },
+  "music": {
+    "file": "assets/music/bed.mp3",
+    "source": "synthesized in code by recipes/prepare.py (pad, bass, kick, hat, and sound effects on the visible moves; no samples), rebuilt by studio.py prepare",
+    "license": "original, owned: no third-party audio",
+    "committed": false
+  },
+  "deliverables": { "vertical": "renders/vertical-1080x1920.mp4" },
+  "style": "video-studio/docs/style-visual-explainer.md",
+  "pixel_edits": [
+    { "asset": "assets/proof/*-mark.png", "edit": "one sentence wrapped in a yellow highlight before the screenshot", "why": "point at the line the claim rests on" },
+    { "asset": "assets/proof/*.png", "edit": "fixed and sticky overlays removed (cookie banners, chess.com app prompt, Wikipedia donation banner)", "why": "they are not the source and covered it" },
+    { "asset": "assets/crops/*.png", "edit": "photos cropped out of the proof screenshots, no other change", "why": "supplied photos are too small for full width" }
+  ],
+  "review": {
+    "pace_rev2": "96.6 s film, full-frame pictures, low captions. studio.py review: 34 cuts, avg shot 2.8 s, longest hold 7.0 s from 80.3 s (the top-10 table; the cut to its row-33 framing at 85.2 s is too similar for the detector and is on the contact sheet). By the shot list: avg 2.4 s, longest 6.2 s (match grid).",
+    "pace_rev1": "96.6 s film. studio.py review: 29 cuts, avg 3.2 s, longest hold 16.3 s from 80.3 s. The constant dark caption strip lowers the scene score, so the detector misses more cuts; the four cuts after 80.3 s (row-33 zoom 85.2, board 87.3, art 90.5, portrait 93.4) are on the contact sheet. By the shot list: 40 shots, avg 2.4 s, longest 6.2 s (match grid 47.9 to 54.2 s, cells changing).",
+    "pace": "studio.py review: 32 cuts, avg shot 2.6 s, longest hold 8.1 s from 76.9 s (the detector misses the dark-to-dark cuts at 79.6 and 82.2 s, visible on the contact sheet); by the shot list: 40 shots, longest 5.5 s (match grid 42.2 to 47.7 s, cells changing). v3 measured 0 cuts.",
+    "owner_verdict": null, "reason": null, "date": "2026-12-11"
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Candidates_Tournament_2026",
+    "https://www.fide.com/javokhir-sindarov-crowned-2025-fide-world-cup-champion/",
+    "https://www.chess.com/news/view/2025-fide-world-cup-final-tiebreaks",
+    "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-13",
+    "https://en.wikipedia.org/wiki/World_Chess_Championship_2026",
+    "https://www.aljazeera.com/sports/2026/4/15/uzbek-chess-grandmaster-sindarov-sets-up-world-title-match-with-gukesh"
+  ],
+  "open_items": [
+    "Publishing blocker: reuse rights of the photos and page screenshots (chess.com, FIDE, Al Jazeera, ChessBase, owner-supplied FIDE press photos); check Wikipedia image licenses and attribution",
+    "Fish voice license unverified (free model s2.1-pro-free, community library voice): check Fish terms before publishing; the Fish account has no API credit, so s3-pro returned 402",
+    "Whisper hears the name as 'Cinderov'; listen to how the voice says Sindarov and Javokhir",
+    "Sound effects in the music bed were timed to v3's moves: same beats, but a few no longer land on a visible move",
+    "HyperFrames check warns line_unread on most captions (word-synced at voice speed 1.2); expected for this style"
+  ],
+  "voice": {
+    "files": "assets/voice/line-1..14.mp3 (copied from v3), mixed to assets/voice/voice.mp3 by recipes/prepare.py; assets/voice/words.json is `hyperframes transcribe` of voice.mp3, word timings in film time",
+    "provider": "Fish Audio",
+    "voice": "'Documentary Narrator' (library voice 3df6f0a0b0f349dbb0f9425e50c36a5b)",
+    "model": "s2.1-pro-free",
+    "speed": 1.2,
+    "played_at_tempo": 0.88,
+    "license": "unverified: Fish free-model and library-voice terms for commercial use not checked"
+  }
+}

@@ -1,0 +1,161 @@
+<template>
+  <style>
+    @font-face { font-family: "Outfit"; src: url("assets/fonts/Outfit-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Outfit"; src: url("assets/fonts/Outfit-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "PlusJakartaSans"; src: url("assets/fonts/PlusJakartaSans-Medium.ttf"); font-weight: 500; }
+    #root { position: absolute; inset: 0; }
+    #rb-layout { position: absolute; inset: 0; }
+    .beat { position: absolute; inset: 0; }
+    /* one sentence line: words and chips in a centred row, so an opening chip pushes the words apart */
+    .ln { position: absolute; left: 40px; right: 110px; height: 150px; display: flex; justify-content: center; align-items: center; }
+    .w { display: inline-block; font-family: "Outfit", sans-serif; font-weight: 700; font-size: 92px; line-height: 1;
+      letter-spacing: -0.02em; color: #1a1a1a; margin: 0 0.12em; white-space: nowrap; opacity: 0; }
+    .chip { display: inline-flex; justify-content: center; align-items: center; width: 0; height: 150px; flex: none; }
+    .ci { position: relative; flex: none; overflow: hidden; transform: scale(0);
+      box-shadow: 0 14px 34px rgba(20, 70, 64, 0.16); }
+    .ci img { display: block; width: 100%; height: 100%; }
+
+    #ci-icon { width: 150px; height: 150px; border-radius: 34px; }
+    #ci-call { width: 120px; height: 120px; border-radius: 30px; }
+    #ci-sw { width: 166px; height: 96px; border-radius: 48px; }
+
+    /* the "Wake me up with my day" card is a window onto the real 2.24 home screen, laid out at the
+       screen's full size with a clip-path showing only the card; opening it is clip + transform only */
+    #rv { position: absolute; left: 180px; top: 158px; width: 720px; height: 1602.67px; overflow: hidden;
+      transform-origin: 360px 793.33px;
+      /* the clip reads four insets and a radius from variables, so every value tweens on its own
+         (a tweened clip-path string lost its corners when the browser shortened equal insets) */
+      --ct: 736px; --cr: 33.33px; --cb: 752px; --cl: 33.33px; --crad: 28px;
+      clip-path: inset(var(--ct) var(--cr) var(--cb) var(--cl) round var(--crad)); }
+    #rv img { display: block; width: 720px; height: 1602.67px; }
+
+    #ec { position: absolute; inset: 0; }
+    #ec-word { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font-family: "Outfit", sans-serif;
+      font-weight: 600; font-size: 160px; line-height: 1; letter-spacing: -0.04em; color: #1a1a1a; opacity: 0; }
+    #ec-url { position: absolute; left: 0; right: 0; top: 1000px; text-align: center; font-family: "PlusJakartaSans", sans-serif;
+      font-weight: 500; font-size: 46px; color: #3f3f44; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="rebus"
+    data-composition-variables='[{"id":"layout","type":"enum","label":"Layout","default":"vertical","options":[{"value":"vertical","label":"9:16"}]}]'>
+    <div id="rb-layout">
+
+      <!-- 1. Aura [app icon] remembers you -->
+      <div id="b1" class="beat">
+        <div class="ln" style="top: 750px;">
+          <span class="w" id="w1a">Aura</span>
+          <span class="chip" id="c-icon"><span class="ci" id="ci-icon"><img src="assets/aura-icon.png" alt="" /></span></span>
+        </div>
+        <div class="ln" style="top: 905px;">
+          <span class="w" id="w1b">remembers</span>
+          <span class="w" id="w1c">you</span>
+        </div>
+      </div>
+
+      <!-- 2. Talk [call button] or type -->
+      <div id="b2" class="beat">
+        <div class="ln" style="top: 750px;">
+          <span class="w" id="w2a">Talk</span>
+          <span class="chip" id="c-call"><span class="ci" id="ci-call"><img src="assets/screens/chips/call.png" alt="" /></span></span>
+        </div>
+        <div class="ln" style="top: 905px;">
+          <span class="w" id="w2b">or</span>
+          <span class="w" id="w2c">type</span>
+        </div>
+      </div>
+
+      <!-- 3. Your day, [Wake me up with my day card] handled, then the card opens to the real home screen -->
+      <div id="b3" class="beat">
+        <div class="ln" style="top: 690px;">
+          <span class="w" id="w3a">Your</span>
+          <span class="w" id="w3b">day,</span>
+        </div>
+        <div id="rv"><img src="assets/screens/home.png" alt="" /></div>
+        <div class="ln" style="top: 1050px;">
+          <span class="w" id="w3c">handled</span>
+        </div>
+      </div>
+
+      <!-- 4. Your memory, your [Memory switch] rules -->
+      <div id="b4" class="beat">
+        <div class="ln" style="top: 750px;">
+          <span class="w" id="w4a">Your</span>
+          <span class="w" id="w4b">memory,</span>
+        </div>
+        <div class="ln" style="top: 905px;">
+          <span class="w" id="w4c">your</span>
+          <span class="chip" id="c-sw"><span class="ci" id="ci-sw"><img src="assets/screens/chips/memory.png" alt="" /></span></span>
+          <span class="w" id="w4d">rules</span>
+        </div>
+      </div>
+
+      <!-- 5. end card -->
+      <div id="ec">
+        <div id="ec-word">Aura</div>
+        <div id="ec-url">auravoiceapp.com</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const vars = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+    if (vars.layout === "vertical") document.getElementById("rb-layout").classList.add("v");
+
+    const tl = gsap.timeline({ paused: true });
+    const word = (sel, t) =>
+      tl.fromTo(sel, { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "power2.out" }, t);
+    // the gap opens (row re-centres, words slide apart) while the real UI piece pops in
+    // wide chips get a softer overshoot so they never spill onto the next word
+    const chip = (wrap, inner, w, t) => {
+      tl.fromTo(wrap, { width: 0 }, { width: w + 36, duration: 0.34, ease: "power3.out" }, t);
+      tl.fromTo(inner, { scale: 0 }, { scale: 1, duration: 0.42, ease: w > 200 ? "back.out(1.3)" : "back.out(2.2)" }, t + 0.08);
+    };
+    const out = (sel, t) =>
+      tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "none", immediateRender: false }, t);
+
+    // 1
+    // "Aura" is already up on frame 0, so the thumbnail and the loop point are never blank
+    tl.set("#w1a", { opacity: 1 }, 0);
+    chip("#c-icon", "#ci-icon", 150, 0.35);
+    word("#w1b", 0.8);
+    word("#w1c", 1.05);
+    out("#b1", 2.15);
+
+    // 2
+    word("#w2a", 2.35);
+    chip("#c-call", "#ci-call", 120, 2.65);
+    word("#w2b", 3.05);
+    word("#w2c", 3.25);
+    out("#b2", 4.4);
+
+    // 3
+    word("#w3a", 4.6);
+    word("#w3b", 4.82);
+    // card window (CSS vars on #rv): insets of the 720 px screen on the card's grey outline,
+    // source box (50, 1104, 1030, 1276)
+    tl.set("#rv", { scale: 0 }, 0);
+    // pops in at 1.32x so its text reads on a phone, then settles to true size as it opens
+    tl.fromTo("#rv", { scale: 0 }, { scale: 1.32, duration: 0.42, ease: "back.out(1.6)" }, 5.1);
+    word("#w3c", 5.6);
+    out(["#w3a", "#w3b", "#w3c"], 6.45);
+    // the card opens out to the full real screen it came from
+    tl.fromTo("#rv",
+      { "--ct": "736px", "--cr": "33.33px", "--cb": "752px", "--cl": "33.33px", "--crad": "28px", scale: 1.32 },
+      { "--ct": "0px", "--cr": "0px", "--cb": "0px", "--cl": "0px", "--crad": "44px", scale: 1,
+        duration: 0.6, ease: "power3.inOut", immediateRender: false }, 6.5);
+    out("#b3", 7.85);
+
+    // 4
+    word("#w4a", 8.05);
+    word("#w4b", 8.27);
+    word("#w4c", 8.51);
+    word("#w4d", 8.71);
+    chip("#c-sw", "#ci-sw", 166, 8.95);
+    out("#b4", 10);
+
+    // 5
+    // the icon already showed in beat 1, so the end card is the wordmark and the URL
+    tl.fromTo("#ec-word", { opacity: 0, y: 20, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 10.2);
+    tl.fromTo("#ec-url", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 10.45);
+
+    window.__timelines["rebus"] = tl;
+  </script>
+</template>

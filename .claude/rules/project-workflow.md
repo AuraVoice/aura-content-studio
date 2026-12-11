@@ -26,8 +26,14 @@ Everything specific to this repo lives here, so the skills never guess. Sources:
 | Next.js app (dormant; only if `src/` changes) | `npm run lint`, `npm run typecheck`, `npm test` | unrecorded |
 
 Slow, paid or user-run commands (the evaluator never runs these; it asks for recorded output):
-`npm run build`, `npm run dev`, `python video-studio/tools/studio.py render <slug>`,
-`studio.py preview <slug>`, any adb capture session.
+`npm run build`, `npm run dev`, `studio.py preview <slug>`, any adb capture session.
+
+Renders: the building agent (not the evaluator, not the user) runs
+`python video-studio/tools/studio.py render <slug>` and `studio.py review <slug>` itself, logs the
+output, and opens the MP4 for the owner. A video is not done until it is rendered and reviewed.
+While a slug renders, never run `check`, `snapshot` or `preview` on it: they reset the same
+`.build/<slug>-<format>/` folder the render reads (`tools/studio.py` `build`). The evaluator asks
+before running them.
 
 ## Evals
 | Subsystem | Eval command | Paid? |

@@ -3,7 +3,10 @@
 Carried from `CLAUDE.md` (Working style) and the user's global instructions.
 
 ## Approvals
-- The user runs `npm run dev`, `npm run build`, renders and deploys. Ask before any long-running
+- Claude renders videos itself: once `studio.py check` passes and the stills look right, run
+  `studio.py render <slug>` (in the background, output to a log), then `studio.py review`, and
+  open the MP4 for the user. Never hand the render command to the user (owner, 2026-12-10).
+- The user runs `npm run dev`, `npm run build` and deploys. Ask before any other long-running
   or launching command. Fast silent checks (`npm run typecheck`, `npm run lint`, `npm test`)
   are fine to run directly.
 - Never commit, push, deploy or publish without the user asking in the current message. Never
