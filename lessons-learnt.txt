@@ -81,3 +81,39 @@ Problem: The new `studio.py review` contact sheet came out with an empty last ro
 Issue: ffmpeg's fps filter decides at the end of the stream whether to emit a last sampled frame, and that choice does not follow the duration (40.17 s, which includes trailing audio) or nb_frames (1205): fps=1 emitted 40 frames, fps=1/3 emitted 14. Any prediction was off by one for one of the two sheets.
 Solution: Count instead of predict: `sampled_count` runs the same fps filter to framemd5 and counts the frames, then the tile grid uses that count.
 Justification: The grid now matches what ffmpeg draws for every duration, at the cost of one extra decode pass (review stays about 9 s for a 40 s video in two formats).
+
+2026-12-10
+Problem: The aura-mobile-short beat table claimed a 50 ms gap between beats, but the evaluator found 100 ms gaps, and after the fix the README still claimed one blank frame when two rendered.
+Issue: Each beat's first tween started at a rounded time, not exactly 50 ms after the previous fade's end. Also, 50 ms is 1.5 frames at 30 fps: a fade that ends on a frame boundary already leaves that frame blank, and a tween at progress 0 is invisible too, so a "50 ms" gap renders as two blank frames (about 67 ms).
+Solution: Start every beat exactly 0.05 s after the previous fade ends, write the beat table in whole frames that match the render, and snapshot the frame before each gap, both blank frames and the first frame of the next beat.
+Justification: Frame numbers are what later fixes cite ("move the cut to frame 412"). Only snapshots at the gap frames prove what the docs claim.
+
+2026-12-10
+Problem: While capturing the Aura 2.24 home screen over adb on the owner's personal account, two captures landed in personal chats and one in the new-chat screen, which shows suggestions drawn from the owner's own work.
+Issue: In 2.24, Back from the drawer opens the last chat, not the empty home, and blind tap coordinates from a scaled screenshot missed the drawer. Only the launch screen (cold start) is the clean home with the "Wake me up with my day" card.
+Solution: Deleted the personal captures at once. Took the clean screen from a cold launch (`monkey -p dev.varuntej.aura`), found buttons from `uiautomator dump` bounds (with MSYS_NO_PATHCONV=1 in Git Bash, or /sdcard paths get rewritten) instead of guessing, and blanked the status bar's notification icons in prepare.py.
+Justification: Captures must never hold personal data. A cold start is the only reproducible clean state on a personal account; use a demo account for any deeper screen.
+
+2026-12-10
+Problem: In aura-mobile-short the card window lost its rounded corners for 6 frames (6.53 to 6.73 s) as it opened. Nobody saw it in the stills, because they had been taken before the last edit to rebus.html.
+Issue: GSAP tweened clip-path from "inset(736px 33.33px 752px 33.33px round 28px)" to "inset(0px 0px 0px 0px round 44px)". The browser shortens an inset with equal left and right to three values, so GSAP paired the numbers wrongly and the radius dropped mid-tween.
+Solution: The clip reads CSS variables (--ct, --cr, --cb, --cl, --crad) and GSAP tweens each variable on its own. Snapshots are retaken after every scene edit, at frames inside the tween.
+Justification: Variables tween as plain numbers, so the browser's shorthand can't reorder them. Stills older than the last edit prove nothing about the render.
+
+2026-12-11
+Problem: The new `studio.py review` pace line said the v3 Sindarov explainer had 0 cuts and an 85 s hold, and the re-cut a "longest hold 8.1 s", though the re-cut has cuts at 79.6 and 82.2 s. The evaluator also rejected the first pass because the counter had never been checked against a known answer.
+Issue: ffmpeg's scene filter (gt(scene,0.25)) scores frame difference. Fades and cuts between two mostly dark frames (a dark board graphic to a card on a blurred dark backdrop) stay under the threshold, so they are not counted.
+Solution: Checked `pace()` against two reference shorts with known numbers (60 cuts, 1.8 s, 6.4 s; 15 cuts, 5.3 s, 12.5 s: exact match, runs/pace-reference.log), then read every pace line together with the contact sheet and the shot list, and recorded the gap in the README and video.json.
+Justification: A counter that is blind to dark cuts misreports the very look these explainers use. Its "longest hold" can only overstate the real one, so check it against the contact sheet before trusting it.
+
+2026-12-11
+Problem: Outlined captions in the Sindarov re-cut came out hollow (black outlines with the white fill eaten), and a re-render failed at the very end with "EPERM: operation not permitted, rename" on renders/vertical-1080x1920.mp4.
+Issue: In the HyperFrames render Chrome, `-webkit-text-stroke` with `paint-order: stroke fill` on HTML text still paints the stroke over the fill, so a thick stroke covers the letters. The EPERM came from Windows: the previous MP4 was open in the owner's video player, which locks the file the renderer renames over.
+Solution: Build the outline from eight offset text-shadows (shadows always paint behind the text) plus a light dark backing for white pages. For the render, ask the owner to close the player, then render again; open the MP4 only after the render and review are done.
+Justification: Stills caught the hollow captions before a full render; the shadow outline renders the same everywhere. A locked output file only fails after minutes of capture, so close players before rendering over an MP4.
+
+2026-12-11
+Problem: In the explainer pipeline's dry run, every caption of line 2 came about 0.7 s late, and the line's first words ("This is") lost their real times.
+Issue: hyperframes transcribe (Whisper small.en) folds the silence before a word into that word's start, so "This" started at 4.8 s although the mix only places line 2 at 5.72 s (ffmpeg silencedetect: speech resumes at 5.69 s). Filtering transcript words by "start inside the line's window" dropped them, and the gap filler then spread the line late.
+Solution: Assign each transcript word to the line whose window holds its midpoint (or the nearest line), clamp its start to the line's real start, then align it to the script (tools/explainer/words.py).
+Justification: The mix knows exactly where each line starts, which is more reliable than Whisper's word starts after a pause. Check word timings against silencedetect before trusting a transcript at line edges.

@@ -18,6 +18,9 @@ video-studio/.build/
 video-studio/videos/*/.snapshots/
 video-studio/videos/*/.work/
 video-studio/videos/*/assets/music/
+# explainer Telegram bot state and run logs (local to the owner's PC)
+video-studio/.bot/
+video-studio/videos/*/agent.log
 __pycache__/
 
 # tej-core scratch output

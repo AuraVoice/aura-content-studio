@@ -1,0 +1,2 @@
+# Explainer topics, one per line. Optional: " | note or source URL" after the topic.
+# `studio.py explain new` rewrites a used line as "[taken <slug>] <topic>". Telegram /explain appends here.
