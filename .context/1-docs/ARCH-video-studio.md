@@ -2,7 +2,7 @@
 
 Scope: `video-studio/`, the pipeline that turns real phone or desktop captures into Play Store,
 Reels/Shorts/TikTok videos and the Play feature graphic, rendered with HyperFrames. Independent
-of the Next.js app. Resilience profile: **Resilient** (offline local tooling, user-run renders).
+of the Next.js app. Resilience profile: **Resilient** (offline local tooling; the building agent renders).
 Sources: `video-studio/README.md`, `video-studio/studio.json`, `video-studio/tools/studio.py`,
 `.claude/skills/aura-promo-video/SKILL.md`, read 2026-11-23.
 
@@ -45,12 +45,34 @@ Sources: `video-studio/README.md`, `video-studio/studio.json`, `video-studio/too
    `studio.json` `fps` and `duration_s` (per format if set, else the video's), then ffmpeg tiles a
    contact sheet (1 frame/s) and a phone sheet (1 frame/3 s, 360 px) into gitignored `.snapshots/`.
    Stills are skipped; an unrendered format is reported, and fails only when named with `--format`.
+   It also prints a pace line (`pace()`: ffmpeg scene cuts above 0.25, average shot, longest hold),
+   print only; on ffmpeg failure it prints `pace: unavailable (...)` and review continues.
    The critic pass and fix format are in `docs/scene-authoring.md` (Review after render).
+7. Faceless explainers (no app screens) follow `docs/style-visual-explainer.md`: source-page proof
+   screenshots, photo cards and full-frame graphics, cut on word timings from
+   `hyperframes transcribe`, small captions. Reference: `videos/2026-12-11-sindarov-visual`.
+8. Explainer pipeline (`docs/explainer-pipeline.md`, SPEC-explainer-pipeline): one data file per video,
+   `episode.json`; `studio.py explain run <slug>` (`tools/explainer/pipeline.py:cmd_run`) builds the
+   rest: lint, proof (Playwright, quote found or STOP), voice (Fish, cached per line), mix (atempo
+   0.88), words (transcribe, then aligned to the script: script spelling, transcript time; ratio
+   under 0.7 STOP), mood (Gemini judge, then Nano Banana Pro, cached per prompt), compose
+   (`shared/explainer/story.html` + resolved SHOTS/STAMPS/CAPS), audio (synth bed + cut whooshes),
+   then check, render, review, score. Each stage logs to `videos/<slug>/runs.jsonl`.
+   `studio.py verdict` and `results` record the owner's yes/no and platform numbers in `video.json`;
+   `catalog` adds an Explainers summary. Inputs: `video-studio/topics.txt`, or Telegram through
+   `tools/bot.py` on the owner's PC (long poll, one `claude -p` run at a time, MP4 back with
+   Approve/Reject; state and events in gitignored `video-studio/.bot/`).
+
+```
+ topics.txt / Telegram /explain --> bot.py --> claude -p (agent_prompt.md) --> episode.json
+   --> studio.py explain run: lint > proof > voice > mix > words > mood > compose > audio
+   --> check > render > review > score --> MP4 to Telegram --> verdict --> results --> CATALOG.md
+```
 
 ## 3. Latency & DB/Storage Read-Write Budget
 | Stage | Budget ms | Measured or "unmeasured" | Reads | Writes | Cache |
 |---|---|---|---|---|---|
-| render per format | user-run | unmeasured | compositions, screens, fonts | renders/ | `.build/` (gitignored) |
+| render per format | agent-run | about 30 s for 13 s of 9:16 (aura-mobile-short, 2026-12-10) | compositions, screens, fonts | renders/ | `.build/` (gitignored) |
 | review per 40 s format | 15000 | about 10 s (buddy-keyboard, 2026-12-08) | 1 MP4 | 2 PNGs in `.snapshots/review/` (gitignored) | none |
 
 ## 4. Resilience Profile
@@ -59,11 +81,19 @@ Sources: `video-studio/README.md`, `video-studio/studio.json`, `video-studio/too
 | HyperFrames CLI via studio.py | Resilient (local) | none | none | none | Ctrl+C | CLI output |
 | prepare recipe | Resilient (local) | none | none | none | | recipe fails if any frame matches no patch state |
 | ffprobe / ffmpeg in `review` | Resilient (local) | none | none | none | Ctrl+C | `studio: <format>: ffmpeg failed making <sheet> (<code>)`, ffprobe stderr kept |
+| ffmpeg scene filter in `review` (pace) | Resilient (local) | none | none | prints `pace: unavailable (<code>: <stderr tail>)` | Ctrl+C | review continues |
 | ffmpeg or ffprobe not on PATH | FastFail | n/a | none | none | | `studio: <tool> not on PATH; install ffmpeg` |
+| explainer proof page (Playwright) | Resilient | 30 s goto | 1 on timeout | none: claim needs another source | Ctrl+C | `proof: L<n>C<m> (<source>): <reason>`, closest sentence; non-public URLs (file://, loopback, private) refused before the browser starts |
+| Fish TTS | Resilient | 120 s | 2 on 429/5xx | none | Ctrl+C, per-line cache | `voice: Fish HTTP <code> on line N` |
+| Gemini judge / image | Resilient | 30 s / 120 s | 1 on 429/5xx | no judge, no image | Ctrl+C, per-prompt cache | `mood: Gemini HTTP <code> on ...` |
+| Telegram Bot API (bot.py) | Resilient | 30 s long poll, 40 s socket | 2: 429 (retry_after), 5xx, connect errors; read timeout retried for getUpdates only, never for send* | none | Ctrl+C; queue resumes from `.bot/state.json` | stage, reason and agent.log tail sent to the chat |
+| headless agent run (`claude -p`) | Resilient | none, one at a time | 0 | none | Ctrl+C on the bot | tools limited per run: read/list/search only `video-studio/` (`.env` and home folder denied), write only its episode.json, run only its `explain run` |
+| missing key | FastFail | n/a | none | none | | `<stage>: <KEY> is not set (.env at the repo root or the environment)` |
 
 ## 5. Non-Negotiable Invariants, Micro-Rules & Must-Not-Fire Edge Cases
 - Real app only: rename, re-time or remove real UI, never invent it; log every pixel edit in the
   video README and `video.json` `pixel_edits`.
+- `check`, `snapshot`, `preview` and `render` all rebuild `.build/<slug>-<format>/` with `reset_dir`: never run one while another runs on the same slug, or the running one loses its files.
 - Scene roots carry no `data-width`/`data-height` (lessons-learnt 2026-11-21); one root per
   HyperFrames project, so `studio.py` builds per format.
 - Patches cover descenders and the union of text rows across every frame (`docs/pixel-patching.md`).

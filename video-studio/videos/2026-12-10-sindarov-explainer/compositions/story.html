@@ -1,0 +1,400 @@
+<template>
+  <style>
+    @font-face { font-family: "Outfit"; src: url("assets/fonts/Outfit-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Outfit"; src: url("assets/fonts/Outfit-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "GeistMono"; src: url("assets/fonts/GeistMono-Medium.ttf"); font-weight: 500; }
+    #root { position: absolute; inset: 0; color: #f3ecdc; }
+    #s-layout { position: absolute; inset: 0; }
+    /* text column sits 40 px left of centre, clear of the right-side action rail */
+    .ct { position: absolute; left: 120px; width: 760px; text-align: center; opacity: 0; }
+    .h { font-family: "Outfit", sans-serif; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+    .m { font-family: "GeistMono", monospace; font-weight: 500; letter-spacing: 0.08em; color: #a39e90; }
+    .gold { color: #e9b949; }
+    /* below 840 px TikTok's action rail widens: a narrower column */
+    .ct.nw { left: 120px; width: 660px; }
+
+    /* 1. hook */
+    #s-b1-lab { top: 560px; font-size: 36px; opacity: 1; }
+    #s-b1-num { top: 620px; font-size: 300px; line-height: 1; opacity: 1; }
+    #s-b1-strike { position: absolute; left: 290px; top: 768px; width: 420px; height: 16px; background: #e9b949;
+      border-radius: 8px; transform-origin: 0 50%; }
+    #s-b1-crown { position: absolute; left: 395px; top: 560px; width: 210px; height: 190px; opacity: 0; }
+    #s-b1-champ { top: 790px; font-size: 84px; white-space: nowrap; }
+    #s-b1-date { top: 930px; font-size: 38px; }
+
+    /* photos (assets/photos, saved from the owner's message; also in "nuggets and news") */
+    .photo { position: absolute; left: 120px; width: 760px; border-radius: 18px; overflow: hidden; opacity: 0;
+      border: 2px solid rgba(233, 185, 73, 0.35); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s-p2 { top: 300px; height: 608px; }
+    #s-p1 { top: 420px; height: 507px; }
+    /* 560 wide = the 399 x 501 image at 1.404x; the header sits above it at 330 */
+    #s-p3 { left: 220px; top: 400px; width: 560px; height: 703px; border-radius: 12px; }
+
+    /* 2. who */
+    #s-b2-name { top: 935px; font-size: 80px; white-space: nowrap; }
+    #s-b2-flag { position: absolute; left: 330px; top: 1052px; width: 340px; height: 32px; opacity: 0;
+      border-radius: 6px; overflow: hidden;
+      background: linear-gradient(180deg, #0099b5 0 31%, #ce1126 31% 34%, #f3ecdc 34% 66%, #ce1126 66% 69%, #1eb53a 69% 100%); }
+    #s-b2-meta { top: 1104px; font-size: 40px; }
+    #s-b2-q { top: 330px; font-size: 72px; }
+
+    /* the board file: one diagram that returns and grows */
+    #s-file { position: absolute; inset: 0; opacity: 0; }
+    .sq { position: absolute; left: 300px; width: 80px; height: 80px; }
+    .sq.l { background: #3a453d; } .sq.d { background: #222a25; }
+    .lab { position: absolute; left: 410px; height: 80px; display: flex; flex-direction: column; justify-content: center; }
+    .lab .m { font-size: 28px; }
+    .lab .h { font-size: 54px; color: #f3ecdc; }
+    #s-pawn, #s-queen { position: absolute; left: 305px; top: 1040px; width: 70px; height: 80px; }
+    #s-queen { opacity: 0; }
+
+    /* 3. World Cup knockout */
+    .hd { top: 330px; font-size: 40px; color: #e9b949; }
+    #s-dots { position: absolute; left: 220px; top: 430px; width: 560px; height: 600px; }
+    .dot { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #f3ecdc; }
+    #s-b3-count { top: 1050px; font-size: 84px; }
+    #s-b3-ko { top: 1160px; font-size: 54px; color: #e0675a; }
+
+    /* 4. winner */
+    #s-b4-age { top: 470px; font-size: 220px; line-height: 1; }
+    #s-b4-agel { top: 710px; font-size: 40px; }
+    #s-b4-young { top: 800px; font-size: 70px; }
+    #s-b4-top3 { top: 330px; font-size: 64px; }
+
+    /* 5. Candidates */
+    #s-b5-rounds { top: 400px; font-size: 64px; }
+    .tally { position: absolute; top: 520px; width: 250px; text-align: center; opacity: 0; }
+    .tally .h { font-size: 150px; line-height: 1; }
+    .tally .m { font-size: 34px; margin-top: 14px; }
+    #s-t-w { left: 120px; } #s-t-w .h { color: #6fcf8e; }
+    #s-t-d { left: 375px; } #s-t-d .h { color: #b9b4a6; }
+    #s-t-l { left: 630px; } #s-t-l .h { color: #e9b949; }
+    .bl { position: absolute; left: 200px; font-size: 34px; opacity: 0; }
+    .bar { position: absolute; left: 200px; height: 56px; border-radius: 10px; transform-origin: 0 50%; }
+    .bv { position: absolute; font-family: "Outfit", sans-serif; font-weight: 700; font-size: 52px; line-height: 56px; opacity: 0; }
+    #s-bl1 { top: 820px; } #s-bar1 { top: 868px; width: 480px; background: #e9b949; } #s-bv1 { left: 700px; top: 868px; }
+    #s-bl2 { top: 950px; } #s-bar2 { top: 998px; width: 408px; background: #5d645e; } #s-bv2 { left: 628px; top: 998px; }
+    #s-b5-clear { top: 1110px; font-size: 60px; }
+
+    /* 6 to 8. the title match */
+    #s-b6-vs { top: 400px; font-size: 68px; }
+    .cell { position: absolute; width: 84px; height: 84px; border-radius: 12px; background: #222a25;
+      border: 2px solid #3a453d; opacity: 0; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 9px 4px 0; }
+    .cell .n { position: absolute; left: 6px; top: 2px; font-family: "GeistMono", monospace; font-size: 28px; color: #9aa09a; line-height: 1; }
+    .cell .r { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 44px; line-height: 1; opacity: 0; color: #121614; }
+    #s-b6-pay { position: absolute; left: 290px; top: 790px; width: 420px; height: 76px; border-radius: 38px;
+      border: 3px solid #e9b949; color: #e9b949; font-size: 46px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .sn { position: absolute; top: 920px; width: 300px; text-align: center; font-size: 34px; opacity: 0; }
+    .sv { position: absolute; top: 970px; width: 300px; text-align: center; font-family: "Outfit", sans-serif;
+      font-weight: 700; font-size: 150px; line-height: 1; opacity: 0; }
+    .sn, .sv { width: 280px; }
+    #s-sn-a, #s-sv-a { left: 120px; } #s-sn-b, #s-sv-b { left: 480px; }
+    #s-sv-dash { position: absolute; left: 420px; top: 1035px; width: 40px; height: 12px; border-radius: 6px; background: #6b716b; opacity: 0; }
+    #s-b8-spare { top: 1170px; font-size: 54px; }
+    #s-b6-cap { top: 960px; font-size: 56px; }
+
+    /* 7. the match reports as they ran (assets/pages: headless screenshots, cropped to headline and photo) */
+    .page { position: absolute; left: 120px; top: 380px; width: 760px; height: 727px; border-radius: 14px; overflow: hidden;
+      opacity: 0; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7); border: 2px solid rgba(243, 236, 220, 0.18); }
+    .page img { width: 100%; height: 100%; display: block; }
+    #s-pg6 { left: 160px; width: 680px; height: 798px; }
+    #s-dim { position: absolute; inset: 0; background: #121614; opacity: 0; }
+
+    /* 8b. the year in numbers: the performance table, two rows boxed (rows at y 118 and 437 of 501 in the image) */
+    .hl { position: absolute; left: 234px; width: 532px; height: 44px; border: 4px solid #e9b949; border-radius: 8px;
+      opacity: 0; transform-origin: 50% 50%; }
+    #s-hl1 { top: 562px; }
+    #s-hl33 { top: 1010px; border-color: #e0675a; }
+    #s-yr-cap { top: 1130px; font-size: 54px; }
+
+    /* 9. promotion */
+    #s-b9-t { top: 330px; font-size: 76px; }
+  </style>
+  <div id="root" data-composition-id="story"
+    data-composition-variables='[{"id":"layout","type":"enum","label":"Layout","default":"vertical","options":[{"value":"vertical","label":"9:16"}]}]'>
+    <div id="s-layout">
+
+      <!-- 1. From #46 to world champion -->
+      <div id="s-b1-lab" class="ct m">WORLD RANK · DEC 2024</div>
+      <div id="s-b1-num" class="ct h">#46</div>
+      <div id="s-b1-strike"></div>
+      <svg id="s-b1-crown" viewBox="0 0 100 90" fill="#e9b949">
+        <path d="M8 22 L24 62 L38 28 L50 66 L62 28 L76 62 L92 22 L84 80 H16 Z" />
+        <circle cx="8" cy="18" r="7" /><circle cx="38" cy="22" r="7" /><circle cx="62" cy="22" r="7" /><circle cx="92" cy="18" r="7" />
+        <circle cx="50" cy="12" r="8" />
+      </svg>
+      <div id="s-b1-champ" class="ct nw h">World champion</div>
+      <div id="s-b1-date" class="ct nw m gold">DEC 10, 2026</div>
+
+      <!-- 2. Who he is, and the question -->
+      <div id="s-p2" class="photo" data-layout-allow-overflow><img src="assets/photos/sindarov-celebrating.png" alt="" /></div>
+      <div id="s-b2-name" class="ct h">Javokhir Sindarov</div>
+      <div id="s-b2-flag"></div>
+      <div id="s-b2-meta" class="ct m">21 · UZBEKISTAN</div>
+      <div id="s-b2-q" class="ct h">How do you get a shot at the title?</div>
+
+      <!-- the board file: rank 1 at the bottom (top 1120), rank 8 at the top (top 560) -->
+      <div id="s-file">
+        <div class="sq d" style="top:1120px"></div><div class="sq l" style="top:1040px"></div>
+        <div class="sq d" style="top:960px"></div><div class="sq l" style="top:880px"></div>
+        <div class="sq d" style="top:800px"></div><div class="sq l" style="top:720px"></div>
+        <div class="sq d" style="top:640px"></div><div class="sq l" style="top:560px"></div>
+        <div id="s-lab4" class="lab" style="top:880px"><div class="m">STEP 1</div><div class="h" id="s-lab4t">World Cup</div></div>
+        <div id="s-lab6" class="lab" style="top:720px"><div class="m">STEP 2</div><div class="h" id="s-lab6t">Candidates</div></div>
+        <div id="s-lab8" class="lab" style="top:560px"><div class="m">STEP 3</div><div class="h" id="s-lab8t">Title match</div></div>
+        <svg id="s-pawn" viewBox="0 0 70 80" fill="#f3ecdc">
+          <circle cx="35" cy="17" r="12" />
+          <path d="M26 32 H44 L50 62 H20 Z" />
+          <rect x="12" y="62" width="46" height="12" rx="4" />
+        </svg>
+        <svg id="s-queen" viewBox="0 0 70 80" fill="#e9b949">
+          <path d="M6 20 L18 50 L27 24 L35 52 L43 24 L52 50 L64 20 L58 62 H12 Z" />
+          <circle cx="6" cy="16" r="5" /><circle cx="27" cy="19" r="5" /><circle cx="43" cy="19" r="5" /><circle cx="64" cy="16" r="5" />
+          <circle cx="35" cy="10" r="6" />
+          <rect x="10" y="64" width="50" height="11" rx="4" />
+        </svg>
+      </div>
+
+      <!-- 3. Step 1: the World Cup knockout -->
+      <div id="s-b3-h" class="ct m hd">STEP 1 · THE WORLD CUP</div>
+      <div id="s-dots"></div>
+      <div id="s-b3-count" class="ct nw h">206 players</div>
+      <div id="s-b3-ko" class="ct nw h">Lose a match, you're out</div>
+
+      <!-- 4. He wins it -->
+      <div id="s-b4-win" class="ct m hd">WINNER · GOA, NOV 2025</div>
+      <div id="s-b4-age" class="ct h gold">19</div>
+      <div id="s-b4-agel" class="ct m">YEARS OLD</div>
+      <div id="s-b4-young" class="ct nw h">Youngest World Cup winner ever</div>
+      <div id="s-b4-top3" class="ct h">The top 3 go to the Candidates</div>
+
+      <!-- 5. Step 2: the Candidates -->
+      <div id="s-b5-h" class="ct m hd">STEP 2 · CANDIDATES, CYPRUS</div>
+      <div id="s-b5-rounds" class="ct h">14 rounds</div>
+      <div id="s-t-w" class="tally"><div class="h">6</div><div class="m">WINS</div></div>
+      <div id="s-t-d" class="tally"><div class="h">8</div><div class="m">DRAWS</div></div>
+      <div id="s-t-l" class="tally"><div class="h">0</div><div class="m">LOSSES</div></div>
+      <div id="s-bl1" class="bl m">SINDAROV</div><div id="s-bar1" class="bar"></div><div id="s-bv1" class="bv gold">10</div>
+      <div id="s-bl2" class="bl m">NEXT BEST</div><div id="s-bar2" class="bar"></div><div id="s-bv2" class="bv">8½</div>
+      <div id="s-b5-clear" class="ct nw h">1½ points clear</div>
+
+      <!-- 6 to 8. Step 3: the title match, game by game (Sindarov's result in each) -->
+      <div id="s-b6-h" class="ct m hd">STEP 3 · TITLE MATCH</div>
+      <div id="s-p1" class="photo" data-layout-allow-overflow><img src="assets/photos/vs-gukesh-at-the-board.png" alt="" style="object-position: 60% 40%" /></div>
+      <div id="s-b6-cap" class="ct nw h">vs Gukesh, the reigning world champion</div>
+      <div id="s-b6-vs" class="ct h">vs Gukesh, the champion</div>
+      <div id="s-cells">
+        <div id="s-g1" class="cell" style="left:170px;top:540px"><span class="n">1</span><span class="r" id="s-r1">½</span></div>
+        <div id="s-g2" class="cell" style="left:266px;top:540px"><span class="n">2</span><span class="r" id="s-r2">½</span></div>
+        <div id="s-g3" class="cell" style="left:362px;top:540px"><span class="n">3</span><span class="r" id="s-r3">½</span></div>
+        <div id="s-g4" class="cell" style="left:458px;top:540px"><span class="n">4</span><span class="r" id="s-r4">½</span></div>
+        <div id="s-g5" class="cell" style="left:554px;top:540px"><span class="n">5</span><span class="r" id="s-r5">1</span></div>
+        <div id="s-g6" class="cell" style="left:650px;top:540px"><span class="n">6</span><span class="r" id="s-r6">1</span></div>
+        <div id="s-g7" class="cell" style="left:746px;top:540px"><span class="n">7</span><span class="r" id="s-r7">½</span></div>
+        <div id="s-g8" class="cell" style="left:170px;top:636px"><span class="n">8</span><span class="r" id="s-r8">½</span></div>
+        <div id="s-g9" class="cell" style="left:266px;top:636px"><span class="n">9</span><span class="r" id="s-r9">½</span></div>
+        <div id="s-g10" class="cell" style="left:362px;top:636px"><span class="n">10</span><span class="r" id="s-r10">½</span></div>
+        <div id="s-g11" class="cell" style="left:458px;top:636px"><span class="n">11</span><span class="r" id="s-r11">0</span></div>
+        <div id="s-g12" class="cell" style="left:554px;top:636px"><span class="n">12</span><span class="r" id="s-r12">1</span></div>
+        <div id="s-g13" class="cell" style="left:650px;top:636px"><span class="n">13</span><span class="r" id="s-r13">½</span></div>
+        <div id="s-g14" class="cell" style="left:746px;top:636px"><span class="n">14</span></div>
+      </div>
+      <div id="s-b6-pay" class="h">$200,000 per win</div>
+      <div id="s-sn-a" class="sn m">SINDAROV</div><div id="s-sn-b" class="sn m">GUKESH</div>
+      <div id="s-sv-a" class="sv">0</div><div id="s-sv-dash"></div><div id="s-sv-b" class="sv">0</div>
+      <div id="s-b8-spare" class="ct nw h gold">Won with a game to spare</div>
+
+      <!-- 7. the reports from the match, one per decisive game -->
+      <div id="s-dim" data-layout-allow-occlusion></div>
+      <div id="s-pg5" class="page" data-layout-allow-occlusion data-layout-allow-overflow><img src="assets/pages/game05-first-blood.png" alt="" /></div>
+      <div id="s-pg6" class="page" data-layout-allow-occlusion data-layout-allow-overflow><img src="assets/pages/game06-kasparov-echoes.png" alt="" /></div>
+      <div id="s-pg11" class="page" data-layout-allow-occlusion data-layout-allow-overflow><img src="assets/pages/game11-gukesh-strikes-back.png" alt="" /></div>
+      <div id="s-pg12" class="page" data-layout-allow-occlusion data-layout-allow-overflow><img src="assets/pages/game12-queen-sacrifice.png" alt="" /></div>
+
+      <!-- 8b. The year in numbers: FIDE's classical performance table, as of 2 Dec 2026 -->
+      <div id="s-yr-h" class="ct m hd">HIS 2026, IN ONE TABLE</div>
+      <div id="s-p3" class="photo" data-layout-allow-overflow><img src="assets/photos/top10-performance-2026.png" alt="" /></div>
+      <div id="s-hl1" class="hl"></div><div id="s-hl33" class="hl"></div>
+      <div id="s-yr-cap" class="ct nw h gold">#1 of the year · 2831</div>
+
+      <!-- 9. The pawn reaches the last rank -->
+      <div id="s-b9-t" class="ct h">The 19th undisputed world champion</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // 206 dots, 14 a row; the last row holds 10
+      const box = document.getElementById("s-dots");
+      const dots = [];
+      for (let i = 0; i < 206; i++) {
+        const d = document.createElement("div");
+        d.className = "dot";
+        d.id = "s-dot" + i;
+        d.style.left = (i % 14) * 40 + 9 + "px";
+        d.style.top = Math.floor(i / 14) * 40 + 9 + "px";
+        box.appendChild(d);
+        dots.push(d);
+      }
+      // seeded knockout order (mulberry32), so every render is identical
+      let seed = 2025;
+      const rnd = () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const SURVIVOR = 103;
+      const order = dots.map((_, i) => i).filter((i) => i !== SURVIVOR);
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+
+      const tl = gsap.timeline({ paused: true });
+      const IN = (s, t, y = 30, d = 0.35) =>
+        tl.fromTo(s, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out", immediateRender: false }, t);
+      const OUT = (s, t) => tl.to(s, { opacity: 0, duration: 0.15, ease: "power1.in" }, t);
+      const RANK_Y = (r) => -(r - 2) * 80; // pawn starts on rank 2
+      const GOLD = "#e9b949";
+
+      // ---- beat times (seconds), synced to the Fish voiceover by word timings (README).
+      // recipes/timing.json holds the same numbers for the voice mix and the sound effects: keep both in step.
+      const T = { b1: 0, b2: 5.0, file1: 10.1, b3: 12.0, b4: 19.2, adv1: 24.0, b5: 26.5, adv2: 35.7,
+                  b6: 37.6, b7: 45.8, g5: 48.3, g6: 51.4, g11: 54.9, g12: 58.5, b8: 62.7, yr: 69.0,
+                  b9: 77.7, end: 85 };
+
+      // start states GSAP owns (no CSS transforms on tweened elements)
+      tl.set("#s-b1-strike", { scaleX: 0 }, 0);
+      tl.set(dots, { scale: 0 }, 0);
+      tl.set(["#s-bar1", "#s-bar2"], { scaleX: 0 }, 0);
+
+      // 1. "...ranked 46th in the world. Today, he's world chess champion."
+      tl.to("#s-b1-strike", { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, T.b1 + 2.6);
+      OUT(["#s-b1-lab", "#s-b1-num", "#s-b1-strike"], T.b1 + 3.05);
+      tl.fromTo("#s-b1-crown", { opacity: 0, y: -80, scale: 0.6 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, T.b1 + 3.2);
+      IN("#s-b1-champ", T.b1 + 3.45);
+      IN("#s-b1-date", T.b1 + 3.8);
+      OUT(["#s-b1-crown", "#s-b1-champ", "#s-b1-date"], T.b2 - 0.2);
+
+      // a photo card rises in and slowly pushes in (Ken Burns) for as long as it holds
+      // zoom 1 = no push-in (the table: its rows must stay under the highlight boxes)
+      const PHOTO = (s, t, hold, zoom = 1.07) => {
+        tl.fromTo(s, { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, t);
+        if (zoom !== 1) tl.fromTo(s + " img", { scale: 1 }, { scale: zoom, duration: hold, ease: "none", immediateRender: false }, t);
+      };
+
+      // 2. "This is Javokhir Sindarov. He's twenty-one, from Uzbekistan. So how does a player even get a shot at the world title?"
+      PHOTO("#s-p2", T.b2 + 0.2, 3.4);
+      IN("#s-b2-name", T.b2 + 0.7, 30);
+      tl.fromTo("#s-b2-flag", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, T.b2 + 2.2);
+      IN("#s-b2-meta", T.b2 + 2.4);
+      OUT(["#s-p2", "#s-b2-name", "#s-b2-flag", "#s-b2-meta"], T.b2 + 3.0);
+      IN("#s-b2-q", T.b2 + 3.2);
+      tl.to("#s-file", { opacity: 1, duration: 0.35 }, T.file1);
+      tl.fromTo(["#s-lab4", "#s-lab6", "#s-lab8"], { opacity: 0, x: -20 },
+        { opacity: 1, x: 0, duration: 0.3, stagger: 0.3, ease: "power2.out", immediateRender: false }, T.file1 + 0.4);
+      OUT(["#s-b2-q", "#s-file"], T.b3 - 0.2);
+
+      // 3. "Step one: the World Cup. 206 players, pure knockout. Lose a match, you're out."
+      IN("#s-b3-h", T.b3 + 0.2, 20);
+      tl.to(dots, { scale: 1, duration: 0.25, ease: "back.out(2)", stagger: 0.004 }, T.b3 + 1.0);
+      IN("#s-b3-count", T.b3 + 1.7);
+      IN("#s-b3-ko", T.b3 + 4.8);
+      order.forEach((i, k) => tl.to(dots[i], { opacity: 0.08, scale: 0.6, duration: 0.15 }, T.b3 + 4.0 + k * (2.4 / order.length)));
+      tl.to(dots[SURVIVOR], { scale: 1.8, backgroundColor: GOLD, duration: 0.35, ease: "back.out(2)" }, T.b3 + 6.5);
+      OUT(["#s-b3-h", "#s-b3-count", "#s-b3-ko", "#s-dots"], T.b4 - 0.2);
+
+      // 4. "Last November, at 19, Sindarov won it, the youngest World Cup winner ever. The top three move on."
+      IN("#s-b4-win", T.b4 + 0.3, 20);
+      tl.fromTo("#s-b4-age", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, T.b4 + 1.5);
+      IN("#s-b4-agel", T.b4 + 1.7);
+      IN("#s-b4-young", T.b4 + 2.8);
+      OUT(["#s-b4-win", "#s-b4-age", "#s-b4-agel", "#s-b4-young"], T.adv1 - 0.2);
+      IN("#s-b4-top3", T.adv1);
+      tl.to("#s-file", { opacity: 1, duration: 0.3 }, T.adv1 + 0.1);
+      tl.fromTo("#s-pawn", { y: RANK_Y(2) }, { y: RANK_Y(4), duration: 0.6, ease: "power2.inOut", immediateRender: false }, T.adv1 + 0.8);
+      tl.to("#s-lab4t", { color: GOLD, duration: 0.3 }, T.adv1 + 1.4);
+      OUT(["#s-b4-top3", "#s-file"], T.b5 - 0.2);
+
+      // 5. "Step two: the Candidates, in Cyprus. 14 rounds. He won six, lost none, and finished a point and a half clear."
+      IN("#s-b5-h", T.b5 + 0.2, 20);
+      IN("#s-b5-rounds", T.b5 + 4.1);
+      IN("#s-t-w", T.b5 + 5.0);
+      tl.fromTo("#s-t-l", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)", immediateRender: false }, T.b5 + 5.6);
+      IN("#s-t-d", T.b5 + 6.0);
+      IN(["#s-bl1", "#s-bl2"], T.b5 + 6.2, 10);
+      tl.to("#s-bar1", { scaleX: 1, duration: 0.8, ease: "power2.out" }, T.b5 + 6.3);
+      tl.to("#s-bar2", { scaleX: 1, duration: 0.8, ease: "power2.out" }, T.b5 + 6.5);
+      IN("#s-bv1", T.b5 + 6.9, 10);
+      IN("#s-bv2", T.b5 + 7.1, 10);
+      IN("#s-b5-clear", T.b5 + 7.2);
+      OUT(["#s-b5-h", "#s-b5-rounds", "#s-t-w", "#s-t-d", "#s-t-l", "#s-bl1", "#s-bl2", "#s-bar1", "#s-bar2",
+           "#s-bv1", "#s-bv2", "#s-b5-clear"], T.adv2 - 0.2);
+      tl.to("#s-file", { opacity: 1, duration: 0.3 }, T.adv2);
+      tl.to("#s-pawn", { y: RANK_Y(6), duration: 0.6, ease: "power2.inOut" }, T.adv2 + 0.4);
+      tl.to("#s-lab6t", { color: GOLD, duration: 0.3 }, T.adv2 + 1.0);
+      OUT("#s-file", T.b6 - 0.2);
+
+      // 6. "Step three: a fourteen-game match against the reigning world chess champion, India's Gukesh.
+      // Every game won is worth two hundred thousand dollars." The photo holds on the opponent, then the grid.
+      IN("#s-b6-h", T.b6 + 0.2, 20);
+      PHOTO("#s-p1", T.b6 + 1.8, 3.4);
+      IN("#s-b6-cap", T.b6 + 3.6);
+      OUT(["#s-p1", "#s-b6-cap"], T.b6 + 5.0);
+      for (let g = 1; g <= 14; g++) IN("#s-g" + g, T.b6 + 5.1 + g * 0.05, 16, 0.25);
+      IN("#s-b6-vs", T.b6 + 5.2);
+      tl.fromTo("#s-b6-pay", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, T.b6 + 6.4);
+
+      // 7 and 8. "Four draws. Then Sindarov wins two in a row. Gukesh strikes back in game 11.
+      // Sindarov answers in game 12." / "A draw in game 13 makes it 7.5 to 5.5, with a game to spare."
+      tl.to("#s-b6-pay", { opacity: 0, duration: 0.2 }, T.b7 - 0.3);
+      IN(["#s-sn-a", "#s-sn-b", "#s-sv-a", "#s-sv-dash", "#s-sv-b"], T.b7, 20);
+      const COL = { "½": "#b9b4a6", "1": "#6fcf8e", "0": "#e0675a" };
+      // each decisive game: its report card first (the voice names the game), then the cell lands on the grid
+      const CARD = (s, tin, tout) => {
+        tl.to("#s-dim", { opacity: 0.88, duration: 0.25 }, tin);
+        tl.fromTo(s, { opacity: 0, y: 60, rotation: -1.5 }, { opacity: 1, y: 0, rotation: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, tin);
+        tl.fromTo(s + " img", { scale: 1 }, { scale: 1.04, duration: tout - tin, ease: "none", immediateRender: false }, tin);
+        tl.to(s, { opacity: 0, y: -40, duration: 0.25, ease: "power2.in" }, tout);
+        tl.to("#s-dim", { opacity: 0, duration: 0.25 }, tout);
+      };
+      CARD("#s-pg5", T.g5 + 0.1, T.g5 + 2.4);
+      CARD("#s-pg6", T.g6 + 0.1, T.g6 + 2.4);
+      CARD("#s-pg11", T.g11 + 0.9, T.g11 + 2.8);
+      CARD("#s-pg12", T.g12 + 0.1, T.g12 + 3.6);
+      const games = [ // [game, Sindarov's result, time, Sindarov total, Gukesh total]
+        [1, "½", T.b7 + 0.8, "½", "½"], [2, "½", T.b7 + 1.0, "1", "1"], [3, "½", T.b7 + 1.2, "1½", "1½"],
+        [4, "½", T.b7 + 1.4, "2", "2"], [5, "1", T.g5 + 2.6, "3", "2"], [6, "1", T.g6 + 2.6, "4", "2"],
+        [7, "½", T.g11 + 0.1, "4½", "2½"], [8, "½", T.g11 + 0.3, "5", "3"], [9, "½", T.g11 + 0.5, "5½", "3½"],
+        [10, "½", T.g11 + 0.7, "6", "4"], [11, "0", T.g11 + 3.0, "6", "5"], [12, "1", T.g12 + 3.8, "7", "5"],
+        [13, "½", T.b8 + 0.9, "7½", "5½"] ];
+      games.forEach(([g, r, t, a, b]) => {
+        tl.to("#s-g" + g, { backgroundColor: COL[r], borderColor: COL[r], duration: 0.2 }, t);
+        tl.to("#s-g" + g + " .n", { color: "#1d211f", duration: 0.2 }, t);
+        tl.fromTo("#s-r" + g, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t);
+        tl.set("#s-sv-a", { innerHTML: a }, t);
+        tl.set("#s-sv-b", { innerHTML: b }, t);
+      });
+      tl.to("#s-sv-a", { color: GOLD, scale: 1.12, duration: 0.3, ease: "back.out(2)" }, T.b8 + 2.4);
+      tl.to("#s-g14", { opacity: 0.25, duration: 0.4 }, T.b8 + 3.0);
+      IN("#s-b8-spare", T.b8 + 3.2);
+      OUT(["#s-b6-h", "#s-b6-vs", "#s-cells", "#s-sn-a", "#s-sn-b", "#s-sv-a", "#s-sv-dash", "#s-sv-b", "#s-b8-spare"], T.yr - 0.2);
+
+      // 8b. "And his whole year backs it up: the best classical performance rating of anyone in twenty twenty-six,
+      // twenty-eight thirty-one. Gukesh is thirty-third on that list."
+      IN("#s-yr-h", T.yr + 0.2, 20);
+      PHOTO("#s-p3", T.yr + 0.4, 8.0, 1);
+      tl.fromTo("#s-hl1", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, T.yr + 2.6);
+      IN("#s-yr-cap", T.yr + 4.8);
+      tl.fromTo("#s-hl33", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, T.yr + 6.2);
+      OUT(["#s-yr-h", "#s-p3", "#s-hl1", "#s-hl33", "#s-yr-cap"], T.b9 - 0.2);
+
+      // 9. "The pawn has reached the last rank. Javokhir Sindarov is the nineteenth undisputed world chess champion."
+      tl.to("#s-file", { opacity: 1, duration: 0.3 }, T.b9);
+      tl.to("#s-pawn", { y: RANK_Y(8), duration: 0.7, ease: "power2.inOut" }, T.b9 + 0.9);
+      tl.to("#s-pawn", { opacity: 0, scale: 0.4, duration: 0.25, ease: "power2.in" }, T.b9 + 1.65);
+      tl.fromTo("#s-queen", { opacity: 0, y: RANK_Y(8), scale: 0.3 },
+        { opacity: 1, y: RANK_Y(8), scale: 1, duration: 0.5, ease: "back.out(2.4)", immediateRender: false }, T.b9 + 1.8);
+      tl.to("#s-lab8t", { color: GOLD, duration: 0.3 }, T.b9 + 2.0);
+      IN("#s-b9-t", T.b9 + 3.0);
+      tl.set({}, {}, T.end);
+
+      window.__timelines["story"] = tl;
+    })();
+  </script>
+</template>
