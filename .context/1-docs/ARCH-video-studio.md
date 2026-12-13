@@ -103,3 +103,4 @@ Sources: `video-studio/README.md`, `video-studio/studio.json`, `video-studio/too
 - Promo video: real app within 10 s, captions on every beat, no "Download/Try now" text, end card
   2 s or more. Feature graphic: no device frames, badges or superlatives, no pure white/black
   ground, 24-bit no alpha (`docs/store-rules.md`).
+- Effects (`.claude/skills/effects/`, PolyForm Noncommercial, vendored from Vibha-Ramprakash/claude-video-effects 0d0b3aa, 2026-12-13) are an optional step after `studio.py render`, explainers only, never promo videos or store art. Output goes to the video's `renders/` beside the deliverable, never over it, and each effect is logged in `pixel_edits`; `studio.py review` does not check it.
