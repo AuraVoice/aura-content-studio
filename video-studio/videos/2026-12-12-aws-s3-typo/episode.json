@@ -1,0 +1,113 @@
+{
+  "topic": "How one typo took down Amazon S3",
+  "voice": {
+    "provider": "Fish Audio",
+    "reference_id": "3df6f0a0b0f349dbb0f9425e50c36a5b",
+    "name": "Documentary Narrator",
+    "model": "s2.1-pro-free",
+    "speed": 1.2,
+    "tempo": 0.88
+  },
+  "sources": [
+    { "id": "aws", "url": "https://aws.amazon.com/message/41926/" }
+  ],
+  "lines": [
+    {
+      "text": "This is how one typo took down Amazon S3.",
+      "tts": "This is how one typo took down Amazon S three.",
+      "claims": [
+        { "source": "aws", "quote": "one of the inputs to the command was entered incorrectly" }
+      ],
+      "key": ["typo"], "punch": true
+    },
+    {
+      "text": "On the morning of February 28th, 2017, the S3 team was debugging a billing system that was running slow.",
+      "tts": "On the morning of February 28th, 2017, the S three team was debugging a billing system that was running slow.",
+      "claims": [
+        { "source": "aws", "quote": "the service disruption that occurred in the Northern Virginia (US-EAST-1) Region on the morning of February 28th, 2017" },
+        { "source": "aws", "quote": "was debugging an issue causing the S3 billing system to progress more slowly than expected" }
+      ],
+      "key": ["billing"]
+    },
+    {
+      "text": "An engineer ran a command to remove a small number of servers.",
+      "claims": [
+        { "source": "aws", "quote": "a command which was intended to remove a small number of servers for one of the S3 subsystems" }
+      ],
+      "key": ["small"]
+    },
+    {
+      "text": "But one input was typed wrong, and far more servers were removed than intended.",
+      "claims": [
+        { "source": "aws", "quote": "one of the inputs to the command was entered incorrectly and a larger set of servers was removed than intended" }
+      ],
+      "key": ["wrong"], "punch": true
+    },
+    {
+      "text": "Two core S3 systems had to be fully restarted. While they restarted, S3 couldn't serve requests.",
+      "tts": "Two core S three systems had to be fully restarted. While they restarted, S three couldn't serve requests.",
+      "claims": [
+        { "source": "aws", "quote": "caused each of these systems to require a full restart" },
+        { "source": "aws", "quote": "S3 was unable to service requests" }
+      ],
+      "key": ["restarted", "requests"]
+    },
+    {
+      "text": "New EC2 launches, EBS volumes and Lambda were hit too.",
+      "tts": "New E C two launches, E B S volumes and Lambda were hit too.",
+      "claims": [
+        { "source": "aws", "quote": "Amazon Elastic Compute Cloud (EC2) new instance launches" },
+        { "source": "aws", "quote": "Amazon Elastic Block Store (EBS) volumes" },
+        { "source": "aws", "quote": "AWS Lambda were also impacted" }
+      ],
+      "key": ["Lambda"]
+    },
+    {
+      "text": "AWS couldn't even update its own status dashboard, because the dashboard depended on S3.",
+      "tts": "AWS couldn't even update its own status dashboard, because the dashboard depended on S three.",
+      "claims": [
+        { "source": "aws", "quote": "we were unable to update the individual services" },
+        { "source": "aws", "quote": "because of a dependency the SHD administration console has on Amazon S3" }
+      ],
+      "key": ["dashboard"], "punch": true
+    },
+    {
+      "text": "Those systems hadn't been fully restarted in years. S3 was finally back to normal at 1:54 p.m. Pacific.",
+      "tts": "Those systems hadn't been fully restarted in years. S three was finally back to normal at one fifty-four p.m. Pacific.",
+      "claims": [
+        { "source": "aws", "quote": "we have not completely restarted the index subsystem or the placement subsystem in our larger regions for many years" },
+        { "source": "aws", "quote": "finished recovery at 1:54PM PST. At this point, S3 was operating normally." }
+      ],
+      "key": ["years", "normal"]
+    },
+    {
+      "text": "So AWS changed the tool to remove capacity more slowly, and never below a system's minimum.",
+      "claims": [
+        { "source": "aws", "quote": "We have modified this tool to remove capacity more slowly" },
+        { "source": "aws", "quote": "below its minimum required capacity level" }
+      ],
+      "key": ["slowly", "minimum"]
+    }
+  ],
+  "shots": [
+    { "at": "1:This", "kind": "number", "text": "1 typo", "sub": "Amazon S3", "img": "assets/proof/aws-L1C1.png" },
+    { "at": "1:took", "kind": "proof", "claim": "1.1", "view": "top" },
+    { "at": "2:On", "kind": "number", "text": "2017", "sub": "February 28", "img": "assets/proof/aws-L2C1.png" },
+    { "at": "2:debugging", "kind": "proof", "claim": "2.2" },
+    { "at": "3:An", "kind": "proof", "claim": "3.1" },
+    { "at": "4:But", "kind": "proof", "claim": "1.1" },
+    { "at": "4:far", "kind": "proof", "claim": "4.1" },
+    { "at": "5:Two", "kind": "proof", "claim": "5.1" },
+    { "at": "5:While", "kind": "proof", "claim": "5.2" },
+    { "at": "6:New", "kind": "proof", "claim": "6.1" },
+    { "at": "6:Lambda", "kind": "proof", "claim": "6.3" },
+    { "at": "7:AWS", "kind": "proof", "claim": "7.1" },
+    { "at": "7:because", "kind": "proof", "claim": "7.2" },
+    { "at": "8:Those", "kind": "proof", "claim": "8.1" },
+    { "at": "8:S3", "kind": "proof", "claim": "8.2" },
+    { "at": "8:at", "kind": "number", "text": "1:54", "sub": "p.m. Pacific", "img": "assets/proof/aws-L8C2.png" },
+    { "at": "9:So", "kind": "proof", "claim": "9.1" },
+    { "at": "9:never", "kind": "proof", "claim": "9.2" }
+  ],
+  "stamps": []
+}

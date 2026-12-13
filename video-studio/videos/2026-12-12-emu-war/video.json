@@ -1,0 +1,95 @@
+{
+  "slug": "2026-12-12-emu-war",
+  "title": "The Great Emu War of 1932",
+  "status": "waiting_review",
+  "kind": "explainer",
+  "created": "2026-12-12",
+  "topic": "The Great Emu War of 1932",
+  "trigger": "session",
+  "campaign": "Explainer short (Reels, Shorts, TikTok), not an Aura ad. Fish voiceover, synthesized music.",
+  "app": {
+    "name": "none (explainer, no app screens)",
+    "version": "n/a",
+    "device": "n/a"
+  },
+  "duration_s": 53.12,
+  "formats": {
+    "vertical": {
+      "root": "vertical.html",
+      "size": [
+        1080,
+        1920
+      ],
+      "output": "vertical-1080x1920.mp4"
+    }
+  },
+  "music": {
+    "file": "assets/music/bed.mp3",
+    "source": "synthesized by tools/explainer/audio.py, no samples",
+    "license": "original, owned: no third-party audio",
+    "committed": false
+  },
+  "deliverables": {
+    "vertical": "renders/vertical-1080x1920.mp4"
+  },
+  "style": "video-studio/docs/style-visual-explainer.md",
+  "pixel_edits": [
+    {
+      "asset": "assets/proof/*-L*C*.png",
+      "edit": "the quoted sentence wrapped in a yellow highlight before the screenshot",
+      "why": "point at the line the claim rests on"
+    },
+    {
+      "asset": "assets/proof/*.png",
+      "edit": "fixed and sticky overlays removed (cookie banners, app prompts, donation banners)",
+      "why": "they are not the source and covered it"
+    },
+    {
+      "asset": "assets/mood/*.png",
+      "edit": "generated (Nano Banana Pro), mood shots only, no real person or event",
+      "why": "no source photo shows the idea"
+    },
+    {
+      "asset": "assets/crops/wiki-deceased-emu.png",
+      "edit": "cropped (x 240 to 840, y 868 to 1590) from assets/proof/wiki-top.png, the Wikipedia infobox photo 'A man holding an emu killed by Australian soldiers' (Wikimedia 'Deceased emu during Emu War.jpg', public domain); no other change",
+      "why": "the real 1932 photo as a card (line 2) and the blurred backing of the 986 number"
+    },
+    {
+      "asset": "assets/crops/wiki-fallow.png",
+      "edit": "cropped (x 40 to 1040, y 42 to 708) from assets/proof/wikiapp-L3C1.png, the Wikipedia photo 'Fallow caused by emus' (Wikimedia 'Fallow caused by emus.jpg', public domain); no other change",
+      "why": "real picture of the wrecked farmland for 'wrecked their crops'"
+    }
+  ],
+  "review": {
+    "owner_verdict": null,
+    "reason": null,
+    "date": null
+  },
+  "results": [],
+  "failed_stage": null,
+  "failed_reason": null,
+  "claims": {
+    "sourced": 19
+  },
+  "proof": {
+    "screenshots": 7,
+    "cached": false
+  },
+  "mood": {
+    "generated": 0,
+    "cached": 0,
+    "refused": 0
+  },
+  "score": {
+    "duration_s": 53.12,
+    "first_cut_s": 2.77,
+    "first_word_s": 0.27,
+    "shots": 22,
+    "avg_shot_s": 2.41,
+    "longest_shot_s": 4.57,
+    "detector": "pace: 19 cuts, avg shot 2.7 s, longest hold 4.6 s (from 45.0 s)",
+    "claims_sourced": 19,
+    "claims_total": 19,
+    "mood_shots": 0
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "topic": "Point Nemo, the most remote place on Earth",
+  "voice": {
+    "provider": "Fish Audio",
+    "reference_id": "3df6f0a0b0f349dbb0f9425e50c36a5b",
+    "name": "Documentary Narrator",
+    "model": "s2.1-pro-free",
+    "speed": 1.2,
+    "tempo": 0.88
+  },
+  "sources": [
+    { "id": "noaa", "url": "https://oceanservice.noaa.gov/facts/nemo.html" },
+    { "id": "poi", "url": "https://en.wikipedia.org/wiki/Pole_of_inaccessibility" },
+    { "id": "cemetery", "url": "https://en.wikipedia.org/wiki/Spacecraft_cemetery" }
+  ],
+  "lines": [
+    { "text": "What's the most remote place on Earth? It's not on land. It's in the ocean.",
+      "no_claim": "hook question" },
+    { "text": "It's called Point Nemo. The nearest land is about 2,688 kilometres away.",
+      "claims": [ { "source": "noaa", "quote": "about 2,688 kilometers from the nearest land" } ],
+      "key": ["2,688"] },
+    { "text": "The closest islands are Ducie, Motu Nui and Maher.",
+      "tts": "The closest islands are Doosee, Motoo Nooee and Maher.",
+      "claims": [ { "source": "noaa", "quote": "Ducie Island, part of the Pitcairn Islands, to the north; Motu Nui, one of the Easter Islands, to the northeast; and Maher Island" } ],
+      "key": ["Ducie"] },
+    { "text": "A survey engineer, Hrvoje Lukatela, found it in 1992.",
+      "tts": "A survey engineer, Hurvoyeh Lookatella, found it in 1992.",
+      "claims": [ { "source": "poi", "quote": "first identified by Croatian survey engineer Hrvoje Lukatela" } ],
+      "key": ["1992"] },
+    { "text": "Nemo is Latin for nobody. It's named after Captain Nemo, from Jules Verne's Twenty Thousand Leagues Under the Sea.",
+      "claims": [
+        { "source": "poi", "quote": "which is Latin for \"nobody\"" },
+        { "source": "noaa", "quote": "named after the famous submarine sailor from Jules Verne's Twenty Thousand Leagues Under the Sea" }
+      ],
+      "key": ["nobody", "Captain"] },
+    { "text": "No regular ship or air routes come within 400 kilometres.",
+      "claims": [ { "source": "poi", "quote": "no regular marine or air traffic routes are within 400 kilometres" } ],
+      "key": ["400"] },
+    { "text": "So sometimes the closest humans are astronauts on the International Space Station, passing overhead.",
+      "claims": [ { "source": "poi", "quote": "sometimes the closest human beings are astronauts aboard the International Space Station when it passes overhead" } ],
+      "key": ["astronauts"] },
+    { "text": "That emptiness made it a graveyard. By 2016, more than 263 spacecraft had been sunk near there.",
+      "claims": [ { "source": "cemetery", "quote": "more than 263 spacecraft were disposed in this area between 1971 and 2016" } ],
+      "key": ["graveyard", "263"] },
+    { "text": "Russia's Mir space station went down there in 2001.",
+      "claims": [ { "source": "cemetery", "quote": "deposited in the Spacecraft Cemetery in March of 2001" } ],
+      "key": ["2001"] },
+    { "text": "And in 2031, the International Space Station is planned to crash there too.",
+      "claims": [ { "source": "poi", "quote": "is planned to crash into the ocean near Point Nemo in 2031" } ],
+      "key": ["2031"], "punch": true }
+  ],
+  "shots": [
+    { "at": "1:What's", "kind": "proof", "claim": "4.1", "view": "top" },
+    { "at": "1:#12", "kind": "card", "img": "assets/proof/noaa-top.png" },
+    { "at": "2:Point", "kind": "proof", "claim": "2.1" },
+    { "at": "2:#10", "kind": "number", "text": "2,688", "sub": "km to the nearest land", "img": "assets/proof/noaa-L2C1.png" },
+    { "at": "3:The", "kind": "proof", "claim": "3.1" },
+    { "at": "4:A", "kind": "proof", "claim": "4.1" },
+    { "at": "5:Nemo", "kind": "proof", "claim": "5.1" },
+    { "at": "5:named", "kind": "proof", "claim": "5.2" },
+    { "at": "6:No", "kind": "proof", "claim": "6.1" },
+    { "at": "6:within", "kind": "number", "text": "400", "sub": "km, no regular routes", "img": "assets/proof/poi-L6C1.png" },
+    { "at": "7:So", "kind": "proof", "claim": "7.1" },
+    { "at": "8:That", "kind": "proof", "claim": "8.1", "view": "top" },
+    { "at": "8:By", "kind": "proof", "claim": "8.1" },
+    { "at": "8:#11", "kind": "number", "text": "263", "sub": "spacecraft sunk by 2016", "img": "assets/proof/cemetery-L8C1.png" },
+    { "at": "9:Russia's", "kind": "proof", "claim": "9.1" },
+    { "at": "10:And", "kind": "number", "text": "2031", "sub": "ISS crash planned", "img": "assets/proof/poi-L10C1.png" },
+    { "at": "10:International", "kind": "proof", "claim": "10.1" }
+  ],
+  "stamps": []
+}

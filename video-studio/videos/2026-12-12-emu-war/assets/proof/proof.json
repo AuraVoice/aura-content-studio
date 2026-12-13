@@ -1,0 +1,133 @@
+{
+  "sources": {
+    "natgeo": "7fab1e7d5c5d9fd5",
+    "wiki": "69a36186a81c81c6",
+    "wikiapp": "abe6ab6276ea13da"
+  },
+  "claims": {
+    "wiki-L1C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "wiki-L2C1": {
+      "status": "sourced",
+      "y": 0.518
+    },
+    "wiki-L2C2": {
+      "status": "sourced",
+      "y": 0.344
+    },
+    "wiki-L3C1": {
+      "status": "sourced",
+      "y": 2.887
+    },
+    "wiki-L3C2": {
+      "status": "sourced",
+      "y": 2.973
+    },
+    "wiki-L3C3": {
+      "status": "sourced",
+      "y": 3.303
+    },
+    "wiki-L3C4": {
+      "status": "sourced",
+      "y": 3.578
+    },
+    "wiki-L4C1": {
+      "status": "sourced",
+      "y": 0.499
+    },
+    "wiki-L4C2": {
+      "status": "sourced",
+      "y": 2.803
+    },
+    "wiki-L5C1": {
+      "status": "sourced",
+      "y": 0.514
+    },
+    "wiki-L5C3": {
+      "status": "sourced",
+      "y": 2.758
+    },
+    "wiki-L6C1": {
+      "status": "sourced",
+      "y": 3.652
+    },
+    "wiki-L7C1": {
+      "status": "sourced",
+      "y": 5.059
+    },
+    "wiki-L7C2": {
+      "status": "sourced",
+      "y": 6.837
+    },
+    "wiki-L8C1": {
+      "status": "sourced",
+      "y": 7.078
+    },
+    "wiki-L9C1": {
+      "status": "sourced",
+      "y": 5.392
+    },
+    "natgeo-L5C2": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "wiki-L5C4": {
+      "status": "sourced",
+      "y": 2.775
+    },
+    "wikiapp-L3C1": {
+      "status": "sourced",
+      "y": 0.499
+    },
+    "wikiapp-L3C2": {
+      "status": "sourced",
+      "y": 0.499
+    },
+    "wikiapp-L3C3": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "wikiapp-L3C4": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "wikiapp-L4C2": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "wikiapp-L5C3": {
+      "status": "sourced",
+      "y": 0.518
+    },
+    "wikiapp-L5C4": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "wikiapp-L6C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "wikiapp-L7C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "wikiapp-L7C2": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "wikiapp-L8C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "wikiapp-L9C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "wiki-L9C2": {
+      "status": "sourced",
+      "y": 0.5
+    }
+  }
+}

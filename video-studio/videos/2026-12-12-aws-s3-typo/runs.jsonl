@@ -1,0 +1,21 @@
+{"at": "2026-12-12T23:20:21", "stage": "lint", "status": "ok", "seconds": 0.0}
+{"at": "2026-12-12T23:20:44", "stage": "proof", "status": "ok", "seconds": 22.52, "screenshots": 17}
+{"at": "2026-12-12T23:21:10", "stage": "voice", "status": "ok", "seconds": 26.42, "fish_chars": 764, "lines": 9}
+{"at": "2026-12-12T23:21:15", "stage": "mix", "status": "ok", "seconds": 4.96, "film_s": 52.21}
+{"at": "2026-12-12T23:22:09", "stage": "words", "status": "ok", "seconds": 54.05, "words": 128}
+{"at": "2026-12-12T23:23:13", "stage": "mood", "status": "failed:mood: Gemini unreachable on judge for shot 1: The read operation timed out", "seconds": 63.89, "gemini_images": 0}
+{"at": "2026-12-12T23:23:40", "stage": "lint", "status": "ok", "seconds": 0.0}
+{"at": "2026-12-12T23:24:44", "stage": "mood", "status": "failed:mood: Gemini unreachable on judge for shot 1: The read operation timed out", "seconds": 63.89, "gemini_images": 0}
+{"at": "2026-12-12T23:28:49", "stage": "lint", "status": "ok", "seconds": 0.0}
+{"at": "2026-12-12T23:28:49", "stage": "mood", "status": "cached", "seconds": 0.0, "gemini_images": 0}
+{"at": "2026-12-12T23:28:49", "stage": "compose", "status": "ok", "seconds": 0.11, "shots": 18, "captions": 28, "film_s": 52.21, "anchor_warnings": 0}
+{"at": "2026-12-12T23:28:51", "stage": "audio", "status": "ok", "seconds": 2.13, "cuts": 17}
+{"at": "2026-12-12T23:29:59", "stage": "check", "status": "failed:exit 1", "seconds": 68.22}
+{"at": "2026-12-12T23:30:52", "stage": "lint", "status": "ok", "seconds": 0.0}
+{"at": "2026-12-12T23:30:53", "stage": "compose", "status": "ok", "seconds": 0.95, "shots": 18, "captions": 28, "film_s": 52.21, "anchor_warnings": 0}
+{"at": "2026-12-12T23:31:02", "stage": "audio", "status": "ok", "seconds": 8.59, "cuts": 17}
+{"at": "2026-12-12T23:32:20", "stage": "check", "status": "ok", "seconds": 77.62}
+{"at": "2026-12-12T23:42:22", "stage": "render", "status": "ok", "seconds": 602.81}
+{"at": "2026-12-12T23:42:42", "stage": "review", "status": "ok", "seconds": 19.4}
+{"at": "2026-12-12T23:42:45", "stage": "score", "status": "ok", "seconds": 3.63}
+{"at": "2026-12-12T23:42:45", "stage": "pipeline", "status": "ok", "seconds": 713.01}

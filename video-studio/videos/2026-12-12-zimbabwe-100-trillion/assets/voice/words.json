@@ -1,0 +1,1050 @@
+[
+  {
+    "line": 1,
+    "i": 1,
+    "text": "This",
+    "start": 0.2,
+    "end": 0.35,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 2,
+    "text": "is",
+    "start": 0.39,
+    "end": 0.53,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 3,
+    "text": "a",
+    "start": 0.53,
+    "end": 0.61,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 4,
+    "text": "100",
+    "start": 0.62,
+    "end": 1.51,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 5,
+    "text": "trillion",
+    "start": 1.51,
+    "end": 2.22,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 6,
+    "text": "dollar",
+    "start": 2.22,
+    "end": 2.23,
+    "matched": false
+  },
+  {
+    "line": 1,
+    "i": 7,
+    "text": "note,",
+    "start": 2.22,
+    "end": 2.33,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 8,
+    "text": "from",
+    "start": 2.63,
+    "end": 2.92,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 9,
+    "text": "Zimbabwe.",
+    "start": 2.92,
+    "end": 3.84,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 1,
+    "text": "It",
+    "start": 4.071,
+    "end": 4.081,
+    "matched": false
+  },
+  {
+    "line": 2,
+    "i": 2,
+    "text": "came",
+    "start": 4.071,
+    "end": 4.32,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 3,
+    "text": "out",
+    "start": 4.32,
+    "end": 4.56,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 4,
+    "text": "on",
+    "start": 4.56,
+    "end": 4.72,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 5,
+    "text": "January",
+    "start": 4.72,
+    "end": 5.15,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 6,
+    "text": "16th,",
+    "start": 5.32,
+    "end": 5.89,
+    "matched": false
+  },
+  {
+    "line": 2,
+    "i": 7,
+    "text": "2009.",
+    "start": 5.89,
+    "end": 7.11,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 8,
+    "text": "On",
+    "start": 7.11,
+    "end": 7.31,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 9,
+    "text": "day",
+    "start": 7.31,
+    "end": 7.46,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 10,
+    "text": "one,",
+    "start": 7.51,
+    "end": 7.86,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 11,
+    "text": "it",
+    "start": 7.86,
+    "end": 8.01,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 12,
+    "text": "was",
+    "start": 8.01,
+    "end": 8.23,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 13,
+    "text": "worth",
+    "start": 8.23,
+    "end": 8.61,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 14,
+    "text": "about",
+    "start": 8.61,
+    "end": 8.99,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 15,
+    "text": "30",
+    "start": 8.99,
+    "end": 9.45,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 16,
+    "text": "US",
+    "start": 9.45,
+    "end": 9.75,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 17,
+    "text": "dollars.",
+    "start": 9.75,
+    "end": 10.44,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 1,
+    "text": "Two",
+    "start": 10.704,
+    "end": 10.704,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 2,
+    "text": "months",
+    "start": 10.704,
+    "end": 11.08,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 3,
+    "text": "earlier,",
+    "start": 11.08,
+    "end": 11.68,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 4,
+    "text": "in",
+    "start": 11.68,
+    "end": 11.8,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 5,
+    "text": "mid-November",
+    "start": 11.96,
+    "end": 12.6,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 6,
+    "text": "2008,",
+    "start": 12.6,
+    "end": 13.55,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 7,
+    "text": "inflation",
+    "start": 13.55,
+    "end": 13.85,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 8,
+    "text": "peaked",
+    "start": 13.85,
+    "end": 14.2,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 9,
+    "text": "at",
+    "start": 14.2,
+    "end": 14.55,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 10,
+    "text": "89.7",
+    "start": 14.55,
+    "end": 15.6,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 11,
+    "text": "sextillion",
+    "start": 15.6,
+    "end": 16.56,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 12,
+    "text": "percent",
+    "start": 16.56,
+    "end": 16.88,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 13,
+    "text": "a",
+    "start": 16.88,
+    "end": 17.04,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 14,
+    "text": "year.",
+    "start": 17.04,
+    "end": 17.76,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 1,
+    "text": "The",
+    "start": 18.048,
+    "end": 18.048,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 2,
+    "text": "currency",
+    "start": 18.048,
+    "end": 18.51,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 3,
+    "text": "was",
+    "start": 18.51,
+    "end": 18.66,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 4,
+    "text": "losing",
+    "start": 18.78,
+    "end": 19.07,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 5,
+    "text": "half",
+    "start": 19.24,
+    "end": 19.39,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 6,
+    "text": "its",
+    "start": 19.39,
+    "end": 19.59,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 7,
+    "text": "value",
+    "start": 19.59,
+    "end": 19.93,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 8,
+    "text": "every",
+    "start": 19.93,
+    "end": 20.09,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 9,
+    "text": "24",
+    "start": 20.39,
+    "end": 20.68,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 10,
+    "text": "hours",
+    "start": 20.68,
+    "end": 20.99,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 11,
+    "text": "and",
+    "start": 21.01,
+    "end": 21.13,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 12,
+    "text": "42",
+    "start": 21.13,
+    "end": 21.28,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 13,
+    "text": "minutes.",
+    "start": 21.83,
+    "end": 22.4,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 1,
+    "text": "The",
+    "start": 22.632,
+    "end": 22.632,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 2,
+    "text": "government",
+    "start": 22.632,
+    "end": 23.15,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 3,
+    "text": "had",
+    "start": 23.15,
+    "end": 23.3,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 4,
+    "text": "been",
+    "start": 23.42,
+    "end": 23.55,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 5,
+    "text": "printing",
+    "start": 23.55,
+    "end": 24.01,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 6,
+    "text": "money",
+    "start": 24.01,
+    "end": 24.3,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 7,
+    "text": "to",
+    "start": 24.3,
+    "end": 24.41,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 8,
+    "text": "pay",
+    "start": 24.41,
+    "end": 24.58,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 9,
+    "text": "for",
+    "start": 24.58,
+    "end": 24.73,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 10,
+    "text": "its",
+    "start": 24.75,
+    "end": 24.77,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 11,
+    "text": "war",
+    "start": 25.03,
+    "end": 25.09,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 12,
+    "text": "in",
+    "start": 25.09,
+    "end": 25.2,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 13,
+    "text": "the",
+    "start": 25.2,
+    "end": 25.37,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 14,
+    "text": "Congo.",
+    "start": 25.37,
+    "end": 25.79,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 1,
+    "text": "So",
+    "start": 26.177,
+    "end": 26.187,
+    "matched": false
+  },
+  {
+    "line": 6,
+    "i": 2,
+    "text": "the",
+    "start": 26.177,
+    "end": 26.19,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 3,
+    "text": "central",
+    "start": 26.19,
+    "end": 26.57,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 4,
+    "text": "bank",
+    "start": 26.57,
+    "end": 26.79,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 5,
+    "text": "kept",
+    "start": 26.79,
+    "end": 27.01,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 6,
+    "text": "printing",
+    "start": 27.01,
+    "end": 27.45,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 7,
+    "text": "bigger",
+    "start": 27.45,
+    "end": 27.78,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 8,
+    "text": "and",
+    "start": 27.78,
+    "end": 27.93,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 9,
+    "text": "bigger",
+    "start": 27.93,
+    "end": 28.25,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 10,
+    "text": "notes",
+    "start": 28.25,
+    "end": 28.55,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 11,
+    "text": "to",
+    "start": 28.55,
+    "end": 28.65,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 12,
+    "text": "keep",
+    "start": 28.65,
+    "end": 28.87,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 13,
+    "text": "up.",
+    "start": 28.87,
+    "end": 29.19,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 1,
+    "text": "Zimbabwe",
+    "start": 29.96,
+    "end": 30.41,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 2,
+    "text": "cut",
+    "start": 30.41,
+    "end": 30.65,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 3,
+    "text": "zeros",
+    "start": 30.65,
+    "end": 31.08,
+    "matched": false
+  },
+  {
+    "line": 7,
+    "i": 4,
+    "text": "off",
+    "start": 31.24,
+    "end": 31.37,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 5,
+    "text": "its",
+    "start": 31.37,
+    "end": 31.61,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 6,
+    "text": "dollar",
+    "start": 31.61,
+    "end": 32.03,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 7,
+    "text": "three",
+    "start": 32.39,
+    "end": 32.51,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 8,
+    "text": "times:",
+    "start": 32.51,
+    "end": 33.03,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 9,
+    "text": "three",
+    "start": 33.23,
+    "end": 33.44,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 10,
+    "text": "in",
+    "start": 33.44,
+    "end": 33.6,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 11,
+    "text": "2006,",
+    "start": 33.6,
+    "end": 34.72,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 12,
+    "text": "ten",
+    "start": 34.72,
+    "end": 35.18,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 13,
+    "text": "in",
+    "start": 35.18,
+    "end": 35.32,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 14,
+    "text": "2008,",
+    "start": 35.37,
+    "end": 36.36,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 15,
+    "text": "and",
+    "start": 36.36,
+    "end": 36.51,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 16,
+    "text": "twelve",
+    "start": 36.51,
+    "end": 37.11,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 17,
+    "text": "in",
+    "start": 37.11,
+    "end": 37.18,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 18,
+    "text": "2009.",
+    "start": 37.25,
+    "end": 38.4,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 1,
+    "text": "It",
+    "start": 38.55,
+    "end": 38.6,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 2,
+    "text": "didn't",
+    "start": 38.6,
+    "end": 38.97,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 3,
+    "text": "work.",
+    "start": 38.97,
+    "end": 39.52,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 4,
+    "text": "On",
+    "start": 39.52,
+    "end": 39.72,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 5,
+    "text": "April",
+    "start": 39.72,
+    "end": 40.05,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 6,
+    "text": "12th,",
+    "start": 40.05,
+    "end": 40.66,
+    "matched": false
+  },
+  {
+    "line": 8,
+    "i": 7,
+    "text": "2009,",
+    "start": 40.66,
+    "end": 41.76,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 8,
+    "text": "Zimbabwe",
+    "start": 41.76,
+    "end": 42.3,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 9,
+    "text": "gave",
+    "start": 42.3,
+    "end": 42.57,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 10,
+    "text": "up",
+    "start": 42.57,
+    "end": 42.7,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 11,
+    "text": "its",
+    "start": 42.7,
+    "end": 42.89,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 12,
+    "text": "own",
+    "start": 42.89,
+    "end": 42.99,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 13,
+    "text": "currency",
+    "start": 43.59,
+    "end": 43.67,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 14,
+    "text": "for",
+    "start": 43.73,
+    "end": 43.84,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 15,
+    "text": "the",
+    "start": 43.84,
+    "end": 44.1,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 16,
+    "text": "US",
+    "start": 44.1,
+    "end": 44.22,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 17,
+    "text": "dollar",
+    "start": 44.27,
+    "end": 44.73,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 18,
+    "text": "and",
+    "start": 44.8,
+    "end": 44.91,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 19,
+    "text": "the",
+    "start": 44.96,
+    "end": 45.05,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 20,
+    "text": "South",
+    "start": 45.05,
+    "end": 45.24,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 21,
+    "text": "African",
+    "start": 45.52,
+    "end": 45.96,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 22,
+    "text": "rand.",
+    "start": 45.96,
+    "end": 46.46,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 1,
+    "text": "Today,",
+    "start": 46.82,
+    "end": 47.07,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 2,
+    "text": "collectors",
+    "start": 47.07,
+    "end": 47.69,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 3,
+    "text": "pay",
+    "start": 47.69,
+    "end": 47.87,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 4,
+    "text": "far",
+    "start": 47.87,
+    "end": 48.04,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 5,
+    "text": "more",
+    "start": 48.12,
+    "end": 48.3,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 6,
+    "text": "than",
+    "start": 48.3,
+    "end": 48.55,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 7,
+    "text": "face",
+    "start": 48.55,
+    "end": 48.8,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 8,
+    "text": "value",
+    "start": 48.8,
+    "end": 48.97,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 9,
+    "text": "for",
+    "start": 49.27,
+    "end": 49.29,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 10,
+    "text": "these",
+    "start": 49.29,
+    "end": 49.6,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 11,
+    "text": "notes.",
+    "start": 49.6,
+    "end": 50.04,
+    "matched": true
+  }
+]

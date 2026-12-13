@@ -1,0 +1,1364 @@
+[
+  {
+    "text": "Two",
+    "start": 0,
+    "end": 0.17,
+    "id": "w0"
+  },
+  {
+    "text": "years",
+    "start": 0.38,
+    "end": 0.46,
+    "id": "w1"
+  },
+  {
+    "text": "ago,",
+    "start": 0.46,
+    "end": 0.74,
+    "id": "w2"
+  },
+  {
+    "text": "he",
+    "start": 0.74,
+    "end": 0.85,
+    "id": "w3"
+  },
+  {
+    "text": "was",
+    "start": 0.85,
+    "end": 0.98,
+    "id": "w4"
+  },
+  {
+    "text": "ranked",
+    "start": 1.11,
+    "end": 1.37,
+    "id": "w5"
+  },
+  {
+    "text": "46th",
+    "start": 1.37,
+    "end": 1.79,
+    "id": "w6"
+  },
+  {
+    "text": "in",
+    "start": 1.89,
+    "end": 1.94,
+    "id": "w7"
+  },
+  {
+    "text": "the",
+    "start": 1.94,
+    "end": 2.11,
+    "id": "w8"
+  },
+  {
+    "text": "world.",
+    "start": 2.11,
+    "end": 2.52,
+    "id": "w9"
+  },
+  {
+    "text": "Today,",
+    "start": 2.79,
+    "end": 3.03,
+    "id": "w10"
+  },
+  {
+    "text": "he's",
+    "start": 3.03,
+    "end": 3.25,
+    "id": "w11"
+  },
+  {
+    "text": "the",
+    "start": 3.31,
+    "end": 3.42,
+    "id": "w12"
+  },
+  {
+    "text": "world",
+    "start": 3.45,
+    "end": 3.7,
+    "id": "w13"
+  },
+  {
+    "text": "chess",
+    "start": 3.7,
+    "end": 3.98,
+    "id": "w14"
+  },
+  {
+    "text": "champion.",
+    "start": 3.98,
+    "end": 4.48,
+    "id": "w15"
+  },
+  {
+    "text": "This",
+    "start": 4.48,
+    "end": 4.98,
+    "id": "w16"
+  },
+  {
+    "text": "is",
+    "start": 4.98,
+    "end": 5.05,
+    "id": "w17"
+  },
+  {
+    "text": "Javakir",
+    "start": 5.33,
+    "end": 5.71,
+    "id": "w18"
+  },
+  {
+    "text": "Cinderov.",
+    "start": 5.71,
+    "end": 6.67,
+    "id": "w19"
+  },
+  {
+    "text": "He's",
+    "start": 6.67,
+    "end": 6.93,
+    "id": "w20"
+  },
+  {
+    "text": "21",
+    "start": 6.93,
+    "end": 7.32,
+    "id": "w21"
+  },
+  {
+    "text": "from",
+    "start": 7.32,
+    "end": 7.49,
+    "id": "w22"
+  },
+  {
+    "text": "Uzbekistan.",
+    "start": 7.77,
+    "end": 8.4,
+    "id": "w23"
+  },
+  {
+    "text": "So",
+    "start": 8.43,
+    "end": 8.51,
+    "id": "w24"
+  },
+  {
+    "text": "how",
+    "start": 8.51,
+    "end": 8.66,
+    "id": "w25"
+  },
+  {
+    "text": "does",
+    "start": 8.66,
+    "end": 8.86,
+    "id": "w26"
+  },
+  {
+    "text": "a",
+    "start": 8.86,
+    "end": 8.91,
+    "id": "w27"
+  },
+  {
+    "text": "player",
+    "start": 8.91,
+    "end": 9.21,
+    "id": "w28"
+  },
+  {
+    "text": "even",
+    "start": 9.21,
+    "end": 9.41,
+    "id": "w29"
+  },
+  {
+    "text": "get",
+    "start": 9.41,
+    "end": 9.51,
+    "id": "w30"
+  },
+  {
+    "text": "a",
+    "start": 9.51,
+    "end": 9.66,
+    "id": "w31"
+  },
+  {
+    "text": "shot",
+    "start": 9.66,
+    "end": 9.81,
+    "id": "w32"
+  },
+  {
+    "text": "at",
+    "start": 9.81,
+    "end": 9.91,
+    "id": "w33"
+  },
+  {
+    "text": "the",
+    "start": 9.91,
+    "end": 10.06,
+    "id": "w34"
+  },
+  {
+    "text": "world",
+    "start": 10.06,
+    "end": 10.35,
+    "id": "w35"
+  },
+  {
+    "text": "title?",
+    "start": 10.35,
+    "end": 10.76,
+    "id": "w36"
+  },
+  {
+    "text": "Step",
+    "start": 10.76,
+    "end": 12.1,
+    "id": "w37"
+  },
+  {
+    "text": "one,",
+    "start": 12.1,
+    "end": 12.25,
+    "id": "w38"
+  },
+  {
+    "text": "the",
+    "start": 12.49,
+    "end": 12.75,
+    "id": "w39"
+  },
+  {
+    "text": "World",
+    "start": 12.75,
+    "end": 13.54,
+    "id": "w40"
+  },
+  {
+    "text": "Cup.",
+    "start": 13.57,
+    "end": 14.27,
+    "id": "w41"
+  },
+  {
+    "text": "206",
+    "start": 14.27,
+    "end": 14.58,
+    "id": "w42"
+  },
+  {
+    "text": "of",
+    "start": 14.88,
+    "end": 14.91,
+    "id": "w43"
+  },
+  {
+    "text": "the",
+    "start": 14.92,
+    "end": 15.08,
+    "id": "w44"
+  },
+  {
+    "text": "world's",
+    "start": 15.08,
+    "end": 15.48,
+    "id": "w45"
+  },
+  {
+    "text": "best",
+    "start": 15.48,
+    "end": 15.71,
+    "id": "w46"
+  },
+  {
+    "text": "players",
+    "start": 15.71,
+    "end": 16.12,
+    "id": "w47"
+  },
+  {
+    "text": "in",
+    "start": 16.12,
+    "end": 16.23,
+    "id": "w48"
+  },
+  {
+    "text": "a",
+    "start": 16.23,
+    "end": 16.29,
+    "id": "w49"
+  },
+  {
+    "text": "pure",
+    "start": 16.29,
+    "end": 16.51,
+    "id": "w50"
+  },
+  {
+    "text": "knockout.",
+    "start": 16.51,
+    "end": 17.26,
+    "id": "w51"
+  },
+  {
+    "text": "Lose",
+    "start": 17.46,
+    "end": 17.48,
+    "id": "w52"
+  },
+  {
+    "text": "a",
+    "start": 17.48,
+    "end": 17.53,
+    "id": "w53"
+  },
+  {
+    "text": "match",
+    "start": 17.53,
+    "end": 17.81,
+    "id": "w54"
+  },
+  {
+    "text": "and",
+    "start": 17.81,
+    "end": 17.95,
+    "id": "w55"
+  },
+  {
+    "text": "you're",
+    "start": 18.04,
+    "end": 18.29,
+    "id": "w56"
+  },
+  {
+    "text": "out.",
+    "start": 18.29,
+    "end": 18.5,
+    "id": "w57"
+  },
+  {
+    "text": "Last",
+    "start": 18.5,
+    "end": 19.64,
+    "id": "w58"
+  },
+  {
+    "text": "November",
+    "start": 19.64,
+    "end": 19.84,
+    "id": "w59"
+  },
+  {
+    "text": "at",
+    "start": 19.84,
+    "end": 20.02,
+    "id": "w60"
+  },
+  {
+    "text": "just",
+    "start": 20.06,
+    "end": 20.5,
+    "id": "w61"
+  },
+  {
+    "text": "19,",
+    "start": 20.51,
+    "end": 21.23,
+    "id": "w62"
+  },
+  {
+    "text": "Cinderov",
+    "start": 21.26,
+    "end": 21.72,
+    "id": "w63"
+  },
+  {
+    "text": "won",
+    "start": 21.72,
+    "end": 21.78,
+    "id": "w64"
+  },
+  {
+    "text": "it,",
+    "start": 22.02,
+    "end": 22.16,
+    "id": "w65"
+  },
+  {
+    "text": "the",
+    "start": 22.17,
+    "end": 22.31,
+    "id": "w66"
+  },
+  {
+    "text": "youngest",
+    "start": 22.31,
+    "end": 22.66,
+    "id": "w67"
+  },
+  {
+    "text": "World",
+    "start": 22.71,
+    "end": 22.96,
+    "id": "w68"
+  },
+  {
+    "text": "Cup",
+    "start": 22.96,
+    "end": 23.05,
+    "id": "w69"
+  },
+  {
+    "text": "winner",
+    "start": 23.1,
+    "end": 23.41,
+    "id": "w70"
+  },
+  {
+    "text": "ever,",
+    "start": 23.41,
+    "end": 23.71,
+    "id": "w71"
+  },
+  {
+    "text": "the",
+    "start": 23.71,
+    "end": 23.79,
+    "id": "w72"
+  },
+  {
+    "text": "top",
+    "start": 23.79,
+    "end": 24.02,
+    "id": "w73"
+  },
+  {
+    "text": "three",
+    "start": 24.02,
+    "end": 24.27,
+    "id": "w74"
+  },
+  {
+    "text": "qualify",
+    "start": 24.62,
+    "end": 24.63,
+    "id": "w75"
+  },
+  {
+    "text": "for",
+    "start": 24.63,
+    "end": 24.75,
+    "id": "w76"
+  },
+  {
+    "text": "the",
+    "start": 24.79,
+    "end": 24.88,
+    "id": "w77"
+  },
+  {
+    "text": "candidates",
+    "start": 24.94,
+    "end": 25.44,
+    "id": "w78"
+  },
+  {
+    "text": "tournament.",
+    "start": 25.44,
+    "end": 26.14,
+    "id": "w79"
+  },
+  {
+    "text": "Step",
+    "start": 26.14,
+    "end": 26.96,
+    "id": "w80"
+  },
+  {
+    "text": "two,",
+    "start": 26.96,
+    "end": 27.17,
+    "id": "w81"
+  },
+  {
+    "text": "the",
+    "start": 27.17,
+    "end": 27.34,
+    "id": "w82"
+  },
+  {
+    "text": "candidates",
+    "start": 27.37,
+    "end": 28.03,
+    "id": "w83"
+  },
+  {
+    "text": "in",
+    "start": 28.05,
+    "end": 28.06,
+    "id": "w84"
+  },
+  {
+    "text": "Cyprus.",
+    "start": 28.19,
+    "end": 28.77,
+    "id": "w85"
+  },
+  {
+    "text": "Eight",
+    "start": 28.77,
+    "end": 29.06,
+    "id": "w86"
+  },
+  {
+    "text": "challengers,",
+    "start": 29.37,
+    "end": 29.96,
+    "id": "w87"
+  },
+  {
+    "text": "14",
+    "start": 29.96,
+    "end": 30.36,
+    "id": "w88"
+  },
+  {
+    "text": "rounds.",
+    "start": 30.36,
+    "end": 31.01,
+    "id": "w89"
+  },
+  {
+    "text": "He",
+    "start": 31.01,
+    "end": 31.11,
+    "id": "w90"
+  },
+  {
+    "text": "won",
+    "start": 31.11,
+    "end": 31.42,
+    "id": "w91"
+  },
+  {
+    "text": "six,",
+    "start": 31.42,
+    "end": 31.84,
+    "id": "w92"
+  },
+  {
+    "text": "lost",
+    "start": 31.95,
+    "end": 32.38,
+    "id": "w93"
+  },
+  {
+    "text": "none,",
+    "start": 32.38,
+    "end": 32.62,
+    "id": "w94"
+  },
+  {
+    "text": "and",
+    "start": 32.7,
+    "end": 32.81,
+    "id": "w95"
+  },
+  {
+    "text": "finished",
+    "start": 32.81,
+    "end": 33.06,
+    "id": "w96"
+  },
+  {
+    "text": "a",
+    "start": 33.06,
+    "end": 33.33,
+    "id": "w97"
+  },
+  {
+    "text": "point-and-a-half",
+    "start": 33.33,
+    "end": 33.94,
+    "id": "w98"
+  },
+  {
+    "text": "clear",
+    "start": 34.16,
+    "end": 34.31,
+    "id": "w99"
+  },
+  {
+    "text": "of",
+    "start": 34.31,
+    "end": 34.37,
+    "id": "w100"
+  },
+  {
+    "text": "everyone.",
+    "start": 34.41,
+    "end": 34.82,
+    "id": "w101"
+  },
+  {
+    "text": "Step",
+    "start": 34.82,
+    "end": 35.37,
+    "id": "w102"
+  },
+  {
+    "text": "three,",
+    "start": 35.37,
+    "end": 35.92,
+    "id": "w103"
+  },
+  {
+    "text": "a",
+    "start": 35.92,
+    "end": 36.47,
+    "id": "w104"
+  },
+  {
+    "text": "14-game",
+    "start": 36.47,
+    "end": 37.02,
+    "id": "w105"
+  },
+  {
+    "text": "match",
+    "start": 37.02,
+    "end": 37.57,
+    "id": "w106"
+  },
+  {
+    "text": "against",
+    "start": 37.57,
+    "end": 38.12,
+    "id": "w107"
+  },
+  {
+    "text": "the",
+    "start": 38.12,
+    "end": 38.3,
+    "id": "w108"
+  },
+  {
+    "text": "reigning",
+    "start": 38.3,
+    "end": 39.04,
+    "id": "w109"
+  },
+  {
+    "text": "world",
+    "start": 39.04,
+    "end": 39.48,
+    "id": "w110"
+  },
+  {
+    "text": "chess",
+    "start": 39.57,
+    "end": 39.96,
+    "id": "w111"
+  },
+  {
+    "text": "champion,",
+    "start": 39.96,
+    "end": 40.8,
+    "id": "w112"
+  },
+  {
+    "text": "India's",
+    "start": 40.99,
+    "end": 41.56,
+    "id": "w113"
+  },
+  {
+    "text": "Gukesh.",
+    "start": 41.56,
+    "end": 42.21,
+    "id": "w114"
+  },
+  {
+    "text": "Every",
+    "start": 42.21,
+    "end": 43.04,
+    "id": "w115"
+  },
+  {
+    "text": "game",
+    "start": 43.04,
+    "end": 43.1,
+    "id": "w116"
+  },
+  {
+    "text": "won",
+    "start": 43.1,
+    "end": 43.31,
+    "id": "w117"
+  },
+  {
+    "text": "is",
+    "start": 43.37,
+    "end": 43.49,
+    "id": "w118"
+  },
+  {
+    "text": "worth",
+    "start": 43.49,
+    "end": 43.92,
+    "id": "w119"
+  },
+  {
+    "text": "$200,000.",
+    "start": 43.92,
+    "end": 45.06,
+    "id": "w120"
+  },
+  {
+    "text": "The",
+    "start": 45.06,
+    "end": 45.7,
+    "id": "w121"
+  },
+  {
+    "text": "first",
+    "start": 45.7,
+    "end": 45.73,
+    "id": "w122"
+  },
+  {
+    "text": "four",
+    "start": 45.73,
+    "end": 46.14,
+    "id": "w123"
+  },
+  {
+    "text": "games",
+    "start": 46.14,
+    "end": 46.48,
+    "id": "w124"
+  },
+  {
+    "text": "are",
+    "start": 46.49,
+    "end": 46.68,
+    "id": "w125"
+  },
+  {
+    "text": "all",
+    "start": 46.81,
+    "end": 46.99,
+    "id": "w126"
+  },
+  {
+    "text": "draws.",
+    "start": 46.99,
+    "end": 47.66,
+    "id": "w127"
+  },
+  {
+    "text": "Then",
+    "start": 47.66,
+    "end": 48.32,
+    "id": "w128"
+  },
+  {
+    "text": "Cinderov",
+    "start": 48.32,
+    "end": 48.73,
+    "id": "w129"
+  },
+  {
+    "text": "draws",
+    "start": 48.76,
+    "end": 49.16,
+    "id": "w130"
+  },
+  {
+    "text": "first",
+    "start": 49.16,
+    "end": 49.57,
+    "id": "w131"
+  },
+  {
+    "text": "blood",
+    "start": 49.58,
+    "end": 50.02,
+    "id": "w132"
+  },
+  {
+    "text": "in",
+    "start": 50.02,
+    "end": 50.11,
+    "id": "w133"
+  },
+  {
+    "text": "game",
+    "start": 50.21,
+    "end": 50.54,
+    "id": "w134"
+  },
+  {
+    "text": "five",
+    "start": 50.54,
+    "end": 50.8,
+    "id": "w135"
+  },
+  {
+    "text": "and",
+    "start": 51.11,
+    "end": 51.2,
+    "id": "w136"
+  },
+  {
+    "text": "wins",
+    "start": 51.2,
+    "end": 51.45,
+    "id": "w137"
+  },
+  {
+    "text": "game",
+    "start": 51.64,
+    "end": 52.08,
+    "id": "w138"
+  },
+  {
+    "text": "six",
+    "start": 52.08,
+    "end": 52.36,
+    "id": "w139"
+  },
+  {
+    "text": "too,",
+    "start": 52.41,
+    "end": 52.85,
+    "id": "w140"
+  },
+  {
+    "text": "brilliantly,",
+    "start": 53.46,
+    "end": 53.55,
+    "id": "w141"
+  },
+  {
+    "text": "back-to-back.",
+    "start": 53.68,
+    "end": 54.17,
+    "id": "w142"
+  },
+  {
+    "text": "Gukesh",
+    "start": 55.16,
+    "end": 55.5,
+    "id": "w143"
+  },
+  {
+    "text": "strikes",
+    "start": 55.6,
+    "end": 55.91,
+    "id": "w144"
+  },
+  {
+    "text": "back",
+    "start": 55.91,
+    "end": 56.14,
+    "id": "w145"
+  },
+  {
+    "text": "in",
+    "start": 56.14,
+    "end": 56.27,
+    "id": "w146"
+  },
+  {
+    "text": "game",
+    "start": 56.27,
+    "end": 56.51,
+    "id": "w147"
+  },
+  {
+    "text": "11,",
+    "start": 56.51,
+    "end": 56.95,
+    "id": "w148"
+  },
+  {
+    "text": "his",
+    "start": 57.05,
+    "end": 57.12,
+    "id": "w149"
+  },
+  {
+    "text": "first",
+    "start": 57.16,
+    "end": 57.44,
+    "id": "w150"
+  },
+  {
+    "text": "win",
+    "start": 57.44,
+    "end": 57.62,
+    "id": "w151"
+  },
+  {
+    "text": "of",
+    "start": 57.62,
+    "end": 57.68,
+    "id": "w152"
+  },
+  {
+    "text": "the",
+    "start": 57.68,
+    "end": 57.95,
+    "id": "w153"
+  },
+  {
+    "text": "match,",
+    "start": 57.95,
+    "end": 58.29,
+    "id": "w154"
+  },
+  {
+    "text": "and",
+    "start": 58.29,
+    "end": 58.765,
+    "id": "w155"
+  },
+  {
+    "text": "Cinderov",
+    "start": 58.765,
+    "end": 59.24,
+    "id": "w156"
+  },
+  {
+    "text": "answers",
+    "start": 59.24,
+    "end": 59.31,
+    "id": "w157"
+  },
+  {
+    "text": "right",
+    "start": 59.31,
+    "end": 59.62,
+    "id": "w158"
+  },
+  {
+    "text": "away",
+    "start": 59.64,
+    "end": 59.84,
+    "id": "w159"
+  },
+  {
+    "text": "in",
+    "start": 59.97,
+    "end": 60.03,
+    "id": "w160"
+  },
+  {
+    "text": "game",
+    "start": 60.03,
+    "end": 60.29,
+    "id": "w161"
+  },
+  {
+    "text": "12",
+    "start": 60.29,
+    "end": 60.66,
+    "id": "w162"
+  },
+  {
+    "text": "on",
+    "start": 60.75,
+    "end": 60.82,
+    "id": "w163"
+  },
+  {
+    "text": "his",
+    "start": 60.82,
+    "end": 61.02,
+    "id": "w164"
+  },
+  {
+    "text": "21st",
+    "start": 61.02,
+    "end": 61.55,
+    "id": "w165"
+  },
+  {
+    "text": "birthday.",
+    "start": 61.65,
+    "end": 62.36,
+    "id": "w166"
+  },
+  {
+    "text": "A",
+    "start": 62.36,
+    "end": 62.52,
+    "id": "w167"
+  },
+  {
+    "text": "draw",
+    "start": 62.52,
+    "end": 62.68,
+    "id": "w168"
+  },
+  {
+    "text": "in",
+    "start": 62.68,
+    "end": 62.84,
+    "id": "w169"
+  },
+  {
+    "text": "game",
+    "start": 62.84,
+    "end": 62.98,
+    "id": "w170"
+  },
+  {
+    "text": "13",
+    "start": 63.22,
+    "end": 63.33,
+    "id": "w171"
+  },
+  {
+    "text": "makes",
+    "start": 63.33,
+    "end": 63.6,
+    "id": "w172"
+  },
+  {
+    "text": "the",
+    "start": 63.62,
+    "end": 63.79,
+    "id": "w173"
+  },
+  {
+    "text": "score",
+    "start": 63.79,
+    "end": 64.07,
+    "id": "w174"
+  },
+  {
+    "text": "seven-and-a-half",
+    "start": 64.07,
+    "end": 64.97,
+    "id": "w175"
+  },
+  {
+    "text": "to",
+    "start": 64.97,
+    "end": 65.08,
+    "id": "w176"
+  },
+  {
+    "text": "five-and-a-half.",
+    "start": 65.08,
+    "end": 66.25,
+    "id": "w177"
+  },
+  {
+    "text": "The",
+    "start": 66.29,
+    "end": 66.51,
+    "id": "w178"
+  },
+  {
+    "text": "title",
+    "start": 66.51,
+    "end": 66.88,
+    "id": "w179"
+  },
+  {
+    "text": "is",
+    "start": 66.94,
+    "end": 67.04,
+    "id": "w180"
+  },
+  {
+    "text": "his",
+    "start": 67.04,
+    "end": 67.27,
+    "id": "w181"
+  },
+  {
+    "text": "with",
+    "start": 67.27,
+    "end": 67.37,
+    "id": "w182"
+  },
+  {
+    "text": "a",
+    "start": 67.37,
+    "end": 67.64,
+    "id": "w183"
+  },
+  {
+    "text": "game",
+    "start": 67.64,
+    "end": 67.94,
+    "id": "w184"
+  },
+  {
+    "text": "to",
+    "start": 67.94,
+    "end": 68.21,
+    "id": "w185"
+  },
+  {
+    "text": "spare.",
+    "start": 68.21,
+    "end": 68.52,
+    "id": "w186"
+  },
+  {
+    "text": "And",
+    "start": 68.52,
+    "end": 68.833,
+    "id": "w187"
+  },
+  {
+    "text": "his",
+    "start": 68.833,
+    "end": 69.147,
+    "id": "w188"
+  },
+  {
+    "text": "whole",
+    "start": 69.147,
+    "end": 69.46,
+    "id": "w189"
+  },
+  {
+    "text": "year",
+    "start": 69.46,
+    "end": 69.64,
+    "id": "w190"
+  },
+  {
+    "text": "backs",
+    "start": 69.64,
+    "end": 70.02,
+    "id": "w191"
+  },
+  {
+    "text": "it",
+    "start": 70.02,
+    "end": 70.04,
+    "id": "w192"
+  },
+  {
+    "text": "up.",
+    "start": 70.17,
+    "end": 70.54,
+    "id": "w193"
+  },
+  {
+    "text": "The",
+    "start": 70.67,
+    "end": 70.74,
+    "id": "w194"
+  },
+  {
+    "text": "best",
+    "start": 70.74,
+    "end": 70.86,
+    "id": "w195"
+  },
+  {
+    "text": "classical",
+    "start": 70.94,
+    "end": 71.43,
+    "id": "w196"
+  },
+  {
+    "text": "performance",
+    "start": 71.43,
+    "end": 72.02,
+    "id": "w197"
+  },
+  {
+    "text": "rating",
+    "start": 72.02,
+    "end": 72.18,
+    "id": "w198"
+  },
+  {
+    "text": "of",
+    "start": 72.37,
+    "end": 72.44,
+    "id": "w199"
+  },
+  {
+    "text": "anyone",
+    "start": 72.44,
+    "end": 72.76,
+    "id": "w200"
+  },
+  {
+    "text": "in",
+    "start": 72.76,
+    "end": 72.85,
+    "id": "w201"
+  },
+  {
+    "text": "2026,",
+    "start": 72.9,
+    "end": 73.62,
+    "id": "w202"
+  },
+  {
+    "text": "28,",
+    "start": 73.64,
+    "end": 74.22,
+    "id": "w203"
+  },
+  {
+    "text": "31.",
+    "start": 74.43,
+    "end": 74.91,
+    "id": "w204"
+  },
+  {
+    "text": "Gukesh",
+    "start": 74.98,
+    "end": 75.31,
+    "id": "w205"
+  },
+  {
+    "text": "is",
+    "start": 75.31,
+    "end": 75.44,
+    "id": "w206"
+  },
+  {
+    "text": "33rd",
+    "start": 75.44,
+    "end": 75.97,
+    "id": "w207"
+  },
+  {
+    "text": "on",
+    "start": 76,
+    "end": 76.1,
+    "id": "w208"
+  },
+  {
+    "text": "that",
+    "start": 76.1,
+    "end": 76.34,
+    "id": "w209"
+  },
+  {
+    "text": "list.",
+    "start": 76.36,
+    "end": 76.85,
+    "id": "w210"
+  },
+  {
+    "text": "The",
+    "start": 76.85,
+    "end": 77.235,
+    "id": "w211"
+  },
+  {
+    "text": "pawn",
+    "start": 77.235,
+    "end": 77.62,
+    "id": "w212"
+  },
+  {
+    "text": "has",
+    "start": 77.62,
+    "end": 77.73,
+    "id": "w213"
+  },
+  {
+    "text": "reached",
+    "start": 78.01,
+    "end": 78.35,
+    "id": "w214"
+  },
+  {
+    "text": "the",
+    "start": 78.35,
+    "end": 78.6,
+    "id": "w215"
+  },
+  {
+    "text": "last",
+    "start": 78.73,
+    "end": 78.96,
+    "id": "w216"
+  },
+  {
+    "text": "rank.",
+    "start": 78.96,
+    "end": 79.58,
+    "id": "w217"
+  },
+  {
+    "text": "Javakir",
+    "start": 79.62,
+    "end": 80.01,
+    "id": "w218"
+  },
+  {
+    "text": "Cinderov",
+    "start": 80.01,
+    "end": 80.47,
+    "id": "w219"
+  },
+  {
+    "text": "is",
+    "start": 80.47,
+    "end": 80.58,
+    "id": "w220"
+  },
+  {
+    "text": "the",
+    "start": 80.58,
+    "end": 80.74,
+    "id": "w221"
+  },
+  {
+    "text": "19th",
+    "start": 80.74,
+    "end": 81.2,
+    "id": "w222"
+  },
+  {
+    "text": "undisputed",
+    "start": 81.21,
+    "end": 81.79,
+    "id": "w223"
+  },
+  {
+    "text": "world",
+    "start": 81.79,
+    "end": 82.06,
+    "id": "w224"
+  },
+  {
+    "text": "chess",
+    "start": 82.06,
+    "end": 82.15,
+    "id": "w225"
+  },
+  {
+    "text": "champion.",
+    "start": 82.15,
+    "end": 82.45,
+    "id": "w226"
+  }
+]

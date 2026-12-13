@@ -1,0 +1,809 @@
+{
+  "voice_sha": "1e7ac8c2db4bd05f",
+  "words": [
+    {
+      "text": "Australia",
+      "start": 0.27,
+      "end": 0.76,
+      "id": "w0"
+    },
+    {
+      "text": "once",
+      "start": 0.76,
+      "end": 1.08,
+      "id": "w1"
+    },
+    {
+      "text": "went",
+      "start": 1.1,
+      "end": 1.44,
+      "id": "w2"
+    },
+    {
+      "text": "to",
+      "start": 1.44,
+      "end": 1.61,
+      "id": "w3"
+    },
+    {
+      "text": "war",
+      "start": 1.61,
+      "end": 1.8,
+      "id": "w4"
+    },
+    {
+      "text": "with",
+      "start": 1.9,
+      "end": 2.17,
+      "id": "w5"
+    },
+    {
+      "text": "emus,",
+      "start": 2.18,
+      "end": 2.77,
+      "id": "w6"
+    },
+    {
+      "text": "and",
+      "start": 2.77,
+      "end": 3.1,
+      "id": "w7"
+    },
+    {
+      "text": "the",
+      "start": 3.1,
+      "end": 3.43,
+      "id": "w8"
+    },
+    {
+      "text": "emus",
+      "start": 3.43,
+      "end": 3.67,
+      "id": "w9"
+    },
+    {
+      "text": "won.",
+      "start": 4.19,
+      "end": 4.54,
+      "id": "w10"
+    },
+    {
+      "text": "It",
+      "start": 4.54,
+      "end": 4.8,
+      "id": "w11"
+    },
+    {
+      "text": "was",
+      "start": 4.8,
+      "end": 4.91,
+      "id": "w12"
+    },
+    {
+      "text": "1932,",
+      "start": 4.91,
+      "end": 5.96,
+      "id": "w13"
+    },
+    {
+      "text": "in",
+      "start": 5.96,
+      "end": 6.11,
+      "id": "w14"
+    },
+    {
+      "text": "the",
+      "start": 6.11,
+      "end": 6.33,
+      "id": "w15"
+    },
+    {
+      "text": "Campion",
+      "start": 6.33,
+      "end": 6.73,
+      "id": "w16"
+    },
+    {
+      "text": "district",
+      "start": 6.86,
+      "end": 7.45,
+      "id": "w17"
+    },
+    {
+      "text": "of",
+      "start": 7.45,
+      "end": 7.6,
+      "id": "w18"
+    },
+    {
+      "text": "Western",
+      "start": 7.6,
+      "end": 8.02,
+      "id": "w19"
+    },
+    {
+      "text": "Australia.",
+      "start": 8.02,
+      "end": 9.08,
+      "id": "w20"
+    },
+    {
+      "text": "After",
+      "start": 9.34,
+      "end": 9.39,
+      "id": "w21"
+    },
+    {
+      "text": "World",
+      "start": 9.39,
+      "end": 9.7,
+      "id": "w22"
+    },
+    {
+      "text": "War",
+      "start": 9.7,
+      "end": 9.89,
+      "id": "w23"
+    },
+    {
+      "text": "I,",
+      "start": 9.89,
+      "end": 10.07,
+      "id": "w24"
+    },
+    {
+      "text": "veterans",
+      "start": 10.07,
+      "end": 10.57,
+      "id": "w25"
+    },
+    {
+      "text": "were",
+      "start": 10.57,
+      "end": 10.82,
+      "id": "w26"
+    },
+    {
+      "text": "given",
+      "start": 10.82,
+      "end": 11.13,
+      "id": "w27"
+    },
+    {
+      "text": "land",
+      "start": 11.13,
+      "end": 11.26,
+      "id": "w28"
+    },
+    {
+      "text": "to",
+      "start": 11.34,
+      "end": 11.47,
+      "id": "w29"
+    },
+    {
+      "text": "farm",
+      "start": 11.7,
+      "end": 11.75,
+      "id": "w30"
+    },
+    {
+      "text": "wheat.",
+      "start": 11.75,
+      "end": 12.31,
+      "id": "w31"
+    },
+    {
+      "text": "Then",
+      "start": 12.31,
+      "end": 12.59,
+      "id": "w32"
+    },
+    {
+      "text": "about",
+      "start": 12.59,
+      "end": 12.75,
+      "id": "w33"
+    },
+    {
+      "text": "20,000",
+      "start": 12.85,
+      "end": 13.83,
+      "id": "w34"
+    },
+    {
+      "text": "emus",
+      "start": 13.83,
+      "end": 14.05,
+      "id": "w35"
+    },
+    {
+      "text": "showed",
+      "start": 14.05,
+      "end": 14.4,
+      "id": "w36"
+    },
+    {
+      "text": "up",
+      "start": 14.4,
+      "end": 14.47,
+      "id": "w37"
+    },
+    {
+      "text": "and",
+      "start": 14.51,
+      "end": 14.67,
+      "id": "w38"
+    },
+    {
+      "text": "wrecked",
+      "start": 14.94,
+      "end": 15.09,
+      "id": "w39"
+    },
+    {
+      "text": "their",
+      "start": 15.09,
+      "end": 15.38,
+      "id": "w40"
+    },
+    {
+      "text": "crops.",
+      "start": 15.38,
+      "end": 15.92,
+      "id": "w41"
+    },
+    {
+      "text": "So",
+      "start": 15.92,
+      "end": 16.22,
+      "id": "w42"
+    },
+    {
+      "text": "the",
+      "start": 16.22,
+      "end": 16.27,
+      "id": "w43"
+    },
+    {
+      "text": "ex-soldiers",
+      "start": 16.27,
+      "end": 16.95,
+      "id": "w44"
+    },
+    {
+      "text": "asked",
+      "start": 16.95,
+      "end": 17.25,
+      "id": "w45"
+    },
+    {
+      "text": "the",
+      "start": 17.26,
+      "end": 17.45,
+      "id": "w46"
+    },
+    {
+      "text": "government",
+      "start": 17.45,
+      "end": 18.08,
+      "id": "w47"
+    },
+    {
+      "text": "for",
+      "start": 18.08,
+      "end": 18.27,
+      "id": "w48"
+    },
+    {
+      "text": "machine",
+      "start": 18.27,
+      "end": 18.71,
+      "id": "w49"
+    },
+    {
+      "text": "guns",
+      "start": 18.71,
+      "end": 18.96,
+      "id": "w50"
+    },
+    {
+      "text": "and",
+      "start": 18.96,
+      "end": 19.15,
+      "id": "w51"
+    },
+    {
+      "text": "got",
+      "start": 19.15,
+      "end": 19.34,
+      "id": "w52"
+    },
+    {
+      "text": "them.",
+      "start": 19.34,
+      "end": 19.62,
+      "id": "w53"
+    },
+    {
+      "text": "Major",
+      "start": 20.12,
+      "end": 20.17,
+      "id": "w54"
+    },
+    {
+      "text": "Meredith",
+      "start": 20.17,
+      "end": 20.67,
+      "id": "w55"
+    },
+    {
+      "text": "of",
+      "start": 20.67,
+      "end": 20.78,
+      "id": "w56"
+    },
+    {
+      "text": "the",
+      "start": 20.78,
+      "end": 20.94,
+      "id": "w57"
+    },
+    {
+      "text": "Royal",
+      "start": 20.96,
+      "end": 21.28,
+      "id": "w58"
+    },
+    {
+      "text": "Australian",
+      "start": 21.28,
+      "end": 21.9,
+      "id": "w59"
+    },
+    {
+      "text": "Artillery",
+      "start": 21.9,
+      "end": 22.22,
+      "id": "w60"
+    },
+    {
+      "text": "took",
+      "start": 22.48,
+      "end": 22.66,
+      "id": "w61"
+    },
+    {
+      "text": "three",
+      "start": 22.73,
+      "end": 23.01,
+      "id": "w62"
+    },
+    {
+      "text": "soldiers,",
+      "start": 23.01,
+      "end": 23.53,
+      "id": "w63"
+    },
+    {
+      "text": "two",
+      "start": 23.53,
+      "end": 23.935,
+      "id": "w64"
+    },
+    {
+      "text": "Lewis",
+      "start": 23.935,
+      "end": 24.34,
+      "id": "w65"
+    },
+    {
+      "text": "guns,",
+      "start": 24.34,
+      "end": 24.58,
+      "id": "w66"
+    },
+    {
+      "text": "and",
+      "start": 24.58,
+      "end": 24.8,
+      "id": "w67"
+    },
+    {
+      "text": "10,000",
+      "start": 24.8,
+      "end": 25.63,
+      "id": "w68"
+    },
+    {
+      "text": "rounds.",
+      "start": 25.95,
+      "end": 26.68,
+      "id": "w69"
+    },
+    {
+      "text": "At",
+      "start": 26.68,
+      "end": 26.94,
+      "id": "w70"
+    },
+    {
+      "text": "one",
+      "start": 26.94,
+      "end": 26.98,
+      "id": "w71"
+    },
+    {
+      "text": "ambush,",
+      "start": 26.98,
+      "end": 27.47,
+      "id": "w72"
+    },
+    {
+      "text": "the",
+      "start": 27.47,
+      "end": 27.65,
+      "id": "w73"
+    },
+    {
+      "text": "gun",
+      "start": 27.65,
+      "end": 27.76,
+      "id": "w74"
+    },
+    {
+      "text": "jammed",
+      "start": 27.85,
+      "end": 28.2,
+      "id": "w75"
+    },
+    {
+      "text": "after",
+      "start": 28.2,
+      "end": 28.48,
+      "id": "w76"
+    },
+    {
+      "text": "only",
+      "start": 28.58,
+      "end": 28.75,
+      "id": "w77"
+    },
+    {
+      "text": "12",
+      "start": 28.75,
+      "end": 29.03,
+      "id": "w78"
+    },
+    {
+      "text": "birds",
+      "start": 29.3,
+      "end": 29.43,
+      "id": "w79"
+    },
+    {
+      "text": "were",
+      "start": 29.43,
+      "end": 29.67,
+      "id": "w80"
+    },
+    {
+      "text": "killed.",
+      "start": 29.67,
+      "end": 30.26,
+      "id": "w81"
+    },
+    {
+      "text": "The",
+      "start": 30.26,
+      "end": 30.55,
+      "id": "w82"
+    },
+    {
+      "text": "rest",
+      "start": 30.55,
+      "end": 30.85,
+      "id": "w83"
+    },
+    {
+      "text": "scattered.",
+      "start": 30.85,
+      "end": 31.86,
+      "id": "w84"
+    },
+    {
+      "text": "On",
+      "start": 31.86,
+      "end": 32.13,
+      "id": "w85"
+    },
+    {
+      "text": "November",
+      "start": 32.13,
+      "end": 32.42,
+      "id": "w86"
+    },
+    {
+      "text": "8th,",
+      "start": 32.42,
+      "end": 32.81,
+      "id": "w87"
+    },
+    {
+      "text": "the",
+      "start": 32.81,
+      "end": 32.94,
+      "id": "w88"
+    },
+    {
+      "text": "minister",
+      "start": 33.03,
+      "end": 33.43,
+      "id": "w89"
+    },
+    {
+      "text": "pulled",
+      "start": 33.43,
+      "end": 33.66,
+      "id": "w90"
+    },
+    {
+      "text": "the",
+      "start": 33.77,
+      "end": 33.94,
+      "id": "w91"
+    },
+    {
+      "text": "troops",
+      "start": 33.94,
+      "end": 34.21,
+      "id": "w92"
+    },
+    {
+      "text": "out.",
+      "start": 34.45,
+      "end": 34.66,
+      "id": "w93"
+    },
+    {
+      "text": "On",
+      "start": 34.66,
+      "end": 34.92,
+      "id": "w94"
+    },
+    {
+      "text": "the",
+      "start": 34.92,
+      "end": 35.01,
+      "id": "w95"
+    },
+    {
+      "text": "13th,",
+      "start": 35.01,
+      "end": 35.71,
+      "id": "w96"
+    },
+    {
+      "text": "they",
+      "start": 35.71,
+      "end": 35.96,
+      "id": "w97"
+    },
+    {
+      "text": "went",
+      "start": 36,
+      "end": 36.27,
+      "id": "w98"
+    },
+    {
+      "text": "back.",
+      "start": 36.27,
+      "end": 36.78,
+      "id": "w99"
+    },
+    {
+      "text": "In",
+      "start": 36.78,
+      "end": 37.04,
+      "id": "w100"
+    },
+    {
+      "text": "the",
+      "start": 37.04,
+      "end": 37.21,
+      "id": "w101"
+    },
+    {
+      "text": "end,",
+      "start": 37.31,
+      "end": 37.64,
+      "id": "w102"
+    },
+    {
+      "text": "Meredith",
+      "start": 37.64,
+      "end": 38.34,
+      "id": "w103"
+    },
+    {
+      "text": "claimed",
+      "start": 38.34,
+      "end": 38.93,
+      "id": "w104"
+    },
+    {
+      "text": "986",
+      "start": 38.95,
+      "end": 39.73,
+      "id": "w105"
+    },
+    {
+      "text": "kills",
+      "start": 39.73,
+      "end": 40.17,
+      "id": "w106"
+    },
+    {
+      "text": "with",
+      "start": 40.17,
+      "end": 40.38,
+      "id": "w107"
+    },
+    {
+      "text": "9,860",
+      "start": 40.51,
+      "end": 41.73,
+      "id": "w108"
+    },
+    {
+      "text": "rounds,",
+      "start": 41.76,
+      "end": 42.43,
+      "id": "w109"
+    },
+    {
+      "text": "exactly",
+      "start": 42.43,
+      "end": 43.04,
+      "id": "w110"
+    },
+    {
+      "text": "10",
+      "start": 43.04,
+      "end": 43.56,
+      "id": "w111"
+    },
+    {
+      "text": "bullets",
+      "start": 43.56,
+      "end": 44.17,
+      "id": "w112"
+    },
+    {
+      "text": "per",
+      "start": 44.17,
+      "end": 44.43,
+      "id": "w113"
+    },
+    {
+      "text": "emu.",
+      "start": 44.43,
+      "end": 44.95,
+      "id": "w114"
+    },
+    {
+      "text": "His",
+      "start": 44.95,
+      "end": 45.35,
+      "id": "w115"
+    },
+    {
+      "text": "verdict?",
+      "start": 45.35,
+      "end": 46.08,
+      "id": "w116"
+    },
+    {
+      "text": "Emus",
+      "start": 46.2,
+      "end": 46.32,
+      "id": "w117"
+    },
+    {
+      "text": "could",
+      "start": 46.35,
+      "end": 46.63,
+      "id": "w118"
+    },
+    {
+      "text": "face",
+      "start": 46.63,
+      "end": 46.88,
+      "id": "w119"
+    },
+    {
+      "text": "machine",
+      "start": 46.88,
+      "end": 47.31,
+      "id": "w120"
+    },
+    {
+      "text": "guns",
+      "start": 47.31,
+      "end": 47.56,
+      "id": "w121"
+    },
+    {
+      "text": "with",
+      "start": 47.56,
+      "end": 47.81,
+      "id": "w122"
+    },
+    {
+      "text": "the",
+      "start": 47.81,
+      "end": 47.88,
+      "id": "w123"
+    },
+    {
+      "text": "invulnerability",
+      "start": 47.99,
+      "end": 48.88,
+      "id": "w124"
+    },
+    {
+      "text": "of",
+      "start": 48.95,
+      "end": 49.04,
+      "id": "w125"
+    },
+    {
+      "text": "tanks.",
+      "start": 49.04,
+      "end": 49.59,
+      "id": "w126"
+    },
+    {
+      "text": "So",
+      "start": 49.59,
+      "end": 49.86,
+      "id": "w127"
+    },
+    {
+      "text": "is",
+      "start": 49.86,
+      "end": 49.88,
+      "id": "w128"
+    },
+    {
+      "text": "it",
+      "start": 49.88,
+      "end": 50.02,
+      "id": "w129"
+    },
+    {
+      "text": "time",
+      "start": 50.13,
+      "end": 50.3,
+      "id": "w130"
+    },
+    {
+      "text": "for",
+      "start": 50.3,
+      "end": 50.51,
+      "id": "w131"
+    },
+    {
+      "text": "a",
+      "start": 50.51,
+      "end": 50.58,
+      "id": "w132"
+    },
+    {
+      "text": "rematch?",
+      "start": 50.58,
+      "end": 51.32,
+      "id": "w133"
+    }
+  ]
+}

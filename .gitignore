@@ -25,3 +25,7 @@ __pycache__/
 
 # tej-core scratch output
 .context/4-scratchpad/
+
+# Rendered videos are build outputs, too big for GitHub
+video-studio/videos/*/renders/
+video-studio/*.mp4

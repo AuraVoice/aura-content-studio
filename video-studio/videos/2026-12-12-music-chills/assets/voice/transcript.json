@@ -1,0 +1,743 @@
+{
+  "voice_sha": "ba17746fd316a258",
+  "words": [
+    {
+      "text": "Ever",
+      "start": 0.18,
+      "end": 0.3,
+      "id": "w0"
+    },
+    {
+      "text": "get",
+      "start": 0.3,
+      "end": 0.5,
+      "id": "w1"
+    },
+    {
+      "text": "chills",
+      "start": 0.62,
+      "end": 0.94,
+      "id": "w2"
+    },
+    {
+      "text": "from",
+      "start": 1.01,
+      "end": 1.28,
+      "id": "w3"
+    },
+    {
+      "text": "a",
+      "start": 1.28,
+      "end": 1.35,
+      "id": "w4"
+    },
+    {
+      "text": "song,",
+      "start": 1.35,
+      "end": 1.84,
+      "id": "w5"
+    },
+    {
+      "text": "scientists",
+      "start": 2.06,
+      "end": 2.29,
+      "id": "w6"
+    },
+    {
+      "text": "found",
+      "start": 2.29,
+      "end": 2.4,
+      "id": "w7"
+    },
+    {
+      "text": "out",
+      "start": 2.58,
+      "end": 2.64,
+      "id": "w8"
+    },
+    {
+      "text": "what's",
+      "start": 2.64,
+      "end": 2.89,
+      "id": "w9"
+    },
+    {
+      "text": "happening",
+      "start": 2.91,
+      "end": 3.27,
+      "id": "w10"
+    },
+    {
+      "text": "in",
+      "start": 3.34,
+      "end": 3.41,
+      "id": "w11"
+    },
+    {
+      "text": "your",
+      "start": 3.41,
+      "end": 3.59,
+      "id": "w12"
+    },
+    {
+      "text": "brain.",
+      "start": 3.59,
+      "end": 4,
+      "id": "w13"
+    },
+    {
+      "text": "In",
+      "start": 4,
+      "end": 4.74,
+      "id": "w14"
+    },
+    {
+      "text": "2011,",
+      "start": 4.74,
+      "end": 5,
+      "id": "w15"
+    },
+    {
+      "text": "researchers",
+      "start": 5,
+      "end": 5.7,
+      "id": "w16"
+    },
+    {
+      "text": "at",
+      "start": 5.7,
+      "end": 5.78,
+      "id": "w17"
+    },
+    {
+      "text": "McGill",
+      "start": 5.81,
+      "end": 6.17,
+      "id": "w18"
+    },
+    {
+      "text": "University",
+      "start": 6.61,
+      "end": 6.83,
+      "id": "w19"
+    },
+    {
+      "text": "published",
+      "start": 6.83,
+      "end": 7.4,
+      "id": "w20"
+    },
+    {
+      "text": "it",
+      "start": 7.4,
+      "end": 7.52,
+      "id": "w21"
+    },
+    {
+      "text": "in",
+      "start": 7.52,
+      "end": 7.62,
+      "id": "w22"
+    },
+    {
+      "text": "Nature",
+      "start": 7.64,
+      "end": 8.02,
+      "id": "w23"
+    },
+    {
+      "text": "Neuroscience.",
+      "start": 8.02,
+      "end": 8.78,
+      "id": "w24"
+    },
+    {
+      "text": "Listeners",
+      "start": 8.78,
+      "end": 9.86,
+      "id": "w25"
+    },
+    {
+      "text": "picked",
+      "start": 9.86,
+      "end": 10.04,
+      "id": "w26"
+    },
+    {
+      "text": "their",
+      "start": 10.04,
+      "end": 10.35,
+      "id": "w27"
+    },
+    {
+      "text": "own",
+      "start": 10.37,
+      "end": 10.57,
+      "id": "w28"
+    },
+    {
+      "text": "songs,",
+      "start": 10.57,
+      "end": 11.03,
+      "id": "w29"
+    },
+    {
+      "text": "the",
+      "start": 11.03,
+      "end": 11.23,
+      "id": "w30"
+    },
+    {
+      "text": "ones",
+      "start": 11.23,
+      "end": 11.3,
+      "id": "w31"
+    },
+    {
+      "text": "that",
+      "start": 11.69,
+      "end": 11.77,
+      "id": "w32"
+    },
+    {
+      "text": "always",
+      "start": 11.77,
+      "end": 12.09,
+      "id": "w33"
+    },
+    {
+      "text": "gave",
+      "start": 12.26,
+      "end": 12.44,
+      "id": "w34"
+    },
+    {
+      "text": "them",
+      "start": 12.44,
+      "end": 12.68,
+      "id": "w35"
+    },
+    {
+      "text": "chills.",
+      "start": 12.74,
+      "end": 13.36,
+      "id": "w36"
+    },
+    {
+      "text": "Songs",
+      "start": 13.36,
+      "end": 13.77,
+      "id": "w37"
+    },
+    {
+      "text": "other",
+      "start": 13.77,
+      "end": 14.18,
+      "id": "w38"
+    },
+    {
+      "text": "people",
+      "start": 14.18,
+      "end": 14.5,
+      "id": "w39"
+    },
+    {
+      "text": "picked",
+      "start": 14.61,
+      "end": 15.06,
+      "id": "w40"
+    },
+    {
+      "text": "served",
+      "start": 15.06,
+      "end": 15.52,
+      "id": "w41"
+    },
+    {
+      "text": "as",
+      "start": 15.52,
+      "end": 15.61,
+      "id": "w42"
+    },
+    {
+      "text": "the",
+      "start": 15.61,
+      "end": 16.05,
+      "id": "w43"
+    },
+    {
+      "text": "neutral",
+      "start": 16.05,
+      "end": 16.41,
+      "id": "w44"
+    },
+    {
+      "text": "music.",
+      "start": 16.58,
+      "end": 17.12,
+      "id": "w45"
+    },
+    {
+      "text": "While",
+      "start": 17.3,
+      "end": 17.38,
+      "id": "w46"
+    },
+    {
+      "text": "they",
+      "start": 17.38,
+      "end": 17.59,
+      "id": "w47"
+    },
+    {
+      "text": "listened,",
+      "start": 17.59,
+      "end": 18.06,
+      "id": "w48"
+    },
+    {
+      "text": "the",
+      "start": 18.13,
+      "end": 18.26,
+      "id": "w49"
+    },
+    {
+      "text": "team",
+      "start": 18.26,
+      "end": 18.47,
+      "id": "w50"
+    },
+    {
+      "text": "tracked",
+      "start": 18.47,
+      "end": 18.73,
+      "id": "w51"
+    },
+    {
+      "text": "heart",
+      "start": 18.73,
+      "end": 19.18,
+      "id": "w52"
+    },
+    {
+      "text": "rate,",
+      "start": 19.18,
+      "end": 19.42,
+      "id": "w53"
+    },
+    {
+      "text": "breathing,",
+      "start": 19.43,
+      "end": 19.84,
+      "id": "w54"
+    },
+    {
+      "text": "and",
+      "start": 19.84,
+      "end": 20.01,
+      "id": "w55"
+    },
+    {
+      "text": "skin",
+      "start": 20.04,
+      "end": 20.32,
+      "id": "w56"
+    },
+    {
+      "text": "conductance.",
+      "start": 20.32,
+      "end": 21.19,
+      "id": "w57"
+    },
+    {
+      "text": "The",
+      "start": 21.37,
+      "end": 21.41,
+      "id": "w58"
+    },
+    {
+      "text": "chills",
+      "start": 21.41,
+      "end": 21.7,
+      "id": "w59"
+    },
+    {
+      "text": "were",
+      "start": 21.82,
+      "end": 22.11,
+      "id": "w60"
+    },
+    {
+      "text": "real",
+      "start": 22.11,
+      "end": 22.39,
+      "id": "w61"
+    },
+    {
+      "text": "and",
+      "start": 22.39,
+      "end": 22.6,
+      "id": "w62"
+    },
+    {
+      "text": "measurable.",
+      "start": 22.6,
+      "end": 23.52,
+      "id": "w63"
+    },
+    {
+      "text": "The",
+      "start": 23.52,
+      "end": 23.7,
+      "id": "w64"
+    },
+    {
+      "text": "stronger",
+      "start": 23.7,
+      "end": 24.02,
+      "id": "w65"
+    },
+    {
+      "text": "the",
+      "start": 24.14,
+      "end": 24.26,
+      "id": "w66"
+    },
+    {
+      "text": "chills,",
+      "start": 24.26,
+      "end": 24.67,
+      "id": "w67"
+    },
+    {
+      "text": "the",
+      "start": 24.67,
+      "end": 24.83,
+      "id": "w68"
+    },
+    {
+      "text": "more",
+      "start": 24.83,
+      "end": 25.04,
+      "id": "w69"
+    },
+    {
+      "text": "pleasure",
+      "start": 25.04,
+      "end": 25.14,
+      "id": "w70"
+    },
+    {
+      "text": "people",
+      "start": 25.58,
+      "end": 25.78,
+      "id": "w71"
+    },
+    {
+      "text": "reported.",
+      "start": 25.78,
+      "end": 26.39,
+      "id": "w72"
+    },
+    {
+      "text": "Then,",
+      "start": 27.14,
+      "end": 27.32,
+      "id": "w73"
+    },
+    {
+      "text": "PET",
+      "start": 27.32,
+      "end": 27.46,
+      "id": "w74"
+    },
+    {
+      "text": "scans",
+      "start": 27.58,
+      "end": 27.8,
+      "id": "w75"
+    },
+    {
+      "text": "showed",
+      "start": 27.8,
+      "end": 28.12,
+      "id": "w76"
+    },
+    {
+      "text": "dopamine",
+      "start": 28.15,
+      "end": 28.57,
+      "id": "w77"
+    },
+    {
+      "text": "being",
+      "start": 28.57,
+      "end": 29.02,
+      "id": "w78"
+    },
+    {
+      "text": "released",
+      "start": 29.02,
+      "end": 29.37,
+      "id": "w79"
+    },
+    {
+      "text": "right",
+      "start": 29.54,
+      "end": 29.72,
+      "id": "w80"
+    },
+    {
+      "text": "at",
+      "start": 29.72,
+      "end": 29.83,
+      "id": "w81"
+    },
+    {
+      "text": "the",
+      "start": 29.84,
+      "end": 29.97,
+      "id": "w82"
+    },
+    {
+      "text": "emotional",
+      "start": 30.04,
+      "end": 30.57,
+      "id": "w83"
+    },
+    {
+      "text": "peak.",
+      "start": 30.57,
+      "end": 30.88,
+      "id": "w84"
+    },
+    {
+      "text": "The",
+      "start": 31.06,
+      "end": 31.1,
+      "id": "w85"
+    },
+    {
+      "text": "same",
+      "start": 31.1,
+      "end": 31.38,
+      "id": "w86"
+    },
+    {
+      "text": "reward",
+      "start": 31.5,
+      "end": 31.79,
+      "id": "w87"
+    },
+    {
+      "text": "chemical",
+      "start": 31.89,
+      "end": 32.42,
+      "id": "w88"
+    },
+    {
+      "text": "behind",
+      "start": 32.42,
+      "end": 32.5,
+      "id": "w89"
+    },
+    {
+      "text": "food",
+      "start": 32.94,
+      "end": 33.15,
+      "id": "w90"
+    },
+    {
+      "text": "and",
+      "start": 33.15,
+      "end": 33.28,
+      "id": "w91"
+    },
+    {
+      "text": "sex.",
+      "start": 33.46,
+      "end": 33.84,
+      "id": "w92"
+    },
+    {
+      "text": "In",
+      "start": 33.84,
+      "end": 34.02,
+      "id": "w93"
+    },
+    {
+      "text": "the",
+      "start": 34.02,
+      "end": 34.14,
+      "id": "w94"
+    },
+    {
+      "text": "seconds",
+      "start": 34.14,
+      "end": 34.57,
+      "id": "w95"
+    },
+    {
+      "text": "before",
+      "start": 34.57,
+      "end": 34.94,
+      "id": "w96"
+    },
+    {
+      "text": "the",
+      "start": 34.94,
+      "end": 35.12,
+      "id": "w97"
+    },
+    {
+      "text": "peak,",
+      "start": 35.12,
+      "end": 35.45,
+      "id": "w98"
+    },
+    {
+      "text": "a",
+      "start": 35.45,
+      "end": 35.675,
+      "id": "w99"
+    },
+    {
+      "text": "part",
+      "start": 35.675,
+      "end": 35.9,
+      "id": "w100"
+    },
+    {
+      "text": "called",
+      "start": 35.9,
+      "end": 36.14,
+      "id": "w101"
+    },
+    {
+      "text": "the",
+      "start": 36.15,
+      "end": 36.24,
+      "id": "w102"
+    },
+    {
+      "text": "caudate",
+      "start": 36.42,
+      "end": 36.73,
+      "id": "w103"
+    },
+    {
+      "text": "fired",
+      "start": 36.75,
+      "end": 37.06,
+      "id": "w104"
+    },
+    {
+      "text": "up.",
+      "start": 37.06,
+      "end": 37.44,
+      "id": "w105"
+    },
+    {
+      "text": "During",
+      "start": 37.62,
+      "end": 37.75,
+      "id": "w106"
+    },
+    {
+      "text": "the",
+      "start": 37.75,
+      "end": 37.9,
+      "id": "w107"
+    },
+    {
+      "text": "chills,",
+      "start": 37.9,
+      "end": 38.31,
+      "id": "w108"
+    },
+    {
+      "text": "the",
+      "start": 38.31,
+      "end": 38.35,
+      "id": "w109"
+    },
+    {
+      "text": "nucleus",
+      "start": 38.45,
+      "end": 38.82,
+      "id": "w110"
+    },
+    {
+      "text": "accumbens",
+      "start": 38.82,
+      "end": 39.27,
+      "id": "w111"
+    },
+    {
+      "text": "took",
+      "start": 39.44,
+      "end": 39.48,
+      "id": "w112"
+    },
+    {
+      "text": "over.",
+      "start": 39.5,
+      "end": 39.84,
+      "id": "w113"
+    },
+    {
+      "text": "So",
+      "start": 39.84,
+      "end": 40.25,
+      "id": "w114"
+    },
+    {
+      "text": "your",
+      "start": 40.25,
+      "end": 40.66,
+      "id": "w115"
+    },
+    {
+      "text": "brain",
+      "start": 40.66,
+      "end": 40.73,
+      "id": "w116"
+    },
+    {
+      "text": "rewards",
+      "start": 40.73,
+      "end": 41.25,
+      "id": "w117"
+    },
+    {
+      "text": "you",
+      "start": 41.25,
+      "end": 41.42,
+      "id": "w118"
+    },
+    {
+      "text": "for",
+      "start": 41.49,
+      "end": 41.69,
+      "id": "w119"
+    },
+    {
+      "text": "anticipating",
+      "start": 41.69,
+      "end": 42.58,
+      "id": "w120"
+    },
+    {
+      "text": "the",
+      "start": 42.58,
+      "end": 42.8,
+      "id": "w121"
+    },
+    {
+      "text": "drop.",
+      "start": 42.8,
+      "end": 43.35,
+      "id": "w122"
+    }
+  ]
+}

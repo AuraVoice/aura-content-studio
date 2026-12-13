@@ -1,0 +1,71 @@
+{
+  "sources": {
+    "aws": "543faa31d0cac7e7"
+  },
+  "claims": {
+    "aws-L1C1": {
+      "status": "sourced",
+      "y": 0.477
+    },
+    "aws-L2C1": {
+      "status": "sourced",
+      "y": 0.268
+    },
+    "aws-L2C2": {
+      "status": "sourced",
+      "y": 0.333
+    },
+    "aws-L3C1": {
+      "status": "sourced",
+      "y": 0.424
+    },
+    "aws-L4C1": {
+      "status": "sourced",
+      "y": 0.49
+    },
+    "aws-L5C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "aws-L5C2": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "aws-L6C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "aws-L6C2": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "aws-L6C3": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "aws-L7C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "aws-L7C2": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "aws-L8C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "aws-L8C2": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "aws-L9C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "aws-L9C2": {
+      "status": "sourced",
+      "y": 0.5
+    }
+  }
+}

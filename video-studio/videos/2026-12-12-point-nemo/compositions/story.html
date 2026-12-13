@@ -1,0 +1,132 @@
+<template>
+  <!-- Explainer template. compositions/story.html in an explainer video is GENERATED from this file by
+       `studio.py explain run` (tools/explainer/compose.py): edit episode.json, not the output.
+       Shot engine, captions and stamps from videos/2026-12-11-sindarov-visual (docs/style-visual-explainer.md). -->
+  <style>
+    @font-face { font-family: "Outfit"; src: url("assets/fonts/Outfit-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Outfit"; src: url("assets/fonts/Outfit-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "GeistMono"; src: url("assets/fonts/GeistMono-Medium.ttf"); font-weight: 500; }
+    #root { position: absolute; inset: 0; color: #f3ecdc; overflow: hidden; }
+    #s-layout { position: absolute; inset: 0; }
+    .h { font-family: "Outfit", sans-serif; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+    .m { font-family: "GeistMono", monospace; font-weight: 500; letter-spacing: 0.08em; }
+
+    /* every shot fills the frame; only one is visible at a time (hard cuts) */
+    .shot { position: absolute; inset: 0; overflow: hidden; opacity: 0; background: #121614; }
+    .shot .fg { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .shot .fg img { width: 100%; height: 100%; display: block; }
+    /* card: a blurred, darkened copy of the image fills the frame behind the sharp one */
+    .shot .bk { position: absolute; left: -10%; top: -10%; width: 120%; height: 120%; object-fit: cover;
+      filter: blur(42px) brightness(0.42) saturate(1.2); }
+    .shot.card .fg { border-radius: 22px; overflow: hidden; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6); }
+
+    /* number: one big figure full frame, over a blurred image or the dark ground */
+    .shot.number .bk { filter: blur(30px) brightness(0.35); }
+    .shot.number .big { position: absolute; left: 40px; width: 1000px; top: 520px; text-align: center;
+      font-size: 300px; line-height: 1; color: #ffd84a; }
+    .shot.number .sub { position: absolute; left: 40px; width: 1000px; top: 860px; text-align: center;
+      font-size: 96px; line-height: 1.05; color: #f3ecdc; }
+
+    .gfx { position: absolute; inset: 0; opacity: 0; background: #121614; overflow: hidden; }
+
+    /* stamps: one big number or up to 3 words, on a dark plate */
+    .stamp { position: absolute; left: 140px; width: 680px; text-align: center; opacity: 0; white-space: nowrap; }
+    .stamp span { display: inline-block; padding: 10px 44px 18px; border-radius: 28px; background: rgba(10, 12, 11, 0.72);
+      font-family: "Outfit", sans-serif; font-weight: 700; font-size: 170px; line-height: 1; color: #fff; letter-spacing: -0.03em; }
+    .stamp.sm span { font-size: 92px; }
+    .stamp.gold span { color: #ffd84a; }
+
+    /* captions: low in the frame, just above the platforms' own text (y 1536), over the full-frame picture */
+    .cap { position: absolute; left: 70px; top: 1370px; width: 940px; text-align: center; opacity: 0;
+      font-family: "Outfit", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.18; color: #fff;
+      letter-spacing: 0.01em;
+      text-shadow: 4px 0 0 #000, -4px 0 0 #000, 0 4px 0 #000, 0 -4px 0 #000, 3px 3px 0 #000, -3px 3px 0 #000,
+        3px -3px 0 #000, -3px -3px 0 #000, 0 8px 22px rgba(0, 0, 0, 0.9); }
+    .cap .w { display: inline-block; opacity: 0; background: rgba(8, 10, 9, 0.66); padding: 2px 11px 8px; margin: 0 -1px; }
+    .cap .w.em { color: #111; background: #ffd84a; text-shadow: none; border-radius: 12px; margin: 0 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55); }
+  </style>
+  <div id="root" data-composition-id="story"
+    data-composition-variables='[{"id":"layout","type":"enum","label":"Layout","default":"vertical","options":[{"value":"vertical","label":"9:16"}]}]'>
+    <div id="s-layout">
+      <div id="shots" data-layout-allow-occlusion data-layout-allow-overflow></div>
+      
+      <div id="stamps" data-layout-allow-occlusion></div>
+      <div id="caps" data-layout-allow-occlusion></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const $ = (s) => document.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      const SHOTS = [{"t": 0.0, "kind": "page", "src": "assets/proof/poi-top.png", "W": 1080, "H": 1920, "move": [[0.5, 0.42, 1.0], [0.5, 0.42, 1.08]]}, {"t": 3.27, "kind": "card", "src": "assets/proof/noaa-top.png", "W": 860, "H": 1529, "move": [[0.5, 0.5, 1.0], [0.5, 0.45, 1.15]]}, {"t": 5.18, "kind": "page", "src": "assets/proof/noaa-L2C1.png", "W": 1080, "H": 1920, "move": [[0.5, 0.519, 1.0], [0.5, 0.519, 1.12]]}, {"t": 7.85, "kind": "number", "text": "2,688", "sub": "km to the nearest land", "src": "assets/proof/noaa-L2C1.png"}, {"t": 10.704, "kind": "page", "src": "assets/proof/noaa-L3C1.png", "W": 1080, "H": 1920, "move": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.12]]}, {"t": 14.575, "kind": "page", "src": "assets/proof/poi-L4C1.png", "W": 1080, "H": 1920, "move": [[0.5, 3.267, 1.0], [0.5, 3.267, 1.12]]}, {"t": 19.278, "kind": "page", "src": "assets/proof/poi-L5C1.png", "W": 1080, "H": 1920, "move": [[0.5, 3.545, 1.0], [0.5, 3.545, 1.12]]}, {"t": 21.41, "kind": "page", "src": "assets/proof/noaa-L5C2.png", "W": 1080, "H": 1920, "move": [[0.5, 0.519, 1.0], [0.5, 0.519, 1.12]]}, {"t": 26.325, "kind": "page", "src": "assets/proof/poi-L6C1.png", "W": 1080, "H": 1920, "move": [[0.5, 2.259, 1.0], [0.5, 2.259, 1.12]]}, {"t": 28.38, "kind": "number", "text": "400", "sub": "km, no regular routes", "src": "assets/proof/poi-L6C1.png"}, {"t": 30.226, "kind": "page", "src": "assets/proof/poi-L7C1.png", "W": 1080, "H": 1920, "move": [[0.5, 2.345, 1.0], [0.5, 2.345, 1.12]]}, {"t": 35.909, "kind": "page", "src": "assets/proof/cemetery-top.png", "W": 1080, "H": 1920, "move": [[0.5, 0.42, 1.0], [0.5, 0.42, 1.08]]}, {"t": 37.76, "kind": "page", "src": "assets/proof/cemetery-L8C1.png", "W": 1080, "H": 1920, "move": [[0.5, 0.517, 1.0], [0.5, 0.517, 1.12]]}, {"t": 39.37, "kind": "number", "text": "263", "sub": "spacecraft sunk by 2016", "src": "assets/proof/cemetery-L8C1.png"}, {"t": 42.986, "kind": "page", "src": "assets/proof/cemetery-L9C1.png", "W": 1080, "H": 1920, "move": [[0.5, 2.183, 1.0], [0.5, 2.183, 1.12]]}, {"t": 46.768, "kind": "number", "text": "2031", "sub": "ISS crash planned", "src": "assets/proof/poi-L10C1.png"}, {"t": 47.74, "kind": "page", "src": "assets/proof/poi-L10C1.png", "W": 1080, "H": 1920, "move": [[0.5, 4.202, 1.0], [0.5, 4.202, 1.12]]}];
+      const STAMPS = [];
+      const CAPS = [[0.21, 2.13, [["What&#x27;s", 0.21], ["the", 0.47], ["most", 0.51], ["remote", 0.78], ["place", 1.11], ["on", 1.38], ["Earth?", 1.49]], -1], [2.13, 3.27, [["It&#x27;s", 2.13], ["not", 2.28], ["on", 2.5], ["land", 2.64]], -1], [3.27, 4.606, [["It&#x27;s", 3.27], ["in", 3.42], ["the", 3.57], ["ocean", 3.79]], -1], [4.606, 6.1, [["It&#x27;s", 4.606], ["called", 4.71], ["Point", 5.18], ["Nemo", 5.58]], -1], [6.1, 7.85, [["The", 6.1], ["nearest", 6.55], ["land", 6.97], ["is", 7.28], ["about", 7.45]], -1], [7.85, 10.704, [["2,688", 7.85], ["kilometres", 8.98], ["away", 9.86]], 0], [10.704, 12.56, [["The", 10.704], ["closest", 10.73], ["islands", 11.31], ["are", 11.89], ["Ducie", 12.13]], 4], [12.56, 14.575, [["Motu", 12.56], ["Nui", 12.99], ["and", 13.42], ["Maher", 13.77]], -1], [14.575, 15.77, [["A", 14.575], ["survey", 14.61], ["engineer", 14.96]], -1], [15.77, 17.93, [["Hrvoje", 15.77], ["Lukatela", 16.49], ["found", 17.21], ["it", 17.69], ["in", 17.82]], -1], [17.93, 19.278, [["1992", 17.93]], 0], [19.278, 21.3, [["Nemo", 19.278], ["is", 19.54], ["Latin", 19.73], ["for", 20.03], ["nobody", 20.76]], 4], [21.3, 22.63, [["It&#x27;s", 21.3], ["named", 21.41], ["after", 21.67], ["Captain", 21.98], ["Nemo", 22.31]], 3], [22.63, 24.46, [["from", 22.63], ["Jules", 22.84], ["Verne&#x27;s", 23.26], ["Twenty", 23.48], ["Thousand", 23.83]], -1], [24.46, 26.325, [["Leagues", 24.46], ["Under", 24.73], ["the", 25.0], ["Sea", 25.14]], -1], [26.325, 27.44, [["No", 26.325], ["regular", 26.45], ["ship", 26.84], ["or", 27.11], ["air", 27.24]], -1], [27.44, 30.226, [["routes", 27.44], ["come", 27.85], ["within", 28.38], ["400", 28.53], ["kilometres", 29.13]], 3], [30.226, 31.67, [["So", 30.226], ["sometimes", 30.226], ["the", 30.69], ["closest", 30.87], ["humans", 31.31]], -1], [31.67, 33.54, [["are", 31.67], ["astronauts", 32.15], ["on", 32.56], ["the", 32.64], ["International", 32.8]], 1], [33.54, 35.909, [["Space", 33.54], ["Station", 33.82], ["passing", 34.45], ["overhead", 34.8]], -1], [35.909, 37.76, [["That", 35.909], ["emptiness", 36.38], ["made", 36.52], ["it", 36.78], ["a", 36.91], ["graveyard", 36.97]], 5], [37.76, 40.04, [["By", 37.76], ["2016", 37.97], ["more", 38.87], ["than", 39.1], ["263", 39.37]], 4], [40.04, 42.986, [["spacecraft", 40.04], ["had", 40.64], ["been", 41.05], ["sunk", 41.18], ["near", 41.39], ["there", 41.64]], -1], [42.986, 44.47, [["Russia&#x27;s", 42.986], ["Mir", 43.0], ["space", 43.27], ["station", 43.58], ["went", 44.16]], -1], [44.47, 46.768, [["down", 44.47], ["there", 44.95], ["in", 45.24], ["2001", 45.41]], 3], [46.768, 47.59, [["And", 46.768], ["in", 46.768], ["2031", 46.768]], 2], [47.59, 49.32, [["the", 47.59], ["International", 47.74], ["Space", 48.62], ["Station", 48.8], ["is", 49.21]], -1], [49.32, 52.81, [["planned", 49.32], ["to", 49.77], ["crash", 49.9], ["there", 50.13], ["too!", 50.41]], -1]];
+      const AT = {};
+      const END = 52.81;
+      // SHOTS: {t, kind: page|card|number|gfx, src, W, H, move: [[px,py,s],[px,py,s]], el, text, sub}
+      // every t is film time (word starts from assets/voice/words.json)
+      const box = $("#shots");
+      const focus = (W, H, [px, py, s], tx, ty, clamp) => {
+        let x = tx - px * W * s, y = ty - py * H * s;
+        if (clamp) { x = Math.min(0, Math.max(1080 - W * s, x)); y = Math.min(0, Math.max(1920 - H * s, y)); }
+        return { x, y, scale: s };
+      };
+      SHOTS.forEach((sh, i) => {
+        const t1 = i + 1 < SHOTS.length ? SHOTS[i + 1].t : END;
+        let el = sh.el ? $(sh.el) : null;
+        if (!el) {
+          el = document.createElement("div");
+          el.className = "shot " + sh.kind;
+          el.id = "shot" + i;
+          if (sh.kind === "number") {
+            el.innerHTML = (sh.src ? `<img class="bk" src="${sh.src}" alt="" />` : "") +
+              `<div class="big h">${sh.text}</div>` + (sh.sub ? `<div class="sub h">${sh.sub}</div>` : "");
+            box.appendChild(el);
+            tl.fromTo(el.querySelectorAll(".h"), { scale: 0.7, opacity: 0 },
+              { scale: 1, opacity: 1, duration: 0.35, stagger: 0.12, ease: "back.out(1.8)", immediateRender: false }, sh.t);
+            if (sh.src) tl.fromTo(el.querySelector(".bk"), { scale: 1 }, { scale: 1.1, duration: t1 - sh.t, ease: "none", immediateRender: false }, sh.t);
+          } else {
+            el.innerHTML = (sh.kind === "card" ? `<img class="bk" src="${sh.src}" alt="" />` : "") +
+              `<div class="fg" style="width:${sh.W}px;height:${sh.H}px"><img src="${sh.src}" alt="" /></div>`;
+            box.appendChild(el);
+            const fg = el.querySelector(".fg");
+            const page = sh.kind === "page";
+            const ty = page ? 960 : 720; // cards sit above the caption band
+            const a = focus(sh.W, sh.H, sh.move[0], 540, ty, page), b = focus(sh.W, sh.H, sh.move[1], 540, ty, page);
+            tl.set(fg, a, 0);
+            tl.fromTo(fg, a, { ...b, duration: t1 - sh.t, ease: "none", immediateRender: false }, sh.t);
+          }
+        }
+        tl.set(el, { opacity: 1 }, sh.t);
+        tl.set(el, { opacity: 0 }, t1);
+      });
+
+      
+
+      // ---------- stamps (max 3 words) ----------
+      const sb = $("#stamps");
+      STAMPS.forEach(([a, b, txt, top, cls], i) => {
+        sb.insertAdjacentHTML("beforeend", `<div class="stamp ${cls}" id="st${i}" style="top:${top}px"><span>${txt}</span></div>`);
+        tl.fromTo("#st" + i, { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.2)", immediateRender: false }, a);
+        tl.set("#st" + i, { opacity: 0 }, b);
+      });
+
+      // ---------- captions: each word appears when it is spoken ----------
+      const cbx = $("#caps");
+      CAPS.forEach(([a, b, words, em], i) => {
+        const html = words.map(([w], k) => `<span class="w${k === em ? " em" : ""}" id="cw${i}_${k}">${w}</span>`).join("");
+        cbx.insertAdjacentHTML("beforeend", `<div class="cap" id="cap${i}">${html}</div>`);
+        tl.set("#cap" + i, { opacity: 1 }, a);
+        words.forEach(([, t], k) => {
+          const pop = k === em ? { from: 0.6, ease: "back.out(3)" } : { from: 0.85, ease: "back.out(2)" };
+          tl.fromTo(`#cw${i}_${k}`, { opacity: 0, scale: pop.from }, { opacity: 1, scale: 1, duration: 0.14, ease: pop.ease, immediateRender: false }, t);
+        });
+        tl.set("#cap" + i, { opacity: 0 }, b);
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines["story"] = tl;
+    })();
+  </script>
+</template>

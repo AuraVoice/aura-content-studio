@@ -1,0 +1,1026 @@
+[
+  {
+    "line": 1,
+    "i": 1,
+    "text": "This",
+    "start": 0.2,
+    "end": 0.4,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 2,
+    "text": "is",
+    "start": 0.4,
+    "end": 0.6,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 3,
+    "text": "how",
+    "start": 0.6,
+    "end": 0.89,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 4,
+    "text": "one",
+    "start": 0.9,
+    "end": 1.2,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 5,
+    "text": "typo",
+    "start": 1.2,
+    "end": 1.6,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 6,
+    "text": "took",
+    "start": 1.6,
+    "end": 2.0,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 7,
+    "text": "down",
+    "start": 2.0,
+    "end": 2.4,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 8,
+    "text": "Amazon",
+    "start": 2.4,
+    "end": 3.01,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 9,
+    "text": "S3.",
+    "start": 3.01,
+    "end": 3.904,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 1,
+    "text": "On",
+    "start": 4.06,
+    "end": 4.24,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 2,
+    "text": "the",
+    "start": 4.24,
+    "end": 4.39,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 3,
+    "text": "morning",
+    "start": 4.39,
+    "end": 4.87,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 4,
+    "text": "of",
+    "start": 4.87,
+    "end": 5.0,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 5,
+    "text": "February",
+    "start": 5.0,
+    "end": 5.55,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 6,
+    "text": "28th,",
+    "start": 5.55,
+    "end": 6.09,
+    "matched": false
+  },
+  {
+    "line": 2,
+    "i": 7,
+    "text": "2017,",
+    "start": 6.09,
+    "end": 7.12,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 8,
+    "text": "the",
+    "start": 7.12,
+    "end": 7.25,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 9,
+    "text": "S3",
+    "start": 7.32,
+    "end": 7.38,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 10,
+    "text": "team",
+    "start": 7.58,
+    "end": 7.85,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 11,
+    "text": "was",
+    "start": 7.85,
+    "end": 8.09,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 12,
+    "text": "debugging",
+    "start": 8.09,
+    "end": 8.52,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 13,
+    "text": "a",
+    "start": 8.52,
+    "end": 8.56,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 14,
+    "text": "billing",
+    "start": 8.56,
+    "end": 8.9,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 15,
+    "text": "system",
+    "start": 8.9,
+    "end": 9.21,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 16,
+    "text": "that",
+    "start": 9.28,
+    "end": 9.36,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 17,
+    "text": "was",
+    "start": 9.36,
+    "end": 9.47,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 18,
+    "text": "running",
+    "start": 9.66,
+    "end": 10.19,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 19,
+    "text": "slow.",
+    "start": 10.21,
+    "end": 10.87,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 1,
+    "text": "An",
+    "start": 10.924,
+    "end": 11.1,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 2,
+    "text": "engineer",
+    "start": 11.1,
+    "end": 11.61,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 3,
+    "text": "ran",
+    "start": 11.65,
+    "end": 11.83,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 4,
+    "text": "a",
+    "start": 11.83,
+    "end": 11.9,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 5,
+    "text": "command",
+    "start": 11.9,
+    "end": 12.39,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 6,
+    "text": "to",
+    "start": 12.39,
+    "end": 12.52,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 7,
+    "text": "remove",
+    "start": 12.58,
+    "end": 12.95,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 8,
+    "text": "a",
+    "start": 12.95,
+    "end": 12.97,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 9,
+    "text": "small",
+    "start": 13.05,
+    "end": 13.37,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 10,
+    "text": "number",
+    "start": 13.37,
+    "end": 13.76,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 11,
+    "text": "of",
+    "start": 13.84,
+    "end": 13.93,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 12,
+    "text": "servers.",
+    "start": 13.93,
+    "end": 14.658,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 1,
+    "text": "But",
+    "start": 14.88,
+    "end": 14.92,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 2,
+    "text": "one",
+    "start": 14.92,
+    "end": 15.13,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 3,
+    "text": "input",
+    "start": 15.26,
+    "end": 15.51,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 4,
+    "text": "was",
+    "start": 15.51,
+    "end": 15.73,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 5,
+    "text": "typed",
+    "start": 15.73,
+    "end": 16.09,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 6,
+    "text": "wrong,",
+    "start": 16.16,
+    "end": 16.62,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 7,
+    "text": "and",
+    "start": 16.62,
+    "end": 16.84,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 8,
+    "text": "far",
+    "start": 16.84,
+    "end": 17.05,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 9,
+    "text": "more",
+    "start": 17.05,
+    "end": 17.36,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 10,
+    "text": "servers",
+    "start": 17.36,
+    "end": 17.88,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 11,
+    "text": "were",
+    "start": 17.88,
+    "end": 17.94,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 12,
+    "text": "removed",
+    "start": 17.94,
+    "end": 18.73,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 13,
+    "text": "than",
+    "start": 18.73,
+    "end": 19.0,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 14,
+    "text": "intended.",
+    "start": 19.0,
+    "end": 19.657,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 1,
+    "text": "Two",
+    "start": 20.1,
+    "end": 20.15,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 2,
+    "text": "core",
+    "start": 20.15,
+    "end": 20.35,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 3,
+    "text": "S3",
+    "start": 20.46,
+    "end": 20.76,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 4,
+    "text": "systems",
+    "start": 20.76,
+    "end": 21.3,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 5,
+    "text": "had",
+    "start": 21.3,
+    "end": 21.52,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 6,
+    "text": "to",
+    "start": 21.58,
+    "end": 21.68,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 7,
+    "text": "be",
+    "start": 21.68,
+    "end": 21.83,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 8,
+    "text": "fully",
+    "start": 21.83,
+    "end": 22.21,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 9,
+    "text": "restarted.",
+    "start": 22.21,
+    "end": 23.13,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 10,
+    "text": "While",
+    "start": 23.36,
+    "end": 23.49,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 11,
+    "text": "they",
+    "start": 23.49,
+    "end": 23.61,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 12,
+    "text": "restarted,",
+    "start": 23.74,
+    "end": 24.38,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 13,
+    "text": "S3",
+    "start": 24.43,
+    "end": 24.67,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 14,
+    "text": "couldn't",
+    "start": 24.67,
+    "end": 25.17,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 15,
+    "text": "serve",
+    "start": 25.17,
+    "end": 25.48,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 16,
+    "text": "requests.",
+    "start": 25.48,
+    "end": 26.24,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 1,
+    "text": "New",
+    "start": 26.42,
+    "end": 26.51,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 2,
+    "text": "EC2",
+    "start": 26.51,
+    "end": 26.91,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 3,
+    "text": "launches,",
+    "start": 26.97,
+    "end": 27.84,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 4,
+    "text": "EBS",
+    "start": 27.9,
+    "end": 28.15,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 5,
+    "text": "volumes",
+    "start": 28.15,
+    "end": 28.97,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 6,
+    "text": "and",
+    "start": 28.98,
+    "end": 29.25,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 7,
+    "text": "Lambda",
+    "start": 29.25,
+    "end": 29.8,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 8,
+    "text": "were",
+    "start": 29.8,
+    "end": 30.27,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 9,
+    "text": "hit",
+    "start": 30.27,
+    "end": 30.44,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 10,
+    "text": "too.",
+    "start": 30.44,
+    "end": 31.08,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 1,
+    "text": "AWS",
+    "start": 31.26,
+    "end": 31.28,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 2,
+    "text": "couldn't",
+    "start": 31.28,
+    "end": 31.82,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 3,
+    "text": "even",
+    "start": 31.82,
+    "end": 32.09,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 4,
+    "text": "update",
+    "start": 32.09,
+    "end": 32.47,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 5,
+    "text": "its",
+    "start": 32.54,
+    "end": 32.68,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 6,
+    "text": "own",
+    "start": 32.74,
+    "end": 32.85,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 7,
+    "text": "status",
+    "start": 32.94,
+    "end": 33.31,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 8,
+    "text": "dashboard,",
+    "start": 33.31,
+    "end": 34.12,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 9,
+    "text": "because",
+    "start": 34.12,
+    "end": 34.29,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 10,
+    "text": "the",
+    "start": 34.29,
+    "end": 34.7,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 11,
+    "text": "dashboard",
+    "start": 34.7,
+    "end": 35.11,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 12,
+    "text": "depended",
+    "start": 35.11,
+    "end": 35.36,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 13,
+    "text": "on",
+    "start": 35.36,
+    "end": 35.56,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 14,
+    "text": "S3.",
+    "start": 35.56,
+    "end": 37.399,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 1,
+    "text": "Those",
+    "start": 37.7,
+    "end": 37.83,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 2,
+    "text": "systems",
+    "start": 37.83,
+    "end": 38.26,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 3,
+    "text": "hadn't",
+    "start": 38.26,
+    "end": 38.63,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 4,
+    "text": "been",
+    "start": 38.63,
+    "end": 38.88,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 5,
+    "text": "fully",
+    "start": 38.88,
+    "end": 39.19,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 6,
+    "text": "restarted",
+    "start": 39.19,
+    "end": 39.74,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 7,
+    "text": "in",
+    "start": 39.74,
+    "end": 39.86,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 8,
+    "text": "years.",
+    "start": 39.86,
+    "end": 40.37,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 9,
+    "text": "S3",
+    "start": 40.48,
+    "end": 40.74,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 10,
+    "text": "was",
+    "start": 40.74,
+    "end": 41.0,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 11,
+    "text": "finally",
+    "start": 41.0,
+    "end": 41.6,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 12,
+    "text": "back",
+    "start": 41.62,
+    "end": 41.97,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 13,
+    "text": "to",
+    "start": 41.97,
+    "end": 42.14,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 14,
+    "text": "normal",
+    "start": 42.14,
+    "end": 42.67,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 15,
+    "text": "at",
+    "start": 42.67,
+    "end": 42.84,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 16,
+    "text": "1:54",
+    "start": 42.84,
+    "end": 43.61,
+    "matched": false
+  },
+  {
+    "line": 8,
+    "i": 17,
+    "text": "p.m.",
+    "start": 43.89,
+    "end": 44.06,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 18,
+    "text": "Pacific.",
+    "start": 44.43,
+    "end": 44.97,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 1,
+    "text": "So",
+    "start": 44.983,
+    "end": 45.22,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 2,
+    "text": "AWS",
+    "start": 45.22,
+    "end": 45.44,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 3,
+    "text": "changed",
+    "start": 45.44,
+    "end": 46.0,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 4,
+    "text": "the",
+    "start": 46.0,
+    "end": 46.24,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 5,
+    "text": "tool",
+    "start": 46.24,
+    "end": 46.56,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 6,
+    "text": "to",
+    "start": 46.56,
+    "end": 46.72,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 7,
+    "text": "remove",
+    "start": 46.72,
+    "end": 47.2,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 8,
+    "text": "capacity",
+    "start": 47.2,
+    "end": 47.82,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 9,
+    "text": "more",
+    "start": 47.83,
+    "end": 48.15,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 10,
+    "text": "slowly,",
+    "start": 48.15,
+    "end": 48.84,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 11,
+    "text": "and",
+    "start": 48.84,
+    "end": 49.07,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 12,
+    "text": "never",
+    "start": 49.07,
+    "end": 49.24,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 13,
+    "text": "below",
+    "start": 49.24,
+    "end": 49.49,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 14,
+    "text": "a",
+    "start": 49.49,
+    "end": 49.54,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 15,
+    "text": "system's",
+    "start": 49.54,
+    "end": 49.96,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 16,
+    "text": "minimum.",
+    "start": 49.96,
+    "end": 50.36,
+    "matched": true
+  }
+]

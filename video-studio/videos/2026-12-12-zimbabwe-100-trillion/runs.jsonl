@@ -1,0 +1,33 @@
+{"at": "2026-12-12T23:20:20", "stage": "lint", "status": "ok", "seconds": 0.0}
+{"at": "2026-12-12T23:20:50", "stage": "proof", "status": "ok", "seconds": 29.5, "screenshots": 19}
+{"at": "2026-12-12T23:21:16", "stage": "voice", "status": "ok", "seconds": 26.05, "fish_chars": 740, "lines": 9}
+{"at": "2026-12-12T23:21:20", "stage": "mix", "status": "ok", "seconds": 4.12, "film_s": 51.82}
+{"at": "2026-12-12T23:22:09", "stage": "words", "status": "ok", "seconds": 48.86, "words": 131}
+{"at": "2026-12-12T23:23:12", "stage": "mood", "status": "failed:mood: Gemini unreachable on judge for shot 9: The read operation timed out", "seconds": 63.63, "gemini_images": 0}
+{"at": "2026-12-12T23:23:20", "stage": "lint", "status": "ok", "seconds": 0.0}
+{"at": "2026-12-12T23:24:24", "stage": "mood", "status": "failed:mood: Gemini unreachable on judge for shot 9: The read operation timed out", "seconds": 64.47, "gemini_images": 0}
+{"at": "2026-12-12T23:25:55", "stage": "lint", "status": "ok", "seconds": 0.01}
+{"at": "2026-12-12T23:26:39", "stage": "proof", "status": "ok", "seconds": 43.88, "screenshots": 24}
+{"at": "2026-12-12T23:26:39", "stage": "voice", "status": "cached", "seconds": 0.0, "fish_chars": 0}
+{"at": "2026-12-12T23:26:39", "stage": "mix", "status": "cached", "seconds": 0.0}
+{"at": "2026-12-12T23:26:39", "stage": "words", "status": "cached", "seconds": 0.01, "words": 131}
+{"at": "2026-12-12T23:27:14", "stage": "mood", "status": "failed:mood: Gemini HTTP 429 on judge for shot 9: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: h", "seconds": 34.95, "gemini_images": 0}
+{"at": "2026-12-12T23:28:09", "stage": "lint", "status": "ok", "seconds": 0.02}
+{"at": "2026-12-12T23:28:14", "stage": "mood", "status": "failed:mood: Gemini HTTP 429 on judge for shot 6: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: h", "seconds": 5.17, "gemini_images": 0}
+{"at": "2026-12-12T23:28:30", "stage": "lint", "status": "ok", "seconds": 0.01}
+{"at": "2026-12-12T23:28:35", "stage": "mood", "status": "failed:mood: Gemini HTTP 429 on judge for shot 6: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: h", "seconds": 4.74, "gemini_images": 0}
+{"at": "2026-12-12T23:28:49", "stage": "lint", "status": "ok", "seconds": 0.02}
+{"at": "2026-12-12T23:28:49", "stage": "mood", "status": "cached", "seconds": 0.0, "gemini_images": 0}
+{"at": "2026-12-12T23:28:49", "stage": "compose", "status": "failed:compose: shot 3 (2:It) lasts 0.49 s, under 0.8 s", "seconds": 0.0}
+{"at": "2026-12-12T23:29:01", "stage": "lint", "status": "ok", "seconds": 0.01}
+{"at": "2026-12-12T23:29:01", "stage": "compose", "status": "ok", "seconds": 0.11, "shots": 20, "captions": 30, "film_s": 51.82, "anchor_warnings": 0}
+{"at": "2026-12-12T23:29:02", "stage": "audio", "status": "ok", "seconds": 1.04, "cuts": 19}
+{"at": "2026-12-12T23:30:40", "stage": "check", "status": "failed:exit 1", "seconds": 98.01}
+{"at": "2026-12-12T23:31:23", "stage": "lint", "status": "ok", "seconds": 0.27}
+{"at": "2026-12-12T23:31:23", "stage": "compose", "status": "ok", "seconds": 0.12, "shots": 21, "captions": 30, "film_s": 51.82, "anchor_warnings": 0}
+{"at": "2026-12-12T23:31:30", "stage": "audio", "status": "ok", "seconds": 7.11, "cuts": 20}
+{"at": "2026-12-12T23:32:50", "stage": "check", "status": "ok", "seconds": 79.72}
+{"at": "2026-12-12T23:40:20", "stage": "render", "status": "ok", "seconds": 449.99}
+{"at": "2026-12-12T23:40:40", "stage": "review", "status": "ok", "seconds": 20.39}
+{"at": "2026-12-12T23:40:44", "stage": "score", "status": "ok", "seconds": 3.38}
+{"at": "2026-12-12T23:40:44", "stage": "pipeline", "status": "ok", "seconds": 560.99}

@@ -1,0 +1,309 @@
+{
+  "topic": "The Great Emu War of 1932",
+  "voice": {
+    "provider": "Fish Audio",
+    "reference_id": "3df6f0a0b0f349dbb0f9425e50c36a5b",
+    "name": "Documentary Narrator",
+    "model": "s2.1-pro-free",
+    "speed": 1.2,
+    "tempo": 0.88
+  },
+  "sources": [
+    {
+      "id": "wiki",
+      "url": "https://en.wikipedia.org/wiki/Emu_War"
+    },
+    {
+      "id": "natgeo",
+      "url": "https://www.nationalgeographic.com/history/article/australian-emu-war-history"
+    },
+    {
+      "id": "wikiapp",
+      "url": "https://en.wikipedia.org/api/rest_v1/page/mobile-html/Emu_War"
+    }
+  ],
+  "lines": [
+    {
+      "text": "Australia once went to war with emus, and the emus won.",
+      "claims": [
+        {
+          "source": "wiki",
+          "quote": "The Australian military made two attempts to cull the emus, but both were largely ineffective"
+        }
+      ],
+      "key": [
+        "won"
+      ],
+      "punch": true
+    },
+    {
+      "text": "It was 1932, in the Campion district of Western Australia.",
+      "claims": [
+        {
+          "source": "wiki",
+          "quote": "an attempt to cull emus damaging farmland in the Campion district"
+        },
+        {
+          "source": "wiki",
+          "quote": "undertaken by the Australian Army in late 1932"
+        }
+      ],
+      "key": [
+        "1932"
+      ]
+    },
+    {
+      "text": "After World War One, veterans were given land to farm wheat. Then about 20,000 emus showed up and wrecked their crops.",
+      "claims": [
+        {
+          "source": "wikiapp",
+          "quote": "were given land by the Australian government to take up farming within Western Australia"
+        },
+        {
+          "source": "wikiapp",
+          "quote": "these farmers were encouraged to increase their wheat crops"
+        },
+        {
+          "source": "wikiapp",
+          "quote": "The farmers' difficulties were worsened by the arrival of approximately 20,000 emus."
+        },
+        {
+          "source": "wikiapp",
+          "quote": "The emus consumed and spoiled the crops"
+        }
+      ],
+      "key": [
+        "20,000"
+      ]
+    },
+    {
+      "text": "So the ex-soldiers asked the government for machine guns, and got them.",
+      "claims": [
+        {
+          "source": "wiki",
+          "quote": "A deputation of ex-soldiers requested the deployment of machine-guns to cull the emus"
+        },
+        {
+          "source": "wikiapp",
+          "quote": "The minister readily agreed"
+        }
+      ],
+      "key": [
+        "machine"
+      ]
+    },
+    {
+      "text": "Major Meredith of the Royal Australian Artillery took three soldiers, two Lewis guns and 10,000 rounds.",
+      "claims": [
+        {
+          "source": "wiki",
+          "quote": "Major Gwynydd Purves Wynne-Aubrey Meredith of the Royal Australian Artillery"
+        },
+        {
+          "source": "natgeo",
+          "quote": "three soldiers from the Royal Australian Artillery arrived with two Lewis light machine guns"
+        },
+        {
+          "source": "wikiapp",
+          "quote": "armed with two Lewis guns"
+        },
+        {
+          "source": "wikiapp",
+          "quote": "and 10,000 rounds of ammunition"
+        }
+      ],
+      "key": [
+        "10,000"
+      ]
+    },
+    {
+      "text": "In one ambush, the gun jammed after only 12 birds were killed. The rest scattered.",
+      "claims": [
+        {
+          "source": "wikiapp",
+          "quote": "The gun jammed after only 12 birds were killed, and the remainder scattered"
+        }
+      ],
+      "key": [
+        "12"
+      ]
+    },
+    {
+      "text": "On November 8th, the minister pulled the troops out. On the 13th, they went back.",
+      "claims": [
+        {
+          "source": "wikiapp",
+          "quote": "Pearce withdrew the military personnel and the guns on 8 November."
+        },
+        {
+          "source": "wikiapp",
+          "quote": "Taking to the field on 13 November 1932"
+        }
+      ],
+      "key": [
+        "8th",
+        "13th"
+      ]
+    },
+    {
+      "text": "In the end, Meredith claimed 986 kills with 9,860 rounds. Exactly 10 bullets per emu.",
+      "claims": [
+        {
+          "source": "wikiapp",
+          "quote": "he claimed 986 confirmed kills with 9,860 rounds, at a rate of exactly 10 rounds per confirmed kill"
+        }
+      ],
+      "key": [
+        "986",
+        "10"
+      ]
+    },
+    {
+      "text": "His verdict: emus could face machine guns with the invulnerability of tanks.",
+      "claims": [
+        {
+          "source": "wikiapp",
+          "quote": "They can face machine guns with the invulnerability of tanks."
+        },
+        {
+          "source": "wiki",
+          "quote": "being compared to \"tanks\" by the Australian commander"
+        }
+      ],
+      "key": [
+        "tanks"
+      ]
+    },
+    {
+      "text": "So, is it time for a rematch?",
+      "no_claim": "question"
+    }
+  ],
+  "shots": [
+    {
+      "at": "1:Australia",
+      "kind": "proof",
+      "claim": "5.2",
+      "view": "top"
+    },
+    {
+      "at": "1:and",
+      "kind": "proof",
+      "claim": "1.1"
+    },
+    {
+      "at": "2:It",
+      "kind": "card",
+      "img": "assets/crops/wiki-deceased-emu.png"
+    },
+    {
+      "at": "2:Campion",
+      "kind": "proof",
+      "claim": "2.1"
+    },
+    {
+      "at": "3:After",
+      "kind": "proof",
+      "claim": "3.1"
+    },
+    {
+      "at": "3:Then",
+      "kind": "number",
+      "text": "20,000",
+      "sub": "emus",
+      "img": "assets/proof/wikiapp-L3C3.png"
+    },
+    {
+      "at": "3:showed",
+      "kind": "card",
+      "img": "assets/crops/wiki-fallow.png"
+    },
+    {
+      "at": "4:So",
+      "kind": "proof",
+      "claim": "4.1"
+    },
+    {
+      "at": "4:and",
+      "kind": "proof",
+      "claim": "4.2"
+    },
+    {
+      "at": "5:Major",
+      "kind": "proof",
+      "claim": "5.1"
+    },
+    {
+      "at": "5:took",
+      "kind": "proof",
+      "claim": "5.2"
+    },
+    {
+      "at": "5:#15",
+      "kind": "number",
+      "text": "10,000",
+      "sub": "rounds",
+      "img": "assets/proof/wikiapp-L5C4.png"
+    },
+    {
+      "at": "6:In",
+      "kind": "proof",
+      "claim": "6.1"
+    },
+    {
+      "at": "6:#9",
+      "kind": "number",
+      "text": "12",
+      "sub": "birds",
+      "img": "assets/proof/wikiapp-L6C1.png"
+    },
+    {
+      "at": "7:On",
+      "kind": "proof",
+      "claim": "7.1"
+    },
+    {
+      "at": "7:#10",
+      "kind": "proof",
+      "claim": "7.2"
+    },
+    {
+      "at": "8:In",
+      "kind": "proof",
+      "claim": "8.1"
+    },
+    {
+      "at": "8:#6",
+      "kind": "number",
+      "text": "986",
+      "sub": "kills",
+      "img": "assets/crops/wiki-deceased-emu.png"
+    },
+    {
+      "at": "8:#9",
+      "kind": "number",
+      "text": "9,860",
+      "sub": "rounds",
+      "img": "assets/proof/wikiapp-L8C1.png"
+    },
+    {
+      "at": "8:Exactly",
+      "kind": "number",
+      "text": "10",
+      "sub": "bullets per emu",
+      "img": "assets/proof/wikiapp-L8C1.png"
+    },
+    {
+      "at": "9:His",
+      "kind": "proof",
+      "claim": "9.2"
+    },
+    {
+      "at": "10:So",
+      "kind": "proof",
+      "claim": "5.2",
+      "view": "top"
+    }
+  ],
+  "stamps": []
+}

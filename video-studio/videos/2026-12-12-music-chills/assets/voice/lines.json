@@ -1,0 +1,61 @@
+{
+  "key": "8ab05da512c4b2ee",
+  "tempo": 0.88,
+  "film_s": 45.14,
+  "lines": [
+    {
+      "line": 1,
+      "start": 0.2,
+      "end": 4.475,
+      "file": "line-c6a3a29fc923fbd0.mp3"
+    },
+    {
+      "line": 2,
+      "start": 4.725,
+      "end": 9.533,
+      "file": "line-b342c878b5db1514.mp3"
+    },
+    {
+      "line": 3,
+      "start": 9.783,
+      "end": 13.791,
+      "file": "line-ea4e358968c7154a.mp3"
+    },
+    {
+      "line": 4,
+      "start": 14.041,
+      "end": 17.098,
+      "file": "line-f6db309af930a041.mp3"
+    },
+    {
+      "line": 5,
+      "start": 17.348,
+      "end": 23.463,
+      "file": "line-88a3fac5cf62cb43.mp3"
+    },
+    {
+      "line": 6,
+      "start": 23.713,
+      "end": 26.8,
+      "file": "line-d1391f37686f04fc.mp3"
+    },
+    {
+      "line": 7,
+      "start": 27.05,
+      "end": 33.788,
+      "file": "line-f884e52f846f5ee8.mp3"
+    },
+    {
+      "line": 8,
+      "start": 34.038,
+      "end": 40.302,
+      "file": "line-7f7b91c8de1b0e76.mp3"
+    },
+    {
+      "line": 9,
+      "start": 40.552,
+      "end": 43.639,
+      "file": "line-63b4ab657dcb2fcc.mp3"
+    }
+  ]
+}

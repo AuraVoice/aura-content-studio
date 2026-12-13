@@ -1,0 +1,1018 @@
+[
+  {
+    "line": 1,
+    "i": 1,
+    "text": "What's",
+    "start": 0.21,
+    "end": 0.33,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 2,
+    "text": "the",
+    "start": 0.47,
+    "end": 0.51,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 3,
+    "text": "most",
+    "start": 0.51,
+    "end": 0.69,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 4,
+    "text": "remote",
+    "start": 0.78,
+    "end": 1.03,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 5,
+    "text": "place",
+    "start": 1.11,
+    "end": 1.38,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 6,
+    "text": "on",
+    "start": 1.38,
+    "end": 1.49,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 7,
+    "text": "Earth?",
+    "start": 1.49,
+    "end": 1.86,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 8,
+    "text": "It's",
+    "start": 2.13,
+    "end": 2.23,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 9,
+    "text": "not",
+    "start": 2.28,
+    "end": 2.5,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 10,
+    "text": "on",
+    "start": 2.5,
+    "end": 2.64,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 11,
+    "text": "land.",
+    "start": 2.64,
+    "end": 3.05,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 12,
+    "text": "It's",
+    "start": 3.27,
+    "end": 3.42,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 13,
+    "text": "in",
+    "start": 3.42,
+    "end": 3.57,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 14,
+    "text": "the",
+    "start": 3.57,
+    "end": 3.79,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 15,
+    "text": "ocean.",
+    "start": 3.79,
+    "end": 4.4,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 1,
+    "text": "It's",
+    "start": 4.606,
+    "end": 4.71,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 2,
+    "text": "called",
+    "start": 4.71,
+    "end": 5.09,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 3,
+    "text": "Point",
+    "start": 5.18,
+    "end": 5.58,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 4,
+    "text": "Nemo.",
+    "start": 5.58,
+    "end": 6.1,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 5,
+    "text": "The",
+    "start": 6.1,
+    "end": 6.23,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 6,
+    "text": "nearest",
+    "start": 6.55,
+    "end": 6.97,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 7,
+    "text": "land",
+    "start": 6.97,
+    "end": 7.28,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 8,
+    "text": "is",
+    "start": 7.28,
+    "end": 7.45,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 9,
+    "text": "about",
+    "start": 7.45,
+    "end": 7.85,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 10,
+    "text": "2,688",
+    "start": 7.85,
+    "end": 8.98,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 11,
+    "text": "kilometres",
+    "start": 8.98,
+    "end": 9.86,
+    "matched": false
+  },
+  {
+    "line": 2,
+    "i": 12,
+    "text": "away.",
+    "start": 9.86,
+    "end": 10.22,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 1,
+    "text": "The",
+    "start": 10.704,
+    "end": 10.73,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 2,
+    "text": "closest",
+    "start": 10.73,
+    "end": 11.31,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 3,
+    "text": "islands",
+    "start": 11.31,
+    "end": 11.89,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 4,
+    "text": "are",
+    "start": 11.89,
+    "end": 12.13,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 5,
+    "text": "Ducie,",
+    "start": 12.13,
+    "end": 12.56,
+    "matched": false
+  },
+  {
+    "line": 3,
+    "i": 6,
+    "text": "Motu",
+    "start": 12.56,
+    "end": 12.99,
+    "matched": false
+  },
+  {
+    "line": 3,
+    "i": 7,
+    "text": "Nui",
+    "start": 12.99,
+    "end": 13.42,
+    "matched": false
+  },
+  {
+    "line": 3,
+    "i": 8,
+    "text": "and",
+    "start": 13.42,
+    "end": 13.53,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 9,
+    "text": "Maher.",
+    "start": 13.77,
+    "end": 14.4,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 1,
+    "text": "A",
+    "start": 14.575,
+    "end": 14.61,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 2,
+    "text": "survey",
+    "start": 14.61,
+    "end": 14.96,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 3,
+    "text": "engineer,",
+    "start": 14.96,
+    "end": 15.77,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 4,
+    "text": "Hrvoje",
+    "start": 15.77,
+    "end": 16.49,
+    "matched": false
+  },
+  {
+    "line": 4,
+    "i": 5,
+    "text": "Lukatela,",
+    "start": 16.49,
+    "end": 17.21,
+    "matched": false
+  },
+  {
+    "line": 4,
+    "i": 6,
+    "text": "found",
+    "start": 17.21,
+    "end": 17.45,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 7,
+    "text": "it",
+    "start": 17.69,
+    "end": 17.76,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 8,
+    "text": "in",
+    "start": 17.82,
+    "end": 17.93,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 9,
+    "text": "1992.",
+    "start": 17.93,
+    "end": 19.2,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 1,
+    "text": "Nemo",
+    "start": 19.278,
+    "end": 19.47,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 2,
+    "text": "is",
+    "start": 19.54,
+    "end": 19.68,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 3,
+    "text": "Latin",
+    "start": 19.73,
+    "end": 20.03,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 4,
+    "text": "for",
+    "start": 20.03,
+    "end": 20.2,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 5,
+    "text": "nobody.",
+    "start": 20.76,
+    "end": 21.2,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 6,
+    "text": "It's",
+    "start": 21.3,
+    "end": 21.4,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 7,
+    "text": "named",
+    "start": 21.41,
+    "end": 21.53,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 8,
+    "text": "after",
+    "start": 21.67,
+    "end": 21.89,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 9,
+    "text": "Captain",
+    "start": 21.98,
+    "end": 22.23,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 10,
+    "text": "Nemo,",
+    "start": 22.31,
+    "end": 22.63,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 11,
+    "text": "from",
+    "start": 22.63,
+    "end": 22.84,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 12,
+    "text": "Jules",
+    "start": 22.84,
+    "end": 22.93,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 13,
+    "text": "Verne's",
+    "start": 23.26,
+    "end": 23.43,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 14,
+    "text": "Twenty",
+    "start": 23.48,
+    "end": 23.83,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 15,
+    "text": "Thousand",
+    "start": 23.83,
+    "end": 24.18,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 16,
+    "text": "Leagues",
+    "start": 24.46,
+    "end": 24.73,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 17,
+    "text": "Under",
+    "start": 24.73,
+    "end": 25.0,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 18,
+    "text": "the",
+    "start": 25.0,
+    "end": 25.14,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 19,
+    "text": "Sea.",
+    "start": 25.14,
+    "end": 25.6,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 1,
+    "text": "No",
+    "start": 26.325,
+    "end": 26.45,
+    "matched": false
+  },
+  {
+    "line": 6,
+    "i": 2,
+    "text": "regular",
+    "start": 26.45,
+    "end": 26.84,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 3,
+    "text": "ship",
+    "start": 26.84,
+    "end": 27.11,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 4,
+    "text": "or",
+    "start": 27.11,
+    "end": 27.24,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 5,
+    "text": "air",
+    "start": 27.24,
+    "end": 27.44,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 6,
+    "text": "routes",
+    "start": 27.44,
+    "end": 27.85,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 7,
+    "text": "come",
+    "start": 27.85,
+    "end": 27.97,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 8,
+    "text": "within",
+    "start": 28.38,
+    "end": 28.53,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 9,
+    "text": "400",
+    "start": 28.53,
+    "end": 29.13,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 10,
+    "text": "kilometres.",
+    "start": 29.13,
+    "end": 30.0,
+    "matched": false
+  },
+  {
+    "line": 7,
+    "i": 1,
+    "text": "So",
+    "start": 30.226,
+    "end": 30.226,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 2,
+    "text": "sometimes",
+    "start": 30.226,
+    "end": 30.69,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 3,
+    "text": "the",
+    "start": 30.69,
+    "end": 30.87,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 4,
+    "text": "closest",
+    "start": 30.87,
+    "end": 31.28,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 5,
+    "text": "humans",
+    "start": 31.31,
+    "end": 31.67,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 6,
+    "text": "are",
+    "start": 31.67,
+    "end": 31.73,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 7,
+    "text": "astronauts",
+    "start": 32.15,
+    "end": 32.56,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 8,
+    "text": "on",
+    "start": 32.56,
+    "end": 32.64,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 9,
+    "text": "the",
+    "start": 32.64,
+    "end": 32.8,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 10,
+    "text": "International",
+    "start": 32.8,
+    "end": 33.54,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 11,
+    "text": "Space",
+    "start": 33.54,
+    "end": 33.82,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 12,
+    "text": "Station,",
+    "start": 33.82,
+    "end": 34.24,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 13,
+    "text": "passing",
+    "start": 34.45,
+    "end": 34.8,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 14,
+    "text": "overhead.",
+    "start": 34.8,
+    "end": 35.68,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 1,
+    "text": "That",
+    "start": 35.909,
+    "end": 35.91,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 2,
+    "text": "emptiness",
+    "start": 36.38,
+    "end": 36.52,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 3,
+    "text": "made",
+    "start": 36.52,
+    "end": 36.78,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 4,
+    "text": "it",
+    "start": 36.78,
+    "end": 36.91,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 5,
+    "text": "a",
+    "start": 36.91,
+    "end": 36.97,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 6,
+    "text": "graveyard.",
+    "start": 36.97,
+    "end": 37.76,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 7,
+    "text": "By",
+    "start": 37.76,
+    "end": 37.97,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 8,
+    "text": "2016,",
+    "start": 37.97,
+    "end": 38.79,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 9,
+    "text": "more",
+    "start": 38.87,
+    "end": 39.08,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 10,
+    "text": "than",
+    "start": 39.1,
+    "end": 39.37,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 11,
+    "text": "263",
+    "start": 39.37,
+    "end": 39.98,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 12,
+    "text": "spacecraft",
+    "start": 40.04,
+    "end": 40.64,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 13,
+    "text": "had",
+    "start": 40.64,
+    "end": 40.81,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 14,
+    "text": "been",
+    "start": 41.05,
+    "end": 41.12,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 15,
+    "text": "sunk",
+    "start": 41.18,
+    "end": 41.39,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 16,
+    "text": "near",
+    "start": 41.39,
+    "end": 41.64,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 17,
+    "text": "there.",
+    "start": 41.64,
+    "end": 42.24,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 1,
+    "text": "Russia's",
+    "start": 42.986,
+    "end": 43.0,
+    "matched": false
+  },
+  {
+    "line": 9,
+    "i": 2,
+    "text": "Mir",
+    "start": 43.0,
+    "end": 43.14,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 3,
+    "text": "space",
+    "start": 43.27,
+    "end": 43.49,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 4,
+    "text": "station",
+    "start": 43.58,
+    "end": 44.16,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 5,
+    "text": "went",
+    "start": 44.16,
+    "end": 44.47,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 6,
+    "text": "down",
+    "start": 44.47,
+    "end": 44.53,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 7,
+    "text": "there",
+    "start": 44.95,
+    "end": 45.24,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 8,
+    "text": "in",
+    "start": 45.24,
+    "end": 45.41,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 9,
+    "text": "2001.",
+    "start": 45.41,
+    "end": 46.48,
+    "matched": true
+  },
+  {
+    "line": 10,
+    "i": 1,
+    "text": "And",
+    "start": 46.768,
+    "end": 46.778,
+    "matched": false
+  },
+  {
+    "line": 10,
+    "i": 2,
+    "text": "in",
+    "start": 46.768,
+    "end": 46.768,
+    "matched": true
+  },
+  {
+    "line": 10,
+    "i": 3,
+    "text": "2031,",
+    "start": 46.768,
+    "end": 47.52,
+    "matched": true
+  },
+  {
+    "line": 10,
+    "i": 4,
+    "text": "the",
+    "start": 47.59,
+    "end": 47.74,
+    "matched": true
+  },
+  {
+    "line": 10,
+    "i": 5,
+    "text": "International",
+    "start": 47.74,
+    "end": 48.18,
+    "matched": true
+  },
+  {
+    "line": 10,
+    "i": 6,
+    "text": "Space",
+    "start": 48.62,
+    "end": 48.8,
+    "matched": true
+  },
+  {
+    "line": 10,
+    "i": 7,
+    "text": "Station",
+    "start": 48.8,
+    "end": 49.21,
+    "matched": true
+  },
+  {
+    "line": 10,
+    "i": 8,
+    "text": "is",
+    "start": 49.21,
+    "end": 49.32,
+    "matched": true
+  },
+  {
+    "line": 10,
+    "i": 9,
+    "text": "planned",
+    "start": 49.32,
+    "end": 49.53,
+    "matched": true
+  },
+  {
+    "line": 10,
+    "i": 10,
+    "text": "to",
+    "start": 49.77,
+    "end": 49.82,
+    "matched": true
+  },
+  {
+    "line": 10,
+    "i": 11,
+    "text": "crash",
+    "start": 49.9,
+    "end": 50.13,
+    "matched": true
+  },
+  {
+    "line": 10,
+    "i": 12,
+    "text": "there",
+    "start": 50.13,
+    "end": 50.41,
+    "matched": true
+  },
+  {
+    "line": 10,
+    "i": 13,
+    "text": "too.",
+    "start": 50.41,
+    "end": 50.59,
+    "matched": true
+  }
+]

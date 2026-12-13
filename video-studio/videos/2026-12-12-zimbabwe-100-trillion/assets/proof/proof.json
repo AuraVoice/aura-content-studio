@@ -1,0 +1,113 @@
+{
+  "sources": {
+    "note": "9c63d07e12a2edc5",
+    "hyper": "c83e4c38b0e77030",
+    "zwd": "491a42d5da1ad25c",
+    "notecirc": "0fad8b31ed35e0a2",
+    "hyperhist": "2e96b7f4994cca00",
+    "zwdhist": "c5515f1ec08b4123",
+    "noteafter": "a047c067987b87e6"
+  },
+  "claims": {
+    "note-L1C1": {
+      "status": "sourced",
+      "y": 0.358
+    },
+    "note-L2C1": {
+      "status": "sourced",
+      "y": 1.902
+    },
+    "note-L2C2": {
+      "status": "sourced",
+      "y": 2.073
+    },
+    "note-L9C1": {
+      "status": "sourced",
+      "y": 2.166
+    },
+    "hyper-L3C1": {
+      "status": "sourced",
+      "y": 0.499
+    },
+    "hyper-L3C2": {
+      "status": "sourced",
+      "y": 0.501
+    },
+    "hyper-L5C1": {
+      "status": "sourced",
+      "y": 4.116
+    },
+    "zwd-L4C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "zwd-L6C1": {
+      "status": "sourced",
+      "y": 5.808
+    },
+    "zwd-L7C1": {
+      "status": "sourced",
+      "y": 0.518
+    },
+    "zwd-L7C2": {
+      "status": "sourced",
+      "y": 3.251
+    },
+    "zwd-L7C3": {
+      "status": "sourced",
+      "y": 4.873
+    },
+    "zwd-L7C4": {
+      "status": "sourced",
+      "y": 5.557
+    },
+    "zwd-L8C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "zwd-L8C2": {
+      "status": "sourced",
+      "y": 0.517
+    },
+    "zwd-L8C3": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "note-L1C2": {
+      "status": "sourced",
+      "y": 0.499
+    },
+    "notecirc-L2C1": {
+      "status": "sourced",
+      "y": 0.501
+    },
+    "notecirc-L2C2": {
+      "status": "sourced",
+      "y": 0.517
+    },
+    "hyperhist-L5C1": {
+      "status": "sourced",
+      "y": 0.501
+    },
+    "zwdhist-L6C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "zwdhist-L7C2": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "zwdhist-L7C3": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "zwdhist-L7C4": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "noteafter-L9C1": {
+      "status": "sourced",
+      "y": 0.535
+    }
+  }
+}

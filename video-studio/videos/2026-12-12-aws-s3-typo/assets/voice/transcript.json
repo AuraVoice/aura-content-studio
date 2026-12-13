@@ -1,0 +1,773 @@
+{
+  "voice_sha": "1a98860e6a54b521",
+  "words": [
+    {
+      "text": "This",
+      "start": 0.18,
+      "end": 0.4,
+      "id": "w0"
+    },
+    {
+      "text": "is",
+      "start": 0.4,
+      "end": 0.6,
+      "id": "w1"
+    },
+    {
+      "text": "how",
+      "start": 0.6,
+      "end": 0.89,
+      "id": "w2"
+    },
+    {
+      "text": "one",
+      "start": 0.9,
+      "end": 1.2,
+      "id": "w3"
+    },
+    {
+      "text": "typo",
+      "start": 1.2,
+      "end": 1.6,
+      "id": "w4"
+    },
+    {
+      "text": "took",
+      "start": 1.6,
+      "end": 2,
+      "id": "w5"
+    },
+    {
+      "text": "down",
+      "start": 2,
+      "end": 2.4,
+      "id": "w6"
+    },
+    {
+      "text": "Amazon",
+      "start": 2.4,
+      "end": 3.01,
+      "id": "w7"
+    },
+    {
+      "text": "S3.",
+      "start": 3.01,
+      "end": 4.06,
+      "id": "w8"
+    },
+    {
+      "text": "On",
+      "start": 4.06,
+      "end": 4.24,
+      "id": "w9"
+    },
+    {
+      "text": "the",
+      "start": 4.24,
+      "end": 4.39,
+      "id": "w10"
+    },
+    {
+      "text": "morning",
+      "start": 4.39,
+      "end": 4.87,
+      "id": "w11"
+    },
+    {
+      "text": "of",
+      "start": 4.87,
+      "end": 5,
+      "id": "w12"
+    },
+    {
+      "text": "February",
+      "start": 5,
+      "end": 5.55,
+      "id": "w13"
+    },
+    {
+      "text": "28,",
+      "start": 5.55,
+      "end": 6.09,
+      "id": "w14"
+    },
+    {
+      "text": "2017,",
+      "start": 6.09,
+      "end": 7.12,
+      "id": "w15"
+    },
+    {
+      "text": "the",
+      "start": 7.12,
+      "end": 7.25,
+      "id": "w16"
+    },
+    {
+      "text": "S3",
+      "start": 7.32,
+      "end": 7.38,
+      "id": "w17"
+    },
+    {
+      "text": "team",
+      "start": 7.58,
+      "end": 7.85,
+      "id": "w18"
+    },
+    {
+      "text": "was",
+      "start": 7.85,
+      "end": 8.09,
+      "id": "w19"
+    },
+    {
+      "text": "debugging",
+      "start": 8.09,
+      "end": 8.52,
+      "id": "w20"
+    },
+    {
+      "text": "a",
+      "start": 8.52,
+      "end": 8.56,
+      "id": "w21"
+    },
+    {
+      "text": "billing",
+      "start": 8.56,
+      "end": 8.9,
+      "id": "w22"
+    },
+    {
+      "text": "system",
+      "start": 8.9,
+      "end": 9.21,
+      "id": "w23"
+    },
+    {
+      "text": "that",
+      "start": 9.28,
+      "end": 9.36,
+      "id": "w24"
+    },
+    {
+      "text": "was",
+      "start": 9.36,
+      "end": 9.47,
+      "id": "w25"
+    },
+    {
+      "text": "running",
+      "start": 9.66,
+      "end": 10.19,
+      "id": "w26"
+    },
+    {
+      "text": "slow.",
+      "start": 10.21,
+      "end": 10.87,
+      "id": "w27"
+    },
+    {
+      "text": "An",
+      "start": 10.87,
+      "end": 11.1,
+      "id": "w28"
+    },
+    {
+      "text": "engineer",
+      "start": 11.1,
+      "end": 11.61,
+      "id": "w29"
+    },
+    {
+      "text": "ran",
+      "start": 11.65,
+      "end": 11.83,
+      "id": "w30"
+    },
+    {
+      "text": "a",
+      "start": 11.83,
+      "end": 11.9,
+      "id": "w31"
+    },
+    {
+      "text": "command",
+      "start": 11.9,
+      "end": 12.39,
+      "id": "w32"
+    },
+    {
+      "text": "to",
+      "start": 12.39,
+      "end": 12.52,
+      "id": "w33"
+    },
+    {
+      "text": "remove",
+      "start": 12.58,
+      "end": 12.95,
+      "id": "w34"
+    },
+    {
+      "text": "a",
+      "start": 12.95,
+      "end": 12.97,
+      "id": "w35"
+    },
+    {
+      "text": "small",
+      "start": 13.05,
+      "end": 13.37,
+      "id": "w36"
+    },
+    {
+      "text": "number",
+      "start": 13.37,
+      "end": 13.76,
+      "id": "w37"
+    },
+    {
+      "text": "of",
+      "start": 13.84,
+      "end": 13.93,
+      "id": "w38"
+    },
+    {
+      "text": "servers.",
+      "start": 13.93,
+      "end": 14.7,
+      "id": "w39"
+    },
+    {
+      "text": "But",
+      "start": 14.88,
+      "end": 14.92,
+      "id": "w40"
+    },
+    {
+      "text": "one",
+      "start": 14.92,
+      "end": 15.13,
+      "id": "w41"
+    },
+    {
+      "text": "input",
+      "start": 15.26,
+      "end": 15.51,
+      "id": "w42"
+    },
+    {
+      "text": "was",
+      "start": 15.51,
+      "end": 15.73,
+      "id": "w43"
+    },
+    {
+      "text": "typed",
+      "start": 15.73,
+      "end": 16.09,
+      "id": "w44"
+    },
+    {
+      "text": "wrong,",
+      "start": 16.16,
+      "end": 16.62,
+      "id": "w45"
+    },
+    {
+      "text": "and",
+      "start": 16.62,
+      "end": 16.84,
+      "id": "w46"
+    },
+    {
+      "text": "far",
+      "start": 16.84,
+      "end": 17.05,
+      "id": "w47"
+    },
+    {
+      "text": "more",
+      "start": 17.05,
+      "end": 17.36,
+      "id": "w48"
+    },
+    {
+      "text": "servers",
+      "start": 17.36,
+      "end": 17.88,
+      "id": "w49"
+    },
+    {
+      "text": "were",
+      "start": 17.88,
+      "end": 17.94,
+      "id": "w50"
+    },
+    {
+      "text": "removed",
+      "start": 17.94,
+      "end": 18.73,
+      "id": "w51"
+    },
+    {
+      "text": "than",
+      "start": 18.73,
+      "end": 19,
+      "id": "w52"
+    },
+    {
+      "text": "intended.",
+      "start": 19,
+      "end": 19.85,
+      "id": "w53"
+    },
+    {
+      "text": "Two",
+      "start": 20.1,
+      "end": 20.15,
+      "id": "w54"
+    },
+    {
+      "text": "core",
+      "start": 20.15,
+      "end": 20.35,
+      "id": "w55"
+    },
+    {
+      "text": "S3",
+      "start": 20.46,
+      "end": 20.76,
+      "id": "w56"
+    },
+    {
+      "text": "systems",
+      "start": 20.76,
+      "end": 21.3,
+      "id": "w57"
+    },
+    {
+      "text": "had",
+      "start": 21.3,
+      "end": 21.52,
+      "id": "w58"
+    },
+    {
+      "text": "to",
+      "start": 21.58,
+      "end": 21.68,
+      "id": "w59"
+    },
+    {
+      "text": "be",
+      "start": 21.68,
+      "end": 21.83,
+      "id": "w60"
+    },
+    {
+      "text": "fully",
+      "start": 21.83,
+      "end": 22.21,
+      "id": "w61"
+    },
+    {
+      "text": "restarted.",
+      "start": 22.21,
+      "end": 23.13,
+      "id": "w62"
+    },
+    {
+      "text": "While",
+      "start": 23.36,
+      "end": 23.49,
+      "id": "w63"
+    },
+    {
+      "text": "they",
+      "start": 23.49,
+      "end": 23.61,
+      "id": "w64"
+    },
+    {
+      "text": "restarted,",
+      "start": 23.74,
+      "end": 24.38,
+      "id": "w65"
+    },
+    {
+      "text": "S3",
+      "start": 24.43,
+      "end": 24.67,
+      "id": "w66"
+    },
+    {
+      "text": "couldn't",
+      "start": 24.67,
+      "end": 25.17,
+      "id": "w67"
+    },
+    {
+      "text": "serve",
+      "start": 25.17,
+      "end": 25.48,
+      "id": "w68"
+    },
+    {
+      "text": "requests.",
+      "start": 25.48,
+      "end": 26.24,
+      "id": "w69"
+    },
+    {
+      "text": "New",
+      "start": 26.42,
+      "end": 26.51,
+      "id": "w70"
+    },
+    {
+      "text": "EC2",
+      "start": 26.51,
+      "end": 26.91,
+      "id": "w71"
+    },
+    {
+      "text": "launches,",
+      "start": 26.97,
+      "end": 27.84,
+      "id": "w72"
+    },
+    {
+      "text": "EBS",
+      "start": 27.9,
+      "end": 28.15,
+      "id": "w73"
+    },
+    {
+      "text": "volumes,",
+      "start": 28.15,
+      "end": 28.97,
+      "id": "w74"
+    },
+    {
+      "text": "and",
+      "start": 28.98,
+      "end": 29.25,
+      "id": "w75"
+    },
+    {
+      "text": "Lambda",
+      "start": 29.25,
+      "end": 29.8,
+      "id": "w76"
+    },
+    {
+      "text": "were",
+      "start": 29.8,
+      "end": 30.27,
+      "id": "w77"
+    },
+    {
+      "text": "hit",
+      "start": 30.27,
+      "end": 30.44,
+      "id": "w78"
+    },
+    {
+      "text": "too.",
+      "start": 30.44,
+      "end": 31.08,
+      "id": "w79"
+    },
+    {
+      "text": "AWS",
+      "start": 31.26,
+      "end": 31.28,
+      "id": "w80"
+    },
+    {
+      "text": "couldn't",
+      "start": 31.28,
+      "end": 31.82,
+      "id": "w81"
+    },
+    {
+      "text": "even",
+      "start": 31.82,
+      "end": 32.09,
+      "id": "w82"
+    },
+    {
+      "text": "update",
+      "start": 32.09,
+      "end": 32.47,
+      "id": "w83"
+    },
+    {
+      "text": "its",
+      "start": 32.54,
+      "end": 32.68,
+      "id": "w84"
+    },
+    {
+      "text": "own",
+      "start": 32.74,
+      "end": 32.85,
+      "id": "w85"
+    },
+    {
+      "text": "status",
+      "start": 32.94,
+      "end": 33.31,
+      "id": "w86"
+    },
+    {
+      "text": "dashboard,",
+      "start": 33.31,
+      "end": 34.12,
+      "id": "w87"
+    },
+    {
+      "text": "because",
+      "start": 34.12,
+      "end": 34.29,
+      "id": "w88"
+    },
+    {
+      "text": "the",
+      "start": 34.29,
+      "end": 34.7,
+      "id": "w89"
+    },
+    {
+      "text": "dashboard",
+      "start": 34.7,
+      "end": 35.11,
+      "id": "w90"
+    },
+    {
+      "text": "depended",
+      "start": 35.11,
+      "end": 35.36,
+      "id": "w91"
+    },
+    {
+      "text": "on",
+      "start": 35.36,
+      "end": 35.56,
+      "id": "w92"
+    },
+    {
+      "text": "S3.",
+      "start": 35.56,
+      "end": 37.52,
+      "id": "w93"
+    },
+    {
+      "text": "Those",
+      "start": 37.7,
+      "end": 37.83,
+      "id": "w94"
+    },
+    {
+      "text": "systems",
+      "start": 37.83,
+      "end": 38.26,
+      "id": "w95"
+    },
+    {
+      "text": "hadn't",
+      "start": 38.26,
+      "end": 38.63,
+      "id": "w96"
+    },
+    {
+      "text": "been",
+      "start": 38.63,
+      "end": 38.88,
+      "id": "w97"
+    },
+    {
+      "text": "fully",
+      "start": 38.88,
+      "end": 39.19,
+      "id": "w98"
+    },
+    {
+      "text": "restarted",
+      "start": 39.19,
+      "end": 39.74,
+      "id": "w99"
+    },
+    {
+      "text": "in",
+      "start": 39.74,
+      "end": 39.86,
+      "id": "w100"
+    },
+    {
+      "text": "years.",
+      "start": 39.86,
+      "end": 40.37,
+      "id": "w101"
+    },
+    {
+      "text": "S3",
+      "start": 40.48,
+      "end": 40.74,
+      "id": "w102"
+    },
+    {
+      "text": "was",
+      "start": 40.74,
+      "end": 41,
+      "id": "w103"
+    },
+    {
+      "text": "finally",
+      "start": 41,
+      "end": 41.6,
+      "id": "w104"
+    },
+    {
+      "text": "back",
+      "start": 41.62,
+      "end": 41.97,
+      "id": "w105"
+    },
+    {
+      "text": "to",
+      "start": 41.97,
+      "end": 42.14,
+      "id": "w106"
+    },
+    {
+      "text": "normal",
+      "start": 42.14,
+      "end": 42.67,
+      "id": "w107"
+    },
+    {
+      "text": "at",
+      "start": 42.67,
+      "end": 42.84,
+      "id": "w108"
+    },
+    {
+      "text": "1.54",
+      "start": 42.84,
+      "end": 43.61,
+      "id": "w109"
+    },
+    {
+      "text": "PM",
+      "start": 43.89,
+      "end": 44.06,
+      "id": "w110"
+    },
+    {
+      "text": "Pacific.",
+      "start": 44.43,
+      "end": 44.97,
+      "id": "w111"
+    },
+    {
+      "text": "So",
+      "start": 44.97,
+      "end": 45.22,
+      "id": "w112"
+    },
+    {
+      "text": "AWS",
+      "start": 45.22,
+      "end": 45.44,
+      "id": "w113"
+    },
+    {
+      "text": "changed",
+      "start": 45.44,
+      "end": 46,
+      "id": "w114"
+    },
+    {
+      "text": "the",
+      "start": 46,
+      "end": 46.24,
+      "id": "w115"
+    },
+    {
+      "text": "tool",
+      "start": 46.24,
+      "end": 46.56,
+      "id": "w116"
+    },
+    {
+      "text": "to",
+      "start": 46.56,
+      "end": 46.72,
+      "id": "w117"
+    },
+    {
+      "text": "remove",
+      "start": 46.72,
+      "end": 47.2,
+      "id": "w118"
+    },
+    {
+      "text": "capacity",
+      "start": 47.2,
+      "end": 47.82,
+      "id": "w119"
+    },
+    {
+      "text": "more",
+      "start": 47.83,
+      "end": 48.15,
+      "id": "w120"
+    },
+    {
+      "text": "slowly,",
+      "start": 48.15,
+      "end": 48.84,
+      "id": "w121"
+    },
+    {
+      "text": "and",
+      "start": 48.84,
+      "end": 49.07,
+      "id": "w122"
+    },
+    {
+      "text": "never",
+      "start": 49.07,
+      "end": 49.24,
+      "id": "w123"
+    },
+    {
+      "text": "below",
+      "start": 49.24,
+      "end": 49.49,
+      "id": "w124"
+    },
+    {
+      "text": "a",
+      "start": 49.49,
+      "end": 49.54,
+      "id": "w125"
+    },
+    {
+      "text": "system's",
+      "start": 49.54,
+      "end": 49.96,
+      "id": "w126"
+    },
+    {
+      "text": "minimum.",
+      "start": 49.96,
+      "end": 50.36,
+      "id": "w127"
+    }
+  ]
+}

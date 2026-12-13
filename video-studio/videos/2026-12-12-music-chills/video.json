@@ -1,0 +1,85 @@
+{
+  "slug": "2026-12-12-music-chills",
+  "title": "Why some songs give you chills",
+  "status": "waiting_review",
+  "kind": "explainer",
+  "created": "2026-12-12",
+  "topic": "Why some songs give you chills",
+  "trigger": "session",
+  "campaign": "Explainer short (Reels, Shorts, TikTok), not an Aura ad. Fish voiceover, synthesized music.",
+  "app": {
+    "name": "none (explainer, no app screens)",
+    "version": "n/a",
+    "device": "n/a"
+  },
+  "duration_s": 45.14,
+  "formats": {
+    "vertical": {
+      "root": "vertical.html",
+      "size": [
+        1080,
+        1920
+      ],
+      "output": "vertical-1080x1920.mp4"
+    }
+  },
+  "music": {
+    "file": "assets/music/bed.mp3",
+    "source": "synthesized by tools/explainer/audio.py, no samples",
+    "license": "original, owned: no third-party audio",
+    "committed": false
+  },
+  "deliverables": {
+    "vertical": "renders/vertical-1080x1920.mp4"
+  },
+  "style": "video-studio/docs/style-visual-explainer.md",
+  "pixel_edits": [
+    {
+      "asset": "assets/proof/*-L*C*.png",
+      "edit": "the quoted sentence wrapped in a yellow highlight before the screenshot",
+      "why": "point at the line the claim rests on"
+    },
+    {
+      "asset": "assets/proof/*.png",
+      "edit": "fixed and sticky overlays removed (cookie banners, app prompts, donation banners)",
+      "why": "they are not the source and covered it"
+    },
+    {
+      "asset": "assets/mood/*.png",
+      "edit": "generated (Nano Banana Pro), mood shots only, no real person or event",
+      "why": "no source photo shows the idea"
+    }
+  ],
+  "review": {
+    "owner_verdict": null,
+    "reason": null,
+    "date": null
+  },
+  "results": [],
+  "failed_stage": null,
+  "failed_reason": null,
+  "claims": {
+    "sourced": 12
+  },
+  "proof": {
+    "screenshots": 18,
+    "cached": false
+  },
+  "mood": {
+    "generated": 0,
+    "cached": 0,
+    "refused": 0
+  },
+  "score": {
+    "duration_s": 45.14,
+    "first_cut_s": 2.06,
+    "first_word_s": 0.2,
+    "shots": 18,
+    "avg_shot_s": 2.51,
+    "longest_shot_s": 4.06,
+    "detector": "pace: 15 cuts, avg shot 2.8 s, longest hold 6.0 s (from 5.8 s)",
+    "claims_sourced": 12,
+    "claims_total": 12,
+    "mood_shots": 0
+  }
+}

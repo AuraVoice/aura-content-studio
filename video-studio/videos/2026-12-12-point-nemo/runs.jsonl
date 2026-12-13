@@ -1,0 +1,23 @@
+{"at": "2026-12-12T23:20:07", "stage": "lint", "status": "ok", "seconds": 0.0}
+{"at": "2026-12-12T23:20:32", "stage": "proof", "status": "ok", "seconds": 25.09, "screenshots": 13}
+{"at": "2026-12-12T23:21:02", "stage": "voice", "status": "ok", "seconds": 29.84, "fish_chars": 750, "lines": 10}
+{"at": "2026-12-12T23:21:09", "stage": "mix", "status": "ok", "seconds": 6.55, "film_s": 52.81}
+{"at": "2026-12-12T23:22:12", "stage": "words", "status": "ok", "seconds": 63.22, "words": 127}
+{"at": "2026-12-12T23:23:09", "stage": "mood", "status": "failed:mood: Gemini HTTP 503 on judge for shot 1: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n", "seconds": 56.75, "gemini_images": 0}
+{"at": "2026-12-12T23:23:21", "stage": "lint", "status": "ok", "seconds": 0.0}
+{"at": "2026-12-12T23:24:26", "stage": "mood", "status": "failed:mood: Gemini unreachable on judge for shot 1: The read operation timed out", "seconds": 65.22, "gemini_images": 0}
+{"at": "2026-12-12T23:26:11", "stage": "lint", "status": "ok", "seconds": 0.0}
+{"at": "2026-12-12T23:27:11", "stage": "mood", "status": "failed:mood: Gemini HTTP 503 on judge for shot 1: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n", "seconds": 60.55, "gemini_images": 0}
+{"at": "2026-12-12T23:28:07", "stage": "lint", "status": "ok", "seconds": 0.01}
+{"at": "2026-12-12T23:28:07", "stage": "mood", "status": "cached", "seconds": 0.0, "gemini_images": 0}
+{"at": "2026-12-12T23:28:07", "stage": "compose", "status": "ok", "seconds": 0.1, "shots": 17, "captions": 28, "film_s": 52.81, "anchor_warnings": 0}
+{"at": "2026-12-12T23:28:09", "stage": "audio", "status": "ok", "seconds": 1.81, "cuts": 16}
+{"at": "2026-12-12T23:28:57", "stage": "check", "status": "failed:exit 1", "seconds": 48.11}
+{"at": "2026-12-12T23:29:42", "stage": "lint", "status": "ok", "seconds": 0.0}
+{"at": "2026-12-12T23:29:42", "stage": "compose", "status": "ok", "seconds": 0.1, "shots": 17, "captions": 28, "film_s": 52.81, "anchor_warnings": 0}
+{"at": "2026-12-12T23:29:43", "stage": "audio", "status": "ok", "seconds": 1.65, "cuts": 16}
+{"at": "2026-12-12T23:30:39", "stage": "check", "status": "ok", "seconds": 55.56}
+{"at": "2026-12-12T23:34:22", "stage": "render", "status": "ok", "seconds": 222.6}
+{"at": "2026-12-12T23:34:51", "stage": "review", "status": "ok", "seconds": 28.98}
+{"at": "2026-12-12T23:34:56", "stage": "score", "status": "ok", "seconds": 5.87}
+{"at": "2026-12-12T23:34:56", "stage": "pipeline", "status": "ok", "seconds": 314.78}

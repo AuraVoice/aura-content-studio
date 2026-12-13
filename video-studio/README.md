@@ -35,6 +35,7 @@ video-studio/
   README.md                     this file
   CATALOG.md                    generated list of every video (studio.py catalog), never hand-edited
   studio.json                   pinned HyperFrames version, format sizes, safe areas, type floor
+  scripts-ledger.jsonl          one row per explainer script from the fine-tuned model (docs/scripts-ledger.md)
   tools/
     studio.py                   the only entry point: new, prepare, check, snapshot, preview, render, review, catalog
     patchlib.py                 erase-and-redraw text in real screenshots and recordings

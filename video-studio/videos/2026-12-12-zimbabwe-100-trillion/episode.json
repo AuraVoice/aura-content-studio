@@ -1,0 +1,315 @@
+{
+  "topic": "Zimbabwe's 100 trillion dollar note",
+  "voice": {
+    "provider": "Fish Audio",
+    "reference_id": "3df6f0a0b0f349dbb0f9425e50c36a5b",
+    "name": "Documentary Narrator",
+    "model": "s2.1-pro-free",
+    "speed": 1.2,
+    "tempo": 0.88
+  },
+  "sources": [
+    {
+      "id": "note",
+      "url": "https://en.wikipedia.org/wiki/Zimbabwean_one_hundred_trillion_dollar_note"
+    },
+    {
+      "id": "notecirc",
+      "url": "https://en.wikipedia.org/wiki/Zimbabwean_one_hundred_trillion_dollar_note#Circulation_history"
+    },
+    {
+      "id": "noteafter",
+      "url": "https://en.wikipedia.org/wiki/Zimbabwean_one_hundred_trillion_dollar_note#Aftermath"
+    },
+    {
+      "id": "hyper",
+      "url": "https://en.wikipedia.org/wiki/Hyperinflation_in_Zimbabwe"
+    },
+    {
+      "id": "hyperhist",
+      "url": "https://en.wikipedia.org/wiki/Hyperinflation_in_Zimbabwe#Historical_context"
+    },
+    {
+      "id": "zwd",
+      "url": "https://en.wikipedia.org/wiki/Zimbabwean_dollar_(1980%E2%80%932009)"
+    },
+    {
+      "id": "zwdhist",
+      "url": "https://en.wikipedia.org/wiki/Zimbabwean_dollar_(1980%E2%80%932009)#History"
+    }
+  ],
+  "lines": [
+    {
+      "text": "This is a 100 trillion dollar note, from Zimbabwe.",
+      "tts": "This is a one hundred trillion dollar note, from Zimbabwe.",
+      "claims": [
+        {
+          "source": "note",
+          "quote": "Zimbabwean one hundred trillion dollar note was a banknote"
+        },
+        {
+          "source": "note",
+          "quote": "$100,000,000,000,000"
+        }
+      ],
+      "key": [
+        "100"
+      ]
+    },
+    {
+      "text": "It came out on January 16th, 2009. On day one, it was worth about 30 US dollars.",
+      "tts": "It came out on January 16th, 2009. On day one, it was worth about thirty U.S. dollars.",
+      "claims": [
+        {
+          "source": "notecirc",
+          "quote": "introduced the $100 trillion banknote on 16 January 2009"
+        },
+        {
+          "source": "notecirc",
+          "quote": "worth around US$30 or £20 on its first day in circulation"
+        }
+      ],
+      "key": [
+        "2009.",
+        "30"
+      ]
+    },
+    {
+      "text": "Two months earlier, in mid-November 2008, inflation peaked at 89.7 sextillion percent a year.",
+      "tts": "Two months earlier, in mid-November 2008, inflation peaked at eighty-nine point seven sextillion percent a year.",
+      "claims": [
+        {
+          "source": "hyper",
+          "quote": "percent year-on-year in mid-November 2008"
+        },
+        {
+          "source": "hyper",
+          "quote": "89.7 sextillion"
+        }
+      ],
+      "key": [
+        "89.7",
+        "sextillion"
+      ]
+    },
+    {
+      "text": "The currency was losing half its value every 24 hours and 42 minutes.",
+      "claims": [
+        {
+          "source": "zwd",
+          "quote": "The currency lost half its value every 24 hours and 42 minutes."
+        }
+      ],
+      "key": [
+        "24"
+      ]
+    },
+    {
+      "text": "The government had been printing money to pay for its war in the Congo.",
+      "claims": [
+        {
+          "source": "hyperhist",
+          "quote": "the Mugabe government was printing money to finance military involvement in the Democratic Republic of the Congo"
+        }
+      ],
+      "key": [
+        "war"
+      ]
+    },
+    {
+      "text": "So the central bank kept printing bigger and bigger notes to keep up.",
+      "claims": [
+        {
+          "source": "zwdhist",
+          "quote": "the RBZ was forced to print banknotes of ever higher values to keep up with surging inflation"
+        }
+      ],
+      "key": [
+        "bigger"
+      ]
+    },
+    {
+      "text": "Zimbabwe cut zeros off its dollar three times: three in 2006, ten in 2008, and twelve in 2009.",
+      "claims": [
+        {
+          "source": "zwd",
+          "quote": "It was redenominated three times (in 2006, 2008 and 2009)"
+        },
+        {
+          "source": "zwdhist",
+          "quote": "1000 first dollars to 1 second dollar"
+        },
+        {
+          "source": "zwdhist",
+          "quote": "After 1 August 2008, 10 billion ZWN were worth 1 ZWR."
+        },
+        {
+          "source": "zwdhist",
+          "quote": "a further 12 zeros were to be taken off the currency"
+        }
+      ],
+      "key": [
+        "zeros"
+      ]
+    },
+    {
+      "text": "It didn't work. On April 12th, 2009, Zimbabwe gave up its own currency for the US dollar and the South African rand.",
+      "tts": "It didn't work. On April 12th, 2009, Zimbabwe gave up its own currency for the U.S. dollar and the South African rand.",
+      "claims": [
+        {
+          "source": "zwd",
+          "quote": "effectively abandoned on 12 April 2009"
+        },
+        {
+          "source": "zwd",
+          "quote": "currencies including the South African rand"
+        },
+        {
+          "source": "zwd",
+          "quote": "and the United States dollar were used"
+        }
+      ],
+      "key": [
+        "work.",
+        "rand."
+      ]
+    },
+    {
+      "text": "Today, collectors pay far more than face value for these notes.",
+      "claims": [
+        {
+          "source": "noteafter",
+          "quote": "selling $100 trillion notes for much more than their June 2015 face value of 40 US cents"
+        }
+      ],
+      "key": [
+        "collectors"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "at": "1:This",
+      "kind": "card",
+      "img": "assets/photos/note-obverse.png",
+      "w": 1000
+    },
+    {
+      "at": "1:trillion",
+      "kind": "number",
+      "text": "$100",
+      "sub": "trillion dollars",
+      "img": "assets/photos/note-obverse.png"
+    },
+    {
+      "at": "1:from",
+      "kind": "proof",
+      "claim": "1.2"
+    },
+    {
+      "at": "2:It",
+      "kind": "proof",
+      "claim": "2.1"
+    },
+    {
+      "at": "2:#8",
+      "kind": "proof",
+      "claim": "2.2"
+    },
+    {
+      "at": "2:30",
+      "kind": "number",
+      "text": "$30",
+      "sub": "on its first day",
+      "img": "assets/photos/note-obverse.png"
+    },
+    {
+      "at": "3:Two",
+      "kind": "proof",
+      "claim": "3.1"
+    },
+    {
+      "at": "3:89.7",
+      "kind": "number",
+      "text": "89.7",
+      "sub": "sextillion % a year",
+      "img": "assets/proof/hyper-L3C2.png"
+    },
+    {
+      "at": "4:The",
+      "kind": "proof",
+      "claim": "4.1"
+    },
+    {
+      "at": "4:24",
+      "kind": "number",
+      "text": "24:42",
+      "sub": "24 hours 42 minutes, and half the value is gone",
+      "img": "assets/proof/zwd-L4C1.png"
+    },
+    {
+      "at": "5:The",
+      "kind": "proof",
+      "claim": "5.1"
+    },
+    {
+      "at": "6:So",
+      "kind": "proof",
+      "claim": "6.1"
+    },
+    {
+      "at": "6:bigger",
+      "kind": "card",
+      "img": "assets/photos/notes-fan.png",
+      "w": 1000
+    },
+    {
+      "at": "7:Zimbabwe",
+      "kind": "proof",
+      "claim": "7.1"
+    },
+    {
+      "at": "7:#9",
+      "kind": "number",
+      "text": "3",
+      "sub": "zeros cut in 2006",
+      "img": "assets/proof/zwdhist-L7C2.png"
+    },
+    {
+      "at": "7:ten",
+      "kind": "number",
+      "text": "10",
+      "sub": "zeros cut in 2008",
+      "img": "assets/proof/zwdhist-L7C3.png"
+    },
+    {
+      "at": "7:twelve",
+      "kind": "number",
+      "text": "12",
+      "sub": "zeros cut in 2009",
+      "img": "assets/proof/zwdhist-L7C4.png"
+    },
+    {
+      "at": "8:On",
+      "kind": "proof",
+      "claim": "8.1"
+    },
+    {
+      "at": "8:for",
+      "kind": "proof",
+      "claim": "8.2"
+    },
+    {
+      "at": "9:Today",
+      "kind": "proof",
+      "claim": "9.1"
+    },
+    {
+      "at": "9:face",
+      "kind": "card",
+      "img": "assets/photos/note-obverse.png",
+      "w": 1000
+    }
+  ],
+  "stamps": []
+}

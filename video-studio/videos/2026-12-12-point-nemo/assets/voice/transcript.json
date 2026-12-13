@@ -1,0 +1,761 @@
+{
+  "voice_sha": "96e177e26d9cec7e",
+  "words": [
+    {
+      "text": "What's",
+      "start": 0.21,
+      "end": 0.33,
+      "id": "w0"
+    },
+    {
+      "text": "the",
+      "start": 0.47,
+      "end": 0.51,
+      "id": "w1"
+    },
+    {
+      "text": "most",
+      "start": 0.51,
+      "end": 0.69,
+      "id": "w2"
+    },
+    {
+      "text": "remote",
+      "start": 0.78,
+      "end": 1.03,
+      "id": "w3"
+    },
+    {
+      "text": "place",
+      "start": 1.11,
+      "end": 1.38,
+      "id": "w4"
+    },
+    {
+      "text": "on",
+      "start": 1.38,
+      "end": 1.49,
+      "id": "w5"
+    },
+    {
+      "text": "Earth?",
+      "start": 1.49,
+      "end": 1.86,
+      "id": "w6"
+    },
+    {
+      "text": "It's",
+      "start": 2.13,
+      "end": 2.23,
+      "id": "w7"
+    },
+    {
+      "text": "not",
+      "start": 2.28,
+      "end": 2.5,
+      "id": "w8"
+    },
+    {
+      "text": "on",
+      "start": 2.5,
+      "end": 2.64,
+      "id": "w9"
+    },
+    {
+      "text": "land,",
+      "start": 2.64,
+      "end": 3.05,
+      "id": "w10"
+    },
+    {
+      "text": "it's",
+      "start": 3.27,
+      "end": 3.42,
+      "id": "w11"
+    },
+    {
+      "text": "in",
+      "start": 3.42,
+      "end": 3.57,
+      "id": "w12"
+    },
+    {
+      "text": "the",
+      "start": 3.57,
+      "end": 3.79,
+      "id": "w13"
+    },
+    {
+      "text": "ocean.",
+      "start": 3.79,
+      "end": 4.4,
+      "id": "w14"
+    },
+    {
+      "text": "It's",
+      "start": 4.56,
+      "end": 4.71,
+      "id": "w15"
+    },
+    {
+      "text": "called",
+      "start": 4.71,
+      "end": 5.09,
+      "id": "w16"
+    },
+    {
+      "text": "Point",
+      "start": 5.18,
+      "end": 5.58,
+      "id": "w17"
+    },
+    {
+      "text": "Nemo.",
+      "start": 5.58,
+      "end": 6.1,
+      "id": "w18"
+    },
+    {
+      "text": "The",
+      "start": 6.1,
+      "end": 6.23,
+      "id": "w19"
+    },
+    {
+      "text": "nearest",
+      "start": 6.55,
+      "end": 6.97,
+      "id": "w20"
+    },
+    {
+      "text": "land",
+      "start": 6.97,
+      "end": 7.28,
+      "id": "w21"
+    },
+    {
+      "text": "is",
+      "start": 7.28,
+      "end": 7.45,
+      "id": "w22"
+    },
+    {
+      "text": "about",
+      "start": 7.45,
+      "end": 7.85,
+      "id": "w23"
+    },
+    {
+      "text": "2,688",
+      "start": 7.85,
+      "end": 8.98,
+      "id": "w24"
+    },
+    {
+      "text": "camel",
+      "start": 8.98,
+      "end": 9.38,
+      "id": "w25"
+    },
+    {
+      "text": "eaters",
+      "start": 9.38,
+      "end": 9.86,
+      "id": "w26"
+    },
+    {
+      "text": "away.",
+      "start": 9.86,
+      "end": 10.22,
+      "id": "w27"
+    },
+    {
+      "text": "The",
+      "start": 10.68,
+      "end": 10.73,
+      "id": "w28"
+    },
+    {
+      "text": "closest",
+      "start": 10.73,
+      "end": 11.31,
+      "id": "w29"
+    },
+    {
+      "text": "islands",
+      "start": 11.31,
+      "end": 11.89,
+      "id": "w30"
+    },
+    {
+      "text": "are",
+      "start": 11.89,
+      "end": 12.13,
+      "id": "w31"
+    },
+    {
+      "text": "Dusse,",
+      "start": 12.13,
+      "end": 12.7,
+      "id": "w32"
+    },
+    {
+      "text": "Motunue,",
+      "start": 12.76,
+      "end": 13.42,
+      "id": "w33"
+    },
+    {
+      "text": "and",
+      "start": 13.42,
+      "end": 13.53,
+      "id": "w34"
+    },
+    {
+      "text": "Maher.",
+      "start": 13.77,
+      "end": 14.4,
+      "id": "w35"
+    },
+    {
+      "text": "A",
+      "start": 14.4,
+      "end": 14.61,
+      "id": "w36"
+    },
+    {
+      "text": "survey",
+      "start": 14.61,
+      "end": 14.96,
+      "id": "w37"
+    },
+    {
+      "text": "engineer,",
+      "start": 14.96,
+      "end": 15.77,
+      "id": "w38"
+    },
+    {
+      "text": "Hervoie",
+      "start": 15.77,
+      "end": 16.23,
+      "id": "w39"
+    },
+    {
+      "text": "Luketella,",
+      "start": 16.33,
+      "end": 17.21,
+      "id": "w40"
+    },
+    {
+      "text": "found",
+      "start": 17.21,
+      "end": 17.45,
+      "id": "w41"
+    },
+    {
+      "text": "it",
+      "start": 17.69,
+      "end": 17.76,
+      "id": "w42"
+    },
+    {
+      "text": "in",
+      "start": 17.82,
+      "end": 17.93,
+      "id": "w43"
+    },
+    {
+      "text": "1992.",
+      "start": 17.93,
+      "end": 19.2,
+      "id": "w44"
+    },
+    {
+      "text": "Nemo",
+      "start": 19.2,
+      "end": 19.47,
+      "id": "w45"
+    },
+    {
+      "text": "is",
+      "start": 19.54,
+      "end": 19.68,
+      "id": "w46"
+    },
+    {
+      "text": "Latin",
+      "start": 19.73,
+      "end": 20.03,
+      "id": "w47"
+    },
+    {
+      "text": "for",
+      "start": 20.03,
+      "end": 20.2,
+      "id": "w48"
+    },
+    {
+      "text": "nobody.",
+      "start": 20.76,
+      "end": 21.2,
+      "id": "w49"
+    },
+    {
+      "text": "It's",
+      "start": 21.3,
+      "end": 21.4,
+      "id": "w50"
+    },
+    {
+      "text": "named",
+      "start": 21.41,
+      "end": 21.53,
+      "id": "w51"
+    },
+    {
+      "text": "after",
+      "start": 21.67,
+      "end": 21.89,
+      "id": "w52"
+    },
+    {
+      "text": "Captain",
+      "start": 21.98,
+      "end": 22.23,
+      "id": "w53"
+    },
+    {
+      "text": "Nemo,",
+      "start": 22.31,
+      "end": 22.63,
+      "id": "w54"
+    },
+    {
+      "text": "from",
+      "start": 22.63,
+      "end": 22.84,
+      "id": "w55"
+    },
+    {
+      "text": "Jules",
+      "start": 22.84,
+      "end": 22.93,
+      "id": "w56"
+    },
+    {
+      "text": "Verne's",
+      "start": 23.26,
+      "end": 23.43,
+      "id": "w57"
+    },
+    {
+      "text": "20,000",
+      "start": 23.48,
+      "end": 24.18,
+      "id": "w58"
+    },
+    {
+      "text": "Leagues",
+      "start": 24.46,
+      "end": 24.73,
+      "id": "w59"
+    },
+    {
+      "text": "Under",
+      "start": 24.73,
+      "end": 25,
+      "id": "w60"
+    },
+    {
+      "text": "the",
+      "start": 25,
+      "end": 25.14,
+      "id": "w61"
+    },
+    {
+      "text": "Sea.",
+      "start": 25.14,
+      "end": 25.6,
+      "id": "w62"
+    },
+    {
+      "text": "No",
+      "start": 25.6,
+      "end": 26.45,
+      "id": "w63"
+    },
+    {
+      "text": "regular",
+      "start": 26.45,
+      "end": 26.84,
+      "id": "w64"
+    },
+    {
+      "text": "ship",
+      "start": 26.84,
+      "end": 27.11,
+      "id": "w65"
+    },
+    {
+      "text": "or",
+      "start": 27.11,
+      "end": 27.24,
+      "id": "w66"
+    },
+    {
+      "text": "air",
+      "start": 27.24,
+      "end": 27.44,
+      "id": "w67"
+    },
+    {
+      "text": "routes",
+      "start": 27.44,
+      "end": 27.85,
+      "id": "w68"
+    },
+    {
+      "text": "come",
+      "start": 27.85,
+      "end": 27.97,
+      "id": "w69"
+    },
+    {
+      "text": "within",
+      "start": 28.38,
+      "end": 28.53,
+      "id": "w70"
+    },
+    {
+      "text": "400",
+      "start": 28.53,
+      "end": 29.13,
+      "id": "w71"
+    },
+    {
+      "text": "kimaltors.",
+      "start": 29.13,
+      "end": 30,
+      "id": "w72"
+    },
+    {
+      "text": "So",
+      "start": 30,
+      "end": 30.21,
+      "id": "w73"
+    },
+    {
+      "text": "sometimes",
+      "start": 30.21,
+      "end": 30.69,
+      "id": "w74"
+    },
+    {
+      "text": "the",
+      "start": 30.69,
+      "end": 30.87,
+      "id": "w75"
+    },
+    {
+      "text": "closest",
+      "start": 30.87,
+      "end": 31.28,
+      "id": "w76"
+    },
+    {
+      "text": "humans",
+      "start": 31.31,
+      "end": 31.67,
+      "id": "w77"
+    },
+    {
+      "text": "are",
+      "start": 31.67,
+      "end": 31.73,
+      "id": "w78"
+    },
+    {
+      "text": "astronauts",
+      "start": 32.15,
+      "end": 32.56,
+      "id": "w79"
+    },
+    {
+      "text": "on",
+      "start": 32.56,
+      "end": 32.64,
+      "id": "w80"
+    },
+    {
+      "text": "the",
+      "start": 32.64,
+      "end": 32.8,
+      "id": "w81"
+    },
+    {
+      "text": "International",
+      "start": 32.8,
+      "end": 33.54,
+      "id": "w82"
+    },
+    {
+      "text": "Space",
+      "start": 33.54,
+      "end": 33.82,
+      "id": "w83"
+    },
+    {
+      "text": "Station,",
+      "start": 33.82,
+      "end": 34.24,
+      "id": "w84"
+    },
+    {
+      "text": "passing",
+      "start": 34.45,
+      "end": 34.8,
+      "id": "w85"
+    },
+    {
+      "text": "overhead.",
+      "start": 34.8,
+      "end": 35.68,
+      "id": "w86"
+    },
+    {
+      "text": "That",
+      "start": 35.68,
+      "end": 35.91,
+      "id": "w87"
+    },
+    {
+      "text": "emptiness",
+      "start": 36.38,
+      "end": 36.52,
+      "id": "w88"
+    },
+    {
+      "text": "made",
+      "start": 36.52,
+      "end": 36.78,
+      "id": "w89"
+    },
+    {
+      "text": "it",
+      "start": 36.78,
+      "end": 36.91,
+      "id": "w90"
+    },
+    {
+      "text": "a",
+      "start": 36.91,
+      "end": 36.97,
+      "id": "w91"
+    },
+    {
+      "text": "graveyard.",
+      "start": 36.97,
+      "end": 37.76,
+      "id": "w92"
+    },
+    {
+      "text": "By",
+      "start": 37.76,
+      "end": 37.97,
+      "id": "w93"
+    },
+    {
+      "text": "2016,",
+      "start": 37.97,
+      "end": 38.79,
+      "id": "w94"
+    },
+    {
+      "text": "more",
+      "start": 38.87,
+      "end": 39.08,
+      "id": "w95"
+    },
+    {
+      "text": "than",
+      "start": 39.1,
+      "end": 39.37,
+      "id": "w96"
+    },
+    {
+      "text": "263",
+      "start": 39.37,
+      "end": 39.98,
+      "id": "w97"
+    },
+    {
+      "text": "spacecraft",
+      "start": 40.04,
+      "end": 40.64,
+      "id": "w98"
+    },
+    {
+      "text": "had",
+      "start": 40.64,
+      "end": 40.81,
+      "id": "w99"
+    },
+    {
+      "text": "been",
+      "start": 41.05,
+      "end": 41.12,
+      "id": "w100"
+    },
+    {
+      "text": "sunk",
+      "start": 41.18,
+      "end": 41.39,
+      "id": "w101"
+    },
+    {
+      "text": "near",
+      "start": 41.39,
+      "end": 41.64,
+      "id": "w102"
+    },
+    {
+      "text": "there.",
+      "start": 41.64,
+      "end": 42.24,
+      "id": "w103"
+    },
+    {
+      "text": "Russia's",
+      "start": 42.8,
+      "end": 42.9,
+      "id": "w104"
+    },
+    {
+      "text": "Mir",
+      "start": 43,
+      "end": 43.14,
+      "id": "w105"
+    },
+    {
+      "text": "space",
+      "start": 43.27,
+      "end": 43.49,
+      "id": "w106"
+    },
+    {
+      "text": "station",
+      "start": 43.58,
+      "end": 44.16,
+      "id": "w107"
+    },
+    {
+      "text": "went",
+      "start": 44.16,
+      "end": 44.47,
+      "id": "w108"
+    },
+    {
+      "text": "down",
+      "start": 44.47,
+      "end": 44.53,
+      "id": "w109"
+    },
+    {
+      "text": "there",
+      "start": 44.95,
+      "end": 45.24,
+      "id": "w110"
+    },
+    {
+      "text": "in",
+      "start": 45.24,
+      "end": 45.41,
+      "id": "w111"
+    },
+    {
+      "text": "2001.",
+      "start": 45.41,
+      "end": 46.48,
+      "id": "w112"
+    },
+    {
+      "text": "And",
+      "start": 46.48,
+      "end": 46.69,
+      "id": "w113"
+    },
+    {
+      "text": "in",
+      "start": 46.69,
+      "end": 46.76,
+      "id": "w114"
+    },
+    {
+      "text": "2031,",
+      "start": 46.76,
+      "end": 47.52,
+      "id": "w115"
+    },
+    {
+      "text": "the",
+      "start": 47.59,
+      "end": 47.74,
+      "id": "w116"
+    },
+    {
+      "text": "International",
+      "start": 47.74,
+      "end": 48.18,
+      "id": "w117"
+    },
+    {
+      "text": "Space",
+      "start": 48.62,
+      "end": 48.8,
+      "id": "w118"
+    },
+    {
+      "text": "Station",
+      "start": 48.8,
+      "end": 49.21,
+      "id": "w119"
+    },
+    {
+      "text": "is",
+      "start": 49.21,
+      "end": 49.32,
+      "id": "w120"
+    },
+    {
+      "text": "planned",
+      "start": 49.32,
+      "end": 49.53,
+      "id": "w121"
+    },
+    {
+      "text": "to",
+      "start": 49.77,
+      "end": 49.82,
+      "id": "w122"
+    },
+    {
+      "text": "crash",
+      "start": 49.9,
+      "end": 50.13,
+      "id": "w123"
+    },
+    {
+      "text": "there",
+      "start": 50.13,
+      "end": 50.41,
+      "id": "w124"
+    },
+    {
+      "text": "too.",
+      "start": 50.41,
+      "end": 50.59,
+      "id": "w125"
+    }
+  ]
+}

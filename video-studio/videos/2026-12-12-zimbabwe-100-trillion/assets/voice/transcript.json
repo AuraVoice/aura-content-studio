@@ -1,0 +1,785 @@
+{
+  "voice_sha": "36a3e5096157350b",
+  "words": [
+    {
+      "text": "This",
+      "start": 0.18,
+      "end": 0.35,
+      "id": "w0"
+    },
+    {
+      "text": "is",
+      "start": 0.39,
+      "end": 0.53,
+      "id": "w1"
+    },
+    {
+      "text": "a",
+      "start": 0.53,
+      "end": 0.61,
+      "id": "w2"
+    },
+    {
+      "text": "$100",
+      "start": 0.62,
+      "end": 1.51,
+      "id": "w3"
+    },
+    {
+      "text": "trillion",
+      "start": 1.51,
+      "end": 2.22,
+      "id": "w4"
+    },
+    {
+      "text": "note",
+      "start": 2.22,
+      "end": 2.33,
+      "id": "w5"
+    },
+    {
+      "text": "from",
+      "start": 2.63,
+      "end": 2.92,
+      "id": "w6"
+    },
+    {
+      "text": "Zimbabwe.",
+      "start": 2.92,
+      "end": 3.84,
+      "id": "w7"
+    },
+    {
+      "text": "It",
+      "start": 3.84,
+      "end": 4.05,
+      "id": "w8"
+    },
+    {
+      "text": "came",
+      "start": 4.05,
+      "end": 4.32,
+      "id": "w9"
+    },
+    {
+      "text": "out",
+      "start": 4.32,
+      "end": 4.56,
+      "id": "w10"
+    },
+    {
+      "text": "on",
+      "start": 4.56,
+      "end": 4.72,
+      "id": "w11"
+    },
+    {
+      "text": "January",
+      "start": 4.72,
+      "end": 5.15,
+      "id": "w12"
+    },
+    {
+      "text": "16,",
+      "start": 5.32,
+      "end": 5.89,
+      "id": "w13"
+    },
+    {
+      "text": "2009.",
+      "start": 5.89,
+      "end": 7.11,
+      "id": "w14"
+    },
+    {
+      "text": "On",
+      "start": 7.11,
+      "end": 7.31,
+      "id": "w15"
+    },
+    {
+      "text": "day",
+      "start": 7.31,
+      "end": 7.46,
+      "id": "w16"
+    },
+    {
+      "text": "one,",
+      "start": 7.51,
+      "end": 7.86,
+      "id": "w17"
+    },
+    {
+      "text": "it",
+      "start": 7.86,
+      "end": 8.01,
+      "id": "w18"
+    },
+    {
+      "text": "was",
+      "start": 8.01,
+      "end": 8.23,
+      "id": "w19"
+    },
+    {
+      "text": "worth",
+      "start": 8.23,
+      "end": 8.61,
+      "id": "w20"
+    },
+    {
+      "text": "about",
+      "start": 8.61,
+      "end": 8.99,
+      "id": "w21"
+    },
+    {
+      "text": "$30",
+      "start": 8.99,
+      "end": 9.45,
+      "id": "w22"
+    },
+    {
+      "text": "US",
+      "start": 9.45,
+      "end": 9.75,
+      "id": "w23"
+    },
+    {
+      "text": "dollars.",
+      "start": 9.75,
+      "end": 10.44,
+      "id": "w24"
+    },
+    {
+      "text": "Two",
+      "start": 10.66,
+      "end": 10.68,
+      "id": "w25"
+    },
+    {
+      "text": "months",
+      "start": 10.69,
+      "end": 11.08,
+      "id": "w26"
+    },
+    {
+      "text": "earlier,",
+      "start": 11.08,
+      "end": 11.68,
+      "id": "w27"
+    },
+    {
+      "text": "in",
+      "start": 11.68,
+      "end": 11.8,
+      "id": "w28"
+    },
+    {
+      "text": "mid-November",
+      "start": 11.96,
+      "end": 12.6,
+      "id": "w29"
+    },
+    {
+      "text": "2008,",
+      "start": 12.6,
+      "end": 13.55,
+      "id": "w30"
+    },
+    {
+      "text": "inflation",
+      "start": 13.55,
+      "end": 13.85,
+      "id": "w31"
+    },
+    {
+      "text": "peaked",
+      "start": 13.85,
+      "end": 14.2,
+      "id": "w32"
+    },
+    {
+      "text": "at",
+      "start": 14.2,
+      "end": 14.55,
+      "id": "w33"
+    },
+    {
+      "text": "89.7",
+      "start": 14.55,
+      "end": 15.6,
+      "id": "w34"
+    },
+    {
+      "text": "sextillion",
+      "start": 15.6,
+      "end": 16.56,
+      "id": "w35"
+    },
+    {
+      "text": "percent",
+      "start": 16.56,
+      "end": 16.88,
+      "id": "w36"
+    },
+    {
+      "text": "a",
+      "start": 16.88,
+      "end": 17.04,
+      "id": "w37"
+    },
+    {
+      "text": "year.",
+      "start": 17.04,
+      "end": 17.76,
+      "id": "w38"
+    },
+    {
+      "text": "The",
+      "start": 17.94,
+      "end": 17.96,
+      "id": "w39"
+    },
+    {
+      "text": "currency",
+      "start": 17.99,
+      "end": 18.51,
+      "id": "w40"
+    },
+    {
+      "text": "was",
+      "start": 18.51,
+      "end": 18.66,
+      "id": "w41"
+    },
+    {
+      "text": "losing",
+      "start": 18.78,
+      "end": 19.07,
+      "id": "w42"
+    },
+    {
+      "text": "half",
+      "start": 19.24,
+      "end": 19.39,
+      "id": "w43"
+    },
+    {
+      "text": "its",
+      "start": 19.39,
+      "end": 19.59,
+      "id": "w44"
+    },
+    {
+      "text": "value",
+      "start": 19.59,
+      "end": 19.93,
+      "id": "w45"
+    },
+    {
+      "text": "every",
+      "start": 19.93,
+      "end": 20.09,
+      "id": "w46"
+    },
+    {
+      "text": "24",
+      "start": 20.39,
+      "end": 20.68,
+      "id": "w47"
+    },
+    {
+      "text": "hours",
+      "start": 20.68,
+      "end": 20.99,
+      "id": "w48"
+    },
+    {
+      "text": "and",
+      "start": 21.01,
+      "end": 21.13,
+      "id": "w49"
+    },
+    {
+      "text": "42",
+      "start": 21.13,
+      "end": 21.28,
+      "id": "w50"
+    },
+    {
+      "text": "minutes.",
+      "start": 21.83,
+      "end": 22.4,
+      "id": "w51"
+    },
+    {
+      "text": "The",
+      "start": 22.4,
+      "end": 22.62,
+      "id": "w52"
+    },
+    {
+      "text": "government",
+      "start": 22.62,
+      "end": 23.15,
+      "id": "w53"
+    },
+    {
+      "text": "had",
+      "start": 23.15,
+      "end": 23.3,
+      "id": "w54"
+    },
+    {
+      "text": "been",
+      "start": 23.42,
+      "end": 23.55,
+      "id": "w55"
+    },
+    {
+      "text": "printing",
+      "start": 23.55,
+      "end": 24.01,
+      "id": "w56"
+    },
+    {
+      "text": "money",
+      "start": 24.01,
+      "end": 24.3,
+      "id": "w57"
+    },
+    {
+      "text": "to",
+      "start": 24.3,
+      "end": 24.41,
+      "id": "w58"
+    },
+    {
+      "text": "pay",
+      "start": 24.41,
+      "end": 24.58,
+      "id": "w59"
+    },
+    {
+      "text": "for",
+      "start": 24.58,
+      "end": 24.73,
+      "id": "w60"
+    },
+    {
+      "text": "its",
+      "start": 24.75,
+      "end": 24.77,
+      "id": "w61"
+    },
+    {
+      "text": "war",
+      "start": 25.03,
+      "end": 25.09,
+      "id": "w62"
+    },
+    {
+      "text": "in",
+      "start": 25.09,
+      "end": 25.2,
+      "id": "w63"
+    },
+    {
+      "text": "the",
+      "start": 25.2,
+      "end": 25.37,
+      "id": "w64"
+    },
+    {
+      "text": "Congo.",
+      "start": 25.37,
+      "end": 25.79,
+      "id": "w65"
+    },
+    {
+      "text": "So",
+      "start": 25.79,
+      "end": 26.1,
+      "id": "w66"
+    },
+    {
+      "text": "the",
+      "start": 26.1,
+      "end": 26.19,
+      "id": "w67"
+    },
+    {
+      "text": "central",
+      "start": 26.19,
+      "end": 26.57,
+      "id": "w68"
+    },
+    {
+      "text": "bank",
+      "start": 26.57,
+      "end": 26.79,
+      "id": "w69"
+    },
+    {
+      "text": "kept",
+      "start": 26.79,
+      "end": 27.01,
+      "id": "w70"
+    },
+    {
+      "text": "printing",
+      "start": 27.01,
+      "end": 27.45,
+      "id": "w71"
+    },
+    {
+      "text": "bigger",
+      "start": 27.45,
+      "end": 27.78,
+      "id": "w72"
+    },
+    {
+      "text": "and",
+      "start": 27.78,
+      "end": 27.93,
+      "id": "w73"
+    },
+    {
+      "text": "bigger",
+      "start": 27.93,
+      "end": 28.25,
+      "id": "w74"
+    },
+    {
+      "text": "notes",
+      "start": 28.25,
+      "end": 28.55,
+      "id": "w75"
+    },
+    {
+      "text": "to",
+      "start": 28.55,
+      "end": 28.65,
+      "id": "w76"
+    },
+    {
+      "text": "keep",
+      "start": 28.65,
+      "end": 28.87,
+      "id": "w77"
+    },
+    {
+      "text": "up.",
+      "start": 28.87,
+      "end": 29.19,
+      "id": "w78"
+    },
+    {
+      "text": "Zimbabwe",
+      "start": 29.96,
+      "end": 30.41,
+      "id": "w79"
+    },
+    {
+      "text": "cut",
+      "start": 30.41,
+      "end": 30.65,
+      "id": "w80"
+    },
+    {
+      "text": "zeroes",
+      "start": 30.65,
+      "end": 31.08,
+      "id": "w81"
+    },
+    {
+      "text": "off",
+      "start": 31.24,
+      "end": 31.37,
+      "id": "w82"
+    },
+    {
+      "text": "its",
+      "start": 31.37,
+      "end": 31.61,
+      "id": "w83"
+    },
+    {
+      "text": "dollar",
+      "start": 31.61,
+      "end": 32.03,
+      "id": "w84"
+    },
+    {
+      "text": "three",
+      "start": 32.39,
+      "end": 32.51,
+      "id": "w85"
+    },
+    {
+      "text": "times.",
+      "start": 32.51,
+      "end": 33.03,
+      "id": "w86"
+    },
+    {
+      "text": "Three",
+      "start": 33.23,
+      "end": 33.44,
+      "id": "w87"
+    },
+    {
+      "text": "in",
+      "start": 33.44,
+      "end": 33.6,
+      "id": "w88"
+    },
+    {
+      "text": "2006,",
+      "start": 33.6,
+      "end": 34.72,
+      "id": "w89"
+    },
+    {
+      "text": "10",
+      "start": 34.72,
+      "end": 35.18,
+      "id": "w90"
+    },
+    {
+      "text": "in",
+      "start": 35.18,
+      "end": 35.32,
+      "id": "w91"
+    },
+    {
+      "text": "2008,",
+      "start": 35.37,
+      "end": 36.36,
+      "id": "w92"
+    },
+    {
+      "text": "and",
+      "start": 36.36,
+      "end": 36.51,
+      "id": "w93"
+    },
+    {
+      "text": "12",
+      "start": 36.51,
+      "end": 37.11,
+      "id": "w94"
+    },
+    {
+      "text": "in",
+      "start": 37.11,
+      "end": 37.18,
+      "id": "w95"
+    },
+    {
+      "text": "2009.",
+      "start": 37.25,
+      "end": 38.4,
+      "id": "w96"
+    },
+    {
+      "text": "It",
+      "start": 38.4,
+      "end": 38.6,
+      "id": "w97"
+    },
+    {
+      "text": "didn't",
+      "start": 38.6,
+      "end": 38.97,
+      "id": "w98"
+    },
+    {
+      "text": "work.",
+      "start": 38.97,
+      "end": 39.52,
+      "id": "w99"
+    },
+    {
+      "text": "On",
+      "start": 39.52,
+      "end": 39.72,
+      "id": "w100"
+    },
+    {
+      "text": "April",
+      "start": 39.72,
+      "end": 40.05,
+      "id": "w101"
+    },
+    {
+      "text": "12,",
+      "start": 40.05,
+      "end": 40.66,
+      "id": "w102"
+    },
+    {
+      "text": "2009,",
+      "start": 40.66,
+      "end": 41.76,
+      "id": "w103"
+    },
+    {
+      "text": "Zimbabwe",
+      "start": 41.76,
+      "end": 42.3,
+      "id": "w104"
+    },
+    {
+      "text": "gave",
+      "start": 42.3,
+      "end": 42.57,
+      "id": "w105"
+    },
+    {
+      "text": "up",
+      "start": 42.57,
+      "end": 42.7,
+      "id": "w106"
+    },
+    {
+      "text": "its",
+      "start": 42.7,
+      "end": 42.89,
+      "id": "w107"
+    },
+    {
+      "text": "own",
+      "start": 42.89,
+      "end": 42.99,
+      "id": "w108"
+    },
+    {
+      "text": "currency",
+      "start": 43.59,
+      "end": 43.67,
+      "id": "w109"
+    },
+    {
+      "text": "for",
+      "start": 43.73,
+      "end": 43.84,
+      "id": "w110"
+    },
+    {
+      "text": "the",
+      "start": 43.84,
+      "end": 44.1,
+      "id": "w111"
+    },
+    {
+      "text": "US",
+      "start": 44.1,
+      "end": 44.22,
+      "id": "w112"
+    },
+    {
+      "text": "dollar",
+      "start": 44.27,
+      "end": 44.73,
+      "id": "w113"
+    },
+    {
+      "text": "and",
+      "start": 44.8,
+      "end": 44.91,
+      "id": "w114"
+    },
+    {
+      "text": "the",
+      "start": 44.96,
+      "end": 45.05,
+      "id": "w115"
+    },
+    {
+      "text": "South",
+      "start": 45.05,
+      "end": 45.24,
+      "id": "w116"
+    },
+    {
+      "text": "African",
+      "start": 45.52,
+      "end": 45.96,
+      "id": "w117"
+    },
+    {
+      "text": "rand.",
+      "start": 45.96,
+      "end": 46.46,
+      "id": "w118"
+    },
+    {
+      "text": "Today,",
+      "start": 46.82,
+      "end": 47.07,
+      "id": "w119"
+    },
+    {
+      "text": "collectors",
+      "start": 47.07,
+      "end": 47.69,
+      "id": "w120"
+    },
+    {
+      "text": "pay",
+      "start": 47.69,
+      "end": 47.87,
+      "id": "w121"
+    },
+    {
+      "text": "far",
+      "start": 47.87,
+      "end": 48.04,
+      "id": "w122"
+    },
+    {
+      "text": "more",
+      "start": 48.12,
+      "end": 48.3,
+      "id": "w123"
+    },
+    {
+      "text": "than",
+      "start": 48.3,
+      "end": 48.55,
+      "id": "w124"
+    },
+    {
+      "text": "face",
+      "start": 48.55,
+      "end": 48.8,
+      "id": "w125"
+    },
+    {
+      "text": "value",
+      "start": 48.8,
+      "end": 48.97,
+      "id": "w126"
+    },
+    {
+      "text": "for",
+      "start": 49.27,
+      "end": 49.29,
+      "id": "w127"
+    },
+    {
+      "text": "these",
+      "start": 49.29,
+      "end": 49.6,
+      "id": "w128"
+    },
+    {
+      "text": "notes.",
+      "start": 49.6,
+      "end": 50.04,
+      "id": "w129"
+    }
+  ]
+}

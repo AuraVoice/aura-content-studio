@@ -1,2 +1,7 @@
 # Explainer topics, one per line. Optional: " | note or source URL" after the topic.
 # `studio.py explain new` rewrites a used line as "[taken <slug>] <topic>". Telegram /explain appends here.
+[taken 2026-12-12-point-nemo] Point Nemo, the most remote place on Earth
+[taken 2026-12-12-zimbabwe-100-trillion] Zimbabwe's 100 trillion dollar note
+[taken 2026-12-12-aws-s3-typo] How one typo took down Amazon S3
+[taken 2026-12-12-music-chills] Why some songs give you chills
+[taken 2026-12-12-emu-war] The Great Emu War of 1932

@@ -1,0 +1,60 @@
+{
+  "sources": {
+    "sciencedaily": "ab18ed16a9e17a41",
+    "aip": "76e9180a78edaaee",
+    "cbc": "daa523cde7886454",
+    "sciam": "3a26febdb37fca98",
+    "nature": "294d52308cccdfbd",
+    "natgeo": "5c9a3897006e8b29"
+  },
+  "claims": {
+    "sciencedaily-L1C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "sciencedaily-L2C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "sciencedaily-L5C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "sciencedaily-L6C1": {
+      "status": "sourced",
+      "y": 0.501
+    },
+    "aip-L2C2": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "aip-L3C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "cbc-L3C2": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "sciam-L4C1": {
+      "status": "sourced",
+      "y": 0.52
+    },
+    "sciam-L8C2": {
+      "status": "sourced",
+      "y": 0.521
+    },
+    "nature-L7C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "nature-L8C1": {
+      "status": "sourced",
+      "y": 0.501
+    },
+    "natgeo-L7C2": {
+      "status": "sourced",
+      "y": 0.5
+    }
+  }
+}

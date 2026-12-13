@@ -1,0 +1,986 @@
+[
+  {
+    "line": 1,
+    "i": 1,
+    "text": "Ever",
+    "start": 0.2,
+    "end": 0.3,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 2,
+    "text": "get",
+    "start": 0.3,
+    "end": 0.5,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 3,
+    "text": "chills",
+    "start": 0.62,
+    "end": 0.94,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 4,
+    "text": "from",
+    "start": 1.01,
+    "end": 1.28,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 5,
+    "text": "a",
+    "start": 1.28,
+    "end": 1.35,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 6,
+    "text": "song?",
+    "start": 1.35,
+    "end": 1.84,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 7,
+    "text": "Scientists",
+    "start": 2.06,
+    "end": 2.29,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 8,
+    "text": "found",
+    "start": 2.29,
+    "end": 2.4,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 9,
+    "text": "out",
+    "start": 2.58,
+    "end": 2.64,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 10,
+    "text": "what's",
+    "start": 2.64,
+    "end": 2.89,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 11,
+    "text": "happening",
+    "start": 2.91,
+    "end": 3.27,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 12,
+    "text": "in",
+    "start": 3.34,
+    "end": 3.41,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 13,
+    "text": "your",
+    "start": 3.41,
+    "end": 3.59,
+    "matched": true
+  },
+  {
+    "line": 1,
+    "i": 14,
+    "text": "brain.",
+    "start": 3.59,
+    "end": 4.0,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 1,
+    "text": "In",
+    "start": 4.725,
+    "end": 4.74,
+    "matched": false
+  },
+  {
+    "line": 2,
+    "i": 2,
+    "text": "2011,",
+    "start": 4.74,
+    "end": 5.0,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 3,
+    "text": "researchers",
+    "start": 5.0,
+    "end": 5.7,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 4,
+    "text": "at",
+    "start": 5.7,
+    "end": 5.78,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 5,
+    "text": "McGill",
+    "start": 5.81,
+    "end": 6.17,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 6,
+    "text": "University",
+    "start": 6.61,
+    "end": 6.83,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 7,
+    "text": "published",
+    "start": 6.83,
+    "end": 7.4,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 8,
+    "text": "it",
+    "start": 7.4,
+    "end": 7.52,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 9,
+    "text": "in",
+    "start": 7.52,
+    "end": 7.62,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 10,
+    "text": "Nature",
+    "start": 7.64,
+    "end": 8.02,
+    "matched": true
+  },
+  {
+    "line": 2,
+    "i": 11,
+    "text": "Neuroscience.",
+    "start": 8.02,
+    "end": 8.78,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 1,
+    "text": "Listeners",
+    "start": 9.783,
+    "end": 9.86,
+    "matched": false
+  },
+  {
+    "line": 3,
+    "i": 2,
+    "text": "picked",
+    "start": 9.86,
+    "end": 10.04,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 3,
+    "text": "their",
+    "start": 10.04,
+    "end": 10.35,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 4,
+    "text": "own",
+    "start": 10.37,
+    "end": 10.57,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 5,
+    "text": "songs,",
+    "start": 10.57,
+    "end": 11.03,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 6,
+    "text": "the",
+    "start": 11.03,
+    "end": 11.23,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 7,
+    "text": "ones",
+    "start": 11.23,
+    "end": 11.3,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 8,
+    "text": "that",
+    "start": 11.69,
+    "end": 11.77,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 9,
+    "text": "always",
+    "start": 11.77,
+    "end": 12.09,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 10,
+    "text": "gave",
+    "start": 12.26,
+    "end": 12.44,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 11,
+    "text": "them",
+    "start": 12.44,
+    "end": 12.68,
+    "matched": true
+  },
+  {
+    "line": 3,
+    "i": 12,
+    "text": "chills.",
+    "start": 12.74,
+    "end": 13.36,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 1,
+    "text": "Songs",
+    "start": 14.041,
+    "end": 14.051,
+    "matched": false
+  },
+  {
+    "line": 4,
+    "i": 2,
+    "text": "other",
+    "start": 14.041,
+    "end": 14.18,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 3,
+    "text": "people",
+    "start": 14.18,
+    "end": 14.5,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 4,
+    "text": "picked",
+    "start": 14.61,
+    "end": 15.06,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 5,
+    "text": "served",
+    "start": 15.06,
+    "end": 15.52,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 6,
+    "text": "as",
+    "start": 15.52,
+    "end": 15.61,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 7,
+    "text": "the",
+    "start": 15.61,
+    "end": 16.05,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 8,
+    "text": "neutral",
+    "start": 16.05,
+    "end": 16.41,
+    "matched": true
+  },
+  {
+    "line": 4,
+    "i": 9,
+    "text": "music.",
+    "start": 16.58,
+    "end": 17.12,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 1,
+    "text": "While",
+    "start": 17.348,
+    "end": 17.38,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 2,
+    "text": "they",
+    "start": 17.38,
+    "end": 17.59,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 3,
+    "text": "listened,",
+    "start": 17.59,
+    "end": 18.06,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 4,
+    "text": "the",
+    "start": 18.13,
+    "end": 18.26,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 5,
+    "text": "team",
+    "start": 18.26,
+    "end": 18.47,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 6,
+    "text": "tracked",
+    "start": 18.47,
+    "end": 18.73,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 7,
+    "text": "heart",
+    "start": 18.73,
+    "end": 19.18,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 8,
+    "text": "rate,",
+    "start": 19.18,
+    "end": 19.42,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 9,
+    "text": "breathing",
+    "start": 19.43,
+    "end": 19.84,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 10,
+    "text": "and",
+    "start": 19.84,
+    "end": 20.01,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 11,
+    "text": "skin",
+    "start": 20.04,
+    "end": 20.32,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 12,
+    "text": "conductance.",
+    "start": 20.32,
+    "end": 21.19,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 13,
+    "text": "The",
+    "start": 21.37,
+    "end": 21.41,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 14,
+    "text": "chills",
+    "start": 21.41,
+    "end": 21.7,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 15,
+    "text": "were",
+    "start": 21.82,
+    "end": 22.11,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 16,
+    "text": "real",
+    "start": 22.11,
+    "end": 22.39,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 17,
+    "text": "and",
+    "start": 22.39,
+    "end": 22.6,
+    "matched": true
+  },
+  {
+    "line": 5,
+    "i": 18,
+    "text": "measurable.",
+    "start": 22.6,
+    "end": 23.52,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 1,
+    "text": "The",
+    "start": 23.713,
+    "end": 23.713,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 2,
+    "text": "stronger",
+    "start": 23.713,
+    "end": 24.02,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 3,
+    "text": "the",
+    "start": 24.14,
+    "end": 24.26,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 4,
+    "text": "chills,",
+    "start": 24.26,
+    "end": 24.67,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 5,
+    "text": "the",
+    "start": 24.67,
+    "end": 24.83,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 6,
+    "text": "more",
+    "start": 24.83,
+    "end": 25.04,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 7,
+    "text": "pleasure",
+    "start": 25.04,
+    "end": 25.14,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 8,
+    "text": "people",
+    "start": 25.58,
+    "end": 25.78,
+    "matched": true
+  },
+  {
+    "line": 6,
+    "i": 9,
+    "text": "reported.",
+    "start": 25.78,
+    "end": 26.39,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 1,
+    "text": "Then",
+    "start": 27.14,
+    "end": 27.32,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 2,
+    "text": "PET",
+    "start": 27.32,
+    "end": 27.46,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 3,
+    "text": "scans",
+    "start": 27.58,
+    "end": 27.8,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 4,
+    "text": "showed",
+    "start": 27.8,
+    "end": 28.12,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 5,
+    "text": "dopamine",
+    "start": 28.15,
+    "end": 28.57,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 6,
+    "text": "being",
+    "start": 28.57,
+    "end": 29.02,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 7,
+    "text": "released",
+    "start": 29.02,
+    "end": 29.37,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 8,
+    "text": "right",
+    "start": 29.54,
+    "end": 29.72,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 9,
+    "text": "at",
+    "start": 29.72,
+    "end": 29.83,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 10,
+    "text": "the",
+    "start": 29.84,
+    "end": 29.97,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 11,
+    "text": "emotional",
+    "start": 30.04,
+    "end": 30.57,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 12,
+    "text": "peak.",
+    "start": 30.57,
+    "end": 30.88,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 13,
+    "text": "The",
+    "start": 31.06,
+    "end": 31.1,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 14,
+    "text": "same",
+    "start": 31.1,
+    "end": 31.38,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 15,
+    "text": "reward",
+    "start": 31.5,
+    "end": 31.79,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 16,
+    "text": "chemical",
+    "start": 31.89,
+    "end": 32.42,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 17,
+    "text": "behind",
+    "start": 32.42,
+    "end": 32.5,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 18,
+    "text": "food",
+    "start": 32.94,
+    "end": 33.15,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 19,
+    "text": "and",
+    "start": 33.15,
+    "end": 33.28,
+    "matched": true
+  },
+  {
+    "line": 7,
+    "i": 20,
+    "text": "sex.",
+    "start": 33.46,
+    "end": 33.84,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 1,
+    "text": "In",
+    "start": 34.038,
+    "end": 34.038,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 2,
+    "text": "the",
+    "start": 34.038,
+    "end": 34.14,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 3,
+    "text": "seconds",
+    "start": 34.14,
+    "end": 34.57,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 4,
+    "text": "before",
+    "start": 34.57,
+    "end": 34.94,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 5,
+    "text": "the",
+    "start": 34.94,
+    "end": 35.12,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 6,
+    "text": "peak,",
+    "start": 35.12,
+    "end": 35.45,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 7,
+    "text": "a",
+    "start": 35.45,
+    "end": 35.675,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 8,
+    "text": "part",
+    "start": 35.675,
+    "end": 35.9,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 9,
+    "text": "called",
+    "start": 35.9,
+    "end": 36.14,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 10,
+    "text": "the",
+    "start": 36.15,
+    "end": 36.24,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 11,
+    "text": "caudate",
+    "start": 36.42,
+    "end": 36.73,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 12,
+    "text": "fired",
+    "start": 36.75,
+    "end": 37.06,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 13,
+    "text": "up.",
+    "start": 37.06,
+    "end": 37.44,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 14,
+    "text": "During",
+    "start": 37.62,
+    "end": 37.75,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 15,
+    "text": "the",
+    "start": 37.75,
+    "end": 37.9,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 16,
+    "text": "chills,",
+    "start": 37.9,
+    "end": 38.31,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 17,
+    "text": "the",
+    "start": 38.31,
+    "end": 38.35,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 18,
+    "text": "nucleus",
+    "start": 38.45,
+    "end": 38.82,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 19,
+    "text": "accumbens",
+    "start": 38.82,
+    "end": 39.27,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 20,
+    "text": "took",
+    "start": 39.44,
+    "end": 39.48,
+    "matched": true
+  },
+  {
+    "line": 8,
+    "i": 21,
+    "text": "over.",
+    "start": 39.5,
+    "end": 39.84,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 1,
+    "text": "So",
+    "start": 40.552,
+    "end": 40.562,
+    "matched": false
+  },
+  {
+    "line": 9,
+    "i": 2,
+    "text": "your",
+    "start": 40.552,
+    "end": 40.66,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 3,
+    "text": "brain",
+    "start": 40.66,
+    "end": 40.73,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 4,
+    "text": "rewards",
+    "start": 40.73,
+    "end": 41.25,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 5,
+    "text": "you",
+    "start": 41.25,
+    "end": 41.42,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 6,
+    "text": "for",
+    "start": 41.49,
+    "end": 41.69,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 7,
+    "text": "anticipating",
+    "start": 41.69,
+    "end": 42.58,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 8,
+    "text": "the",
+    "start": 42.58,
+    "end": 42.8,
+    "matched": true
+  },
+  {
+    "line": 9,
+    "i": 9,
+    "text": "drop.",
+    "start": 42.8,
+    "end": 43.35,
+    "matched": true
+  }
+]

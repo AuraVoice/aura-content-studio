@@ -1,0 +1,49 @@
+{
+  "sources": {
+    "noaa": "fe421c8d106b79df",
+    "poi": "75462f29c6b2d508",
+    "cemetery": "0c197a6c264bae38"
+  },
+  "claims": {
+    "noaa-L2C1": {
+      "status": "sourced",
+      "y": 0.519
+    },
+    "noaa-L3C1": {
+      "status": "sourced",
+      "y": 0.5
+    },
+    "noaa-L5C2": {
+      "status": "sourced",
+      "y": 0.519
+    },
+    "poi-L4C1": {
+      "status": "sourced",
+      "y": 3.267
+    },
+    "poi-L5C1": {
+      "status": "sourced",
+      "y": 3.545
+    },
+    "poi-L6C1": {
+      "status": "sourced",
+      "y": 2.259
+    },
+    "poi-L7C1": {
+      "status": "sourced",
+      "y": 2.345
+    },
+    "poi-L10C1": {
+      "status": "sourced",
+      "y": 4.202
+    },
+    "cemetery-L8C1": {
+      "status": "sourced",
+      "y": 0.517
+    },
+    "cemetery-L9C1": {
+      "status": "sourced",
+      "y": 2.183
+    }
+  }
+}
