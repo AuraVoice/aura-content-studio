@@ -55,6 +55,7 @@ Rules:
 
 - Code-built promo videos and store art for Aura (mobile and desktop) from real captured screens, rendered with HyperFrames. Independent of the Next.js app.
 - For any promo video, app ad, Reels/Shorts/TikTok cut, Play Store video or feature graphic, invoke the `aura-promo-video` skill (`.claude/skills/aura-promo-video/SKILL.md`) first, and read `video-studio/README.md`.
+- For a faceless explainer ("make the next explainer", a topic or news short, redoing one, or its verdict or results), invoke the `aura-explainer-video` skill (`.claude/skills/aura-explainer-video/SKILL.md`) first, not `aura-promo-video`.
 - Follow the strict folder structure in `video-studio/README.md`; `video-studio/tools/studio.py` is the only entry point (new, prepare, check, snapshot, preview, render, catalog).
 - Real app only: patches may rename, re-time or remove UI the app really shows, never invent it. Log every pixel edit in the video's README and `video.json`.
 - Music is never committed. Renders, captures and fonts go through Git LFS.
