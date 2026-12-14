@@ -4,7 +4,7 @@ Scope: `video-studio/`, the pipeline that turns real phone or desktop captures i
 Reels/Shorts/TikTok videos and the Play feature graphic, rendered with HyperFrames. Independent
 of the Next.js app. Resilience profile: **Resilient** (offline local tooling; the building agent renders).
 Sources: `video-studio/README.md`, `video-studio/studio.json`, `video-studio/tools/studio.py`,
-`.claude/skills/aura-promo-video/SKILL.md`, read 2026-11-23.
+`.claude/skills/aura-promo-video/SKILL.md`, read 2026-11-23; `.claude/skills/aura-explainer-video/SKILL.md`, 2026-12-13.
 
 ## 1. ASCII Block Diagram
 ```
@@ -61,7 +61,10 @@ Sources: `video-studio/README.md`, `video-studio/studio.json`, `video-studio/too
    `studio.py verdict` and `results` record the owner's yes/no and platform numbers in `video.json`;
    `catalog` adds an Explainers summary. Inputs: `video-studio/topics.txt`, or Telegram through
    `tools/bot.py` on the owner's PC (long poll, one `claude -p` run at a time, MP4 back with
-   Approve/Reject; state and events in gitignored `video-studio/.bot/`).
+   Approve/Reject; state and events in gitignored `video-studio/.bot/`). Interactive sessions follow
+   `.claude/skills/aura-explainer-video/SKILL.md`, which reads `tools/explainer/agent_prompt.md` and
+   the two docs for the steps and limits and adds only slug choice, `--from` reruns, reporting and
+   bookkeeping; CLAUDE.md routes explainer requests there, not to `aura-promo-video`.
 
 ```
  topics.txt / Telegram /explain --> bot.py --> claude -p (agent_prompt.md) --> episode.json
