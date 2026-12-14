@@ -24,7 +24,7 @@ from pathlib import Path
 
 from explainer.common import REPO, VIDEOS, StageError, canon_tokens, norm, read_json, script_tokens, write_json
 
-from . import ledger, runpod
+from . import ledger, remote
 from .draft import load_brief
 
 EXIT_FIX, EXIT_REJECTED = 4, 5
@@ -85,7 +85,7 @@ def brief_text(brief: dict) -> str:
 def judge(brief: dict, script: str, label: str) -> dict:
     """One fresh claude -p call. Returns {"claims": [...], "ctas": [...]}; 1 retry on a failed call."""
     prompt = SYSTEM + "\n\n" + data_block("brief", brief_text(brief)) + "\n\n" + data_block("script", script)
-    timeout = runpod.config()["timeouts_s"]["judge"]
+    timeout = remote.config()["timeouts_s"]["judge"]
     last = ""
     for _ in range(2):
         try:
@@ -216,7 +216,7 @@ def cmd_gate_samples(slug: str) -> int:
         judged = list(pool.map(lambda s: judge(brief, s["text"], f"sample {s['n']}"), ended))
     results = [{"n": s["n"], "ended": True, **verdict(brief, j)} for s, j in zip(ended, judged)]
     gate["samples"] = results + [{"n": s["n"], "ended": False} for s in samples if not s.get("ended")]
-    runpod.event("gate_samples", slug=slug, clean=sum(r["clean"] for r in results), truncated=len(samples) - len(ended))
+    remote.event("gate_samples", slug=slug, clean=sum(r["clean"] for r in results), truncated=len(samples) - len(ended))
     clean = [r for r in results if r["clean"]]
     if clean:
         best = clean[0]
@@ -255,7 +255,7 @@ def cmd_gate_script(slug: str) -> int:
     v = verdict(brief, judge(brief, script, "script.md"))
     gate["tries"].append({"writer": writer, **v})
     max_tries = 1 if writer == "gemma" else 2
-    runpod.event("gate_script", slug=slug, writer=writer, clean=v["clean"], try_n=len(gate["tries"]))
+    remote.event("gate_script", slug=slug, writer=writer, clean=v["clean"], try_n=len(gate["tries"]))
     if v["clean"]:
         if writer == "gemma":
             first = gate["needs_fix"]

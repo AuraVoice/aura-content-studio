@@ -1,50 +1,40 @@
-"""RunPod pods for script drafts: create, wait for SSH, run over SSH, terminate (SPEC-scriptgen).
+"""RunPod as the draft-pod host: create, wait for SSH, terminate (SPEC-scriptgen, BUG-scriptgen-runpod-v2-shape).
 
-The API calls are lifted from PraxisMOE `runpod/budget.py` (rp, get_pod, pod_is_gone, terminate) and
-`.context/4-scratchpad/train_pod.py` (create, ssh), which ran live in December 2026. Differences: the
-terminate loop is bounded (3 tries) so a down API cannot freeze the Telegram bot, and the live pod id is
-kept in video-studio/.scriptgen/pod.json until RunPod confirms it gone, so a crash between create and
-terminate is cleaned up on the next start. Every pod also carries stopAt, so RunPod stops it on its own.
+Mapped to RunPod REST API v2 (https://api.runpod.io/v2, OpenAPI 2.0.0; v1 is retired), read 2026-12-13:
+  create     POST /v2/pods               body: gpu{id,count}, mounts.network[{volumeId,path}], dataCenterIds,
+                                         ports, startSsh, stopAt, env            docs: pods/create-a-pod.md
+  get        GET  /v2/pods/{id}          status, ssh.direct{host,port}, cost     docs: pods/get-a-pod.md
+  volume     GET  /v2/network-volumes/{id}  dataCenter                           docs: network-volumes/get-a-network-volume.md
+  terminate  DELETE /v2/pods/{id} (204); POST /v2/pods/{id}/action {"action":"terminate"} is the same call
+                                                                                 docs: pods/trigger-a-pod-state-transition.md
+Create status handling follows the docs' table: 400 and 403 try the next GPU; 401, 402, 409, 413, 422 stop;
+429 waits Retry-After; 5xx and lost replies list pods by name before any retry (rate-limits.md: never retry a
+create without listing first). stopAt only STOPS a pod; terminate is ours, and an unconfirmed one stays in
+pod.json (remote.py) for the next start. The terminate loop is bounded so a down API cannot freeze the bot.
+Lifted originally from PraxisMOE `runpod/budget.py` and `train_pod.py`, which used v1 names.
 """
 from __future__ import annotations
 
 import json
 import os
-import subprocess
 import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from explainer.common import STUDIO, load_env
+from explainer.common import load_env
 
+from .remote import PodError, config, event, forget, remember
+
+NAME = "runpod"
 API = "https://api.runpod.io/v2"
-CONFIG = STUDIO / "scriptgen.json"
-STATE_DIR = STUDIO / ".scriptgen"
-POD_FILE = STATE_DIR / "pod.json"
-EVENTS = STATE_DIR / "events.jsonl"
 TERMINATE_TRIES = 3
-CONNECT_S = 25          # ssh ConnectTimeout is 20 s: a 255 after this was a drop, not a connect failure
 CONFIRM_S = 60          # per try: at most about 15 + 15 + 60 s, so 3 tries stay under 5 min
-
-
-class PodError(Exception):
-    """A pod step failed. `step` is create, ssh, generate, setup or config; the message keeps the cause."""
-
-    def __init__(self, step: str, msg: str):
-        super().__init__(f"{step}: {msg}")
-        self.step = step
-
-
-def config() -> dict:
-    return json.loads(CONFIG.read_text(encoding="utf-8"))
-
-
-def event(kind: str, **fields) -> None:
-    STATE_DIR.mkdir(exist_ok=True)
-    with EVENTS.open("a", encoding="utf-8") as f:
-        f.write(json.dumps({"at": datetime.now().isoformat(timespec="seconds"), "event": kind, **fields}) + "\n")
+RETRY_AFTER_CAP_S = 60
+NEXT_GPU = {400, 403}                   # docs: placement or pool refused for this candidate
+STOP_NOW = {401, 402, 409, 413, 422}    # docs: every candidate would fail the same way
+WAIT_DEAD = {"ERROR", "TERMINATED"}     # never gets SSH; EXITED may restart, so it keeps polling
 
 
 def runpod_key() -> str:
@@ -55,7 +45,8 @@ def runpod_key() -> str:
     return key
 
 
-def rp(method: str, path: str, body: dict | None = None, timeout: float = 30) -> tuple[int, object]:
+def rp(method: str, path: str, body: dict | None = None, timeout: float = 30) -> tuple[int, object, dict]:
+    """(status, parsed body or error text, headers). Status 0 means no HTTP reply; the text carries the cause."""
     req = urllib.request.Request(API + path, method=method,
                                  data=json.dumps(body).encode() if body is not None else None)
     req.add_header("Authorization", f"Bearer {runpod_key()}")
@@ -63,16 +54,23 @@ def rp(method: str, path: str, body: dict | None = None, timeout: float = 30) ->
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             raw = r.read().decode("utf-8", "replace")
-            return r.status, (json.loads(raw) if raw.strip() else None)
+            return r.status, (json.loads(raw) if raw.strip() else None), dict(r.headers)
     except urllib.error.HTTPError as e:
-        return e.code, e.read().decode("utf-8", "replace")[:500]
+        return e.code, e.read().decode("utf-8", "replace")[:500], dict(e.headers or {})
     except Exception as e:  # noqa: BLE001 - transport, TLS, torn read, non-JSON body: status 0 carries the cause
-        return 0, f"{type(e).__name__}: {str(e)[:300]}"
+        return 0, f"{type(e).__name__}: {str(e)[:300]}", {}
+
+
+def retry_after(headers: dict) -> float:
+    try:
+        return min(float(headers.get("Retry-After") or headers.get("retry-after") or 5), RETRY_AFTER_CAP_S)
+    except ValueError:
+        return 5.0
 
 
 def get_pod(pod: str, timeout: float = 30) -> tuple[str, dict | None, str]:
     """('ok', pod, '') | ('gone', None, '') | ('error', None, reason)."""
-    status, data = rp("GET", f"/pods/{pod}", timeout=timeout)
+    status, data, _ = rp("GET", f"/pods/{pod}", timeout=timeout)
     if status == 200 and isinstance(data, dict):
         return "ok", data, ""
     if status == 404:
@@ -87,9 +85,18 @@ def pod_is_gone(pod: str, timeout: float = 30) -> tuple[bool, str]:
     return False, err or f"status {p.get('status') if p else '?'}"
 
 
+def volume_data_center(volume_id: str) -> str:
+    """The data center of the network volume; the pod must be placed there to mount it."""
+    status, data, _ = rp("GET", f"/network-volumes/{volume_id}", timeout=15)
+    if status == 200 and isinstance(data, dict) and data.get("dataCenter"):
+        return data["dataCenter"]
+    raise PodError("config", f"network volume {volume_id!r} could not be read: HTTP {status} {str(data)[:200]} "
+                             "(check scriptgen.json volume_id against the RunPod console)")
+
+
 def create_pod(name: str, stop_after_min: float, env: dict | None = None) -> dict:
     """Create a pod on the network volume, trying each GPU in scriptgen.json `gpus` in order.
-    Returns {id, gpu, cost_per_hr, created}. The pod id is saved before anything else can fail."""
+    Returns {id, gpu, cost_per_hr, created, stop_at}. The pod id is saved before anything else can fail."""
     cfg = config()
     if not cfg.get("volume_id"):
         raise PodError("config", "scriptgen.json volume_id is empty; create the network volume in the RunPod "
@@ -97,15 +104,21 @@ def create_pod(name: str, stop_after_min: float, env: dict | None = None) -> dic
     key_pub = Path(os.path.expanduser(cfg["ssh_key"] + ".pub"))
     if not key_pub.exists():
         raise PodError("config", f"SSH public key {key_pub} not found")
+    dc = volume_data_center(cfg["volume_id"])
     stop_at = (datetime.now(timezone.utc) + timedelta(minutes=stop_after_min)).strftime("%Y-%m-%dT%H:%M:%SZ")
     tried = []
     for gpu in cfg["gpus"]:
         body = {"name": name, "image": cfg["image"], "cloud": cfg["cloud"], "disk": cfg["container_disk_gb"],
-                "gpu": {"id": gpu, "count": 1}, "ports": ["22/tcp"], "startSsh": True, "stopAt": stop_at,
-                "networkVolumeId": cfg["volume_id"], "volumeMountPath": cfg["volume_mount"],
+                "gpu": {"id": gpu, "count": 1}, "dataCenterIds": [dc], "ports": ["22/tcp"],
+                "startSsh": True, "stopAt": stop_at,
+                "mounts": {"network": [{"volumeId": cfg["volume_id"], "path": cfg["volume_mount"]}]},
+                # PUBLIC_KEY set here overrides the account's registered keys (create-a-pod.md, startSsh)
                 "env": {"PUBLIC_KEY": key_pub.read_text(encoding="utf-8").strip(),
                         "HF_HOME": f"{cfg['volume_mount']}/hf", **(env or {})}}
-        status, data = rp("POST", "/pods", body, timeout=cfg["timeouts_s"]["create"])
+        status, data, headers = rp("POST", "/pods", body, timeout=cfg["timeouts_s"]["create"])
+        if status == 429:  # rate limited: wait as told, then the same GPU once
+            time.sleep(retry_after(headers))
+            status, data, headers = rp("POST", "/pods", body, timeout=cfg["timeouts_s"]["create"])
         if status >= 500 or status == 0:
             # a gateway 5xx or a lost reply can come after RunPod created the pod: look before any retry
             found = find_by_name(name)
@@ -113,24 +126,24 @@ def create_pod(name: str, stop_after_min: float, env: dict | None = None) -> dic
                 status, data = 200, found
             elif status >= 500:  # nothing was created: one retry on the same GPU
                 time.sleep(3)
-                status, data = rp("POST", "/pods", body, timeout=cfg["timeouts_s"]["create"])
+                status, data, _ = rp("POST", "/pods", body, timeout=cfg["timeouts_s"]["create"])
                 if status >= 500 or status == 0:
                     found = find_by_name(name)
                     status, data = (200, found) if found is not None else (status, data)
             else:
                 event("pod_failed", step="create", reason=f"reply lost and no pod named {name}")
                 raise PodError("create", f"create reply lost ({data}) and no pod named {name} exists")
-        if status in (401, 403):  # the key is wrong or lacks rights: every GPU would fail the same way
-            event("pod_failed", step="create", reason=f"HTTP {status}")
-            raise PodError("create", f"RunPod refused the key: HTTP {status} {str(data)[:200]}")
+        if status in STOP_NOW:
+            event("pod_failed", step="create", reason=f"{gpu}: HTTP {status}")
+            raise PodError("create", f"RunPod refused the request: HTTP {status} {str(data)[:300]}")
         if status in (200, 201) and isinstance(data, dict) and data.get("id"):
-            pod = {"id": data["id"], "gpu": gpu, "cost_per_hr": data.get("costPerHr"),
-                   "created": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stop_at": stop_at}
-            STATE_DIR.mkdir(exist_ok=True)
-            POD_FILE.write_text(json.dumps(pod), encoding="utf-8")
-            event("pod_started", **pod)
+            pod = {"id": data["id"], "gpu": gpu, "cost_per_hr": data.get("cost"),
+                   "created": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stop_at": stop_at,
+                   "data_center": dc}
+            remember(pod, NAME)
+            event("pod_started", provider=NAME, **pod)
             return pod
-        tried.append(f"{gpu}: HTTP {status} {str(data)[:200]}")
+        tried.append(f"{gpu}: HTTP {status} {str(data)[:200]}")  # NEXT_GPU, or anything unexpected
     event("pod_failed", step="create", reason=" | ".join(tried)[:600])
     raise PodError("create", "no GPU could be created: " + " | ".join(tried))
 
@@ -138,114 +151,59 @@ def create_pod(name: str, stop_after_min: float, env: dict | None = None) -> dic
 def find_by_name(name: str) -> dict | None:
     """The live pod with this name, after a create whose reply was lost. None when the list says there is
     none; a PodError when the list itself cannot be read (then nobody can say whether a pod bills)."""
-    status, data = rp("GET", "/pods", timeout=15)
+    status, data, _ = rp("GET", "/pods", timeout=15)
     pods = data if isinstance(data, list) else (data or {}).get("pods") if isinstance(data, dict) else None
     if status != 200 or pods is None:
         event("pod_failed", step="create", reason=f"create reply lost and pod list unreadable: HTTP {status}")
         raise PodError("create", f"create reply lost and the pod list is unreadable (HTTP {status} {str(data)[:200]}); "
                                  f"check the RunPod console for pod {name}")
     live = [p for p in pods if isinstance(p, dict) and p.get("name") == name
-            and str(p.get("desiredStatus", p.get("status", ""))).upper() != "TERMINATED"]
+            and str(p.get("status", "")).upper() != "TERMINATED"]
     return live[0] if live else None
 
 
 def wait_ssh(pod: str) -> tuple[str, int]:
-    """(host, port) once the pod maps port 22, polled every 10 s up to timeouts_s.ssh_ready."""
+    """(host, port) once the pod is RUNNING with a direct SSH address, polled every 10 s up to
+    timeouts_s.ssh_ready. A pod in ERROR, TERMINATED or gone ends the wait at once."""
     limit = config()["timeouts_s"]["ssh_ready"]
     end, last = time.time() + limit, ""
     while time.time() < end:
         kind, p, err = get_pod(pod)
-        if kind == "ok" and p and p.get("publicIp") and p.get("portMappings"):
-            port = p["portMappings"].get("22") or p["portMappings"].get(22)
-            if port:
-                return p["publicIp"], int(port)
-        last = err or (f"status {p.get('desiredStatus')}" if p else kind)
+        if kind == "gone":
+            raise PodError("ssh", "the pod disappeared while waiting for SSH (404)")
+        if kind == "ok":
+            st = str(p.get("status", "")).upper()
+            if st in WAIT_DEAD:
+                raise PodError("ssh", f"pod is {st} while waiting for SSH")
+            direct = (p.get("ssh") or {}).get("direct") or {}
+            if st == "RUNNING" and direct.get("host") and direct.get("port"):
+                return direct["host"], int(direct["port"])
+            last = f"status {st}, direct ssh {'set' if direct else 'not yet'}"
+        else:
+            last = err
         time.sleep(10)
     raise PodError("ssh", f"no SSH address after {limit} s (last: {last})")
 
 
-def ssh_base(host: str, port: int) -> list[str]:
-    key = os.path.expanduser(config()["ssh_key"])
-    return ["ssh", "-i", key, "-p", str(port), "-o", "StrictHostKeyChecking=no", "-o", f"UserKnownHostsFile={os.devnull}",
-            "-o", "ConnectTimeout=20", "-o", "ServerAliveInterval=30", "-o", "LogLevel=ERROR", f"root@{host}"]
-
-
-def ssh_run(host: str, port: int, command: str, step: str, timeout: float, stdin: str | None = None) -> str:
-    """Run one remote command; returns stdout. A non-zero exit or a timeout is a PodError with the stderr tail.
-    Only a connect failure is retried (exit 255 within CONNECT_S, sshd not up yet): a connection that drops
-    mid-command is a failure, so a generation never runs twice on one pod."""
-    last = ""
-    for attempt in range(4):
-        t0 = time.time()
-        try:
-            r = subprocess.run(ssh_base(host, port) + [command], input=stdin, capture_output=True, text=True,
-                               encoding="utf-8", errors="replace", timeout=timeout)
-        except subprocess.TimeoutExpired:
-            raise PodError(step, f"timed out after {timeout:.0f} s") from None
-        if r.returncode == 255 and attempt < 3 and time.time() - t0 < CONNECT_S:  # could not connect yet
-            last = r.stderr.strip()[-300:]
-            time.sleep(10)
-            continue
-        if r.returncode:
-            raise PodError(step, f"exited {r.returncode}: {r.stderr.strip()[-800:]}")
-        return r.stdout
-    raise PodError(step, f"could not connect over SSH: {last}")
-
-
-def scp_to(host: str, port: int, local: Path, remote: str, step: str) -> None:
-    key = os.path.expanduser(config()["ssh_key"])
-    cmd = ["scp", "-i", key, "-P", str(port), "-o", "StrictHostKeyChecking=no", "-o", f"UserKnownHostsFile={os.devnull}",
-           "-o", "LogLevel=ERROR", "-r", str(local), f"root@{host}:{remote}"]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
-    if r.returncode:
-        raise PodError(step, f"scp {local.name} exited {r.returncode}: {r.stderr.strip()[-500:]}")
-
-
 def terminate(pod: str, reason: str) -> bool:
     """Terminate and confirm, at most TERMINATE_TRIES tries. True when RunPod confirms the pod gone.
-    On False the pod id stays in pod.json for the next start, and stopAt stops the pod anyway."""
+    On False the pod id stays in pod.json for the next start, and stopAt stops (not terminates) the pod."""
     last = ""
     for attempt in range(1, TERMINATE_TRIES + 1):
-        status, data = rp("POST", f"/pods/{pod}/action", {"action": "terminate"}, timeout=15)
-        detail = f"POST action: HTTP {status}"
+        status, data, _ = rp("DELETE", f"/pods/{pod}", timeout=15)
+        detail = f"DELETE: HTTP {status}"
+        # a 429 is not waited out here: the action call below is the second request and the next try a
+        # third, which keeps each try at about 15 + 15 + 60 s so a stale cleanup never blocks bot start long
         if status not in (200, 204, 404):
-            d_status, d_data = rp("DELETE", f"/pods/{pod}", timeout=15)
-            detail += f" {str(data)[:200]}; DELETE: HTTP {d_status} {str(d_data)[:200]}"
+            a_status, a_data, _ = rp("POST", f"/pods/{pod}/action", {"action": "terminate"}, timeout=15)
+            detail += f" {str(data)[:200]}; action terminate: HTTP {a_status} {str(a_data)[:200]}"
         confirm_until = time.time() + CONFIRM_S
         while time.time() < confirm_until:
             gone, last = pod_is_gone(pod, timeout=10)
             if gone:
-                event("terminate_confirmed", pod=pod, reason=reason, attempt=attempt)
-                if POD_FILE.exists() and json.loads(POD_FILE.read_text(encoding="utf-8")).get("id") == pod:
-                    POD_FILE.unlink()
+                event("terminate_confirmed", provider=NAME, pod=pod, reason=reason, attempt=attempt)
+                forget(pod)
                 return True
             time.sleep(5)
-        event("terminate_unconfirmed", pod=pod, reason=reason, attempt=attempt, detail=detail, last=last)
+        event("terminate_unconfirmed", provider=NAME, pod=pod, reason=reason, attempt=attempt, detail=detail, last=last)
     return False
-
-
-def cleanup_stale() -> str | None:
-    """Terminate a pod a crashed run left behind. Returns a line for the owner, or None if there was none."""
-    if not POD_FILE.exists():
-        return None
-    pod = json.loads(POD_FILE.read_text(encoding="utf-8"))["id"]
-    ok = terminate(pod, "stale: left by an earlier run")
-    return (f"scriptgen: terminated pod {pod} left by an earlier run" if ok else
-            f"scriptgen: terminate unconfirmed for pod {pod}; check the RunPod console")
-
-
-def require_no_stale() -> None:
-    """Before a new pod: terminate any pod a crashed run left, and refuse to create while one is unconfirmed,
-    so pod.json never loses the id of a pod that may still bill."""
-    msg = cleanup_stale()
-    if msg:
-        print(msg)
-    if POD_FILE.exists():
-        raise PodError("stale", msg or "pod.json holds an unconfirmed pod; check the RunPod console")
-
-
-def seconds_and_cost(pod: dict) -> tuple[float, float | None]:
-    started = datetime.fromisoformat(pod["created"])
-    secs = (datetime.now(timezone.utc) - started).total_seconds()
-    rate = pod.get("cost_per_hr")
-    return round(secs, 1), (round(secs / 3600 * float(rate), 4) if rate else None)

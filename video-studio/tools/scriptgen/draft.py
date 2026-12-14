@@ -17,8 +17,8 @@ from pathlib import Path
 
 from explainer.common import VIDEOS, StageError, read_json, write_json
 
-from . import ledger, runpod
-from .runpod import PodError
+from . import ledger, remote
+from .remote import PodError
 
 POD_DIR = Path(__file__).resolve().parent / "pod"
 EXIT_POD_FAILED = 3
@@ -99,32 +99,33 @@ def parse_samples(out: str, want: int) -> list[dict]:
 def generate_on_pod(slug: str, name: str, request: dict, stop_after_min: float) -> tuple[list[dict], dict]:
     """New pod, one generation, terminate in finally. Returns (samples, pod facts for the ledger).
     Every failure here is a PodError with its cause, so the caller can fall back to writer claude."""
-    cfg = runpod.config()
+    cfg = remote.config()
     rp_paths = remote_paths(cfg)
-    runpod.require_no_stale()
-    pod = runpod.create_pod(name, stop_after_min)
+    prov = remote.provider()
+    remote.require_no_stale()
+    pod = prov.create_pod(name, stop_after_min)
     t0 = time.time()
     finished = False
     try:
-        host, port = runpod.wait_ssh(pod["id"])
+        host, port = prov.wait_ssh(pod["id"])
         ready_s = round(time.time() - t0, 1)
         cmd = (f"HF_HOME={rp_paths['hf']} HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 "
                f"{rp_paths['py']} {rp_paths['gen']}")
         t1 = time.time()
         try:
-            out = runpod.ssh_run(host, port, cmd, "generate", cfg["timeouts_s"]["generate"], stdin=json.dumps(request))
+            out = remote.ssh_run(host, port, cmd, "generate", cfg["timeouts_s"]["generate"], stdin=json.dumps(request))
         except OSError as e:  # ssh missing or not runnable on this PC
             raise PodError("generate", f"could not run ssh: {type(e).__name__}: {e}") from e
         gen_s = round(time.time() - t1, 1)
         samples = parse_samples(out, request["samples"])
         finished = True
     finally:
-        confirmed = runpod.terminate(pod["id"], "draft finished" if finished else "draft failed")
+        confirmed = prov.terminate(pod["id"], "draft finished" if finished else "draft failed")
         ledger.upsert(slug, pod_terminate="confirmed" if confirmed else f"unconfirmed {pod['id']}")
         if not confirmed:
-            print(f"scriptgen: terminate unconfirmed for pod {pod['id']}; check the RunPod console")
-    secs, cost = runpod.seconds_and_cost(pod)
-    facts = {"pod": pod["id"], "gpu": pod["gpu"], "ssh_ready_s": ready_s, "generate_s": gen_s,
+            print(f"scriptgen: terminate unconfirmed for pod {pod['id']}; check the {prov.NAME} console")
+    secs, cost = remote.seconds_and_cost(pod)
+    facts = {"provider": prov.NAME, "pod": pod["id"], "gpu": pod["gpu"], "ssh_ready_s": ready_s, "generate_s": gen_s,
              "pod_seconds": secs, "cost_usd": cost, "terminate_confirmed": confirmed}
     return samples, facts
 
@@ -141,7 +142,7 @@ def cmd_draft(slug: str) -> int:
         print(f"explain: draft: {slug} already has a ledger row with drafts or a writer ({existing.get('status')}); "
               "a row is never overwritten")
         return 1
-    cfg = runpod.config()
+    cfg = remote.config()
     messages = model_messages(brief)
     ledger.upsert(slug, genre=brief.get("category", "explainer"), topic=brief["topic"], brief=messages,
                   sources=sorted({p["source_url"] for p in brief["key_points"]}), status="briefed",
@@ -152,18 +153,18 @@ def cmd_draft(slug: str) -> int:
     try:
         samples, facts = generate_on_pod(slug, f"scriptgen-{slug}"[:60], request, cfg["stop_after_min"])
     except PodError as e:
-        runpod.event("pod_failed", slug=slug, step=e.step, reason=str(e)[:600])
+        remote.event("pod_failed", slug=slug, step=e.step, reason=str(e)[:600])
         ledger.upsert(slug, writer="claude", pod_failed=str(e)[:600])
         print(f"explain: draft: pod failed, the agent writes the script ({e})")
         return EXIT_POD_FAILED
     write_json(vdir / "samples.json", samples)
     model = {"base": cfg["base"], "adapter": cfg["adapter"], "checkpoint": cfg["checkpoint"],
              "sampling": cfg["sampling"], "seed": f"torch.manual_seed({cfg['seed']}), one batch, tools/scriptgen/pod/gen_one.py",
-             "pod": f"RunPod {facts['gpu']}, {facts['pod']}, {facts['generate_s']} s for {len(samples)} samples, "
+             "pod": f"{facts['provider']} {facts['gpu']}, {facts['pod']}, {facts['generate_s']} s for {len(samples)} samples, "
                     f"{facts['pod_seconds']} s billed, ${facts['cost_usd']}",
              **facts}
     ledger.upsert(slug, model=model, samples=samples, status="generated", writer="gemma")
-    runpod.event("samples", slug=slug, samples=len(samples), truncated=sum(not s["ended"] for s in samples),
+    remote.event("samples", slug=slug, samples=len(samples), truncated=sum(not s["ended"] for s in samples),
                  seconds=round(time.time() - t0, 1))
     print(f"explain: draft: {len(samples)} samples ({sum(not s['ended'] for s in samples)} truncated) in "
           f"{time.time() - t0:.0f} s; videos/{slug}/samples.json")
@@ -172,7 +173,7 @@ def cmd_draft(slug: str) -> int:
 
 def cmd_pod_setup() -> int:
     """One time: base model, adapter, venv and gen_one.py onto the network volume, then a smoke generation."""
-    cfg = runpod.config()
+    cfg = remote.config()
     rp_paths = remote_paths(cfg)
     hf_token_file = Path.home() / ".cache" / "huggingface" / "token"
     if not hf_token_file.exists():
@@ -187,24 +188,25 @@ def cmd_pod_setup() -> int:
         print("explain: pod-setup: no ledger row with a brief to smoke-test with")
         return 1
     try:
-        runpod.require_no_stale()
-    except PodError as e:
-        print(f"explain: pod-setup: {e}")
+        prov = remote.provider()
+        remote.require_no_stale()
+        pod = prov.create_pod("scriptgen-setup", cfg["setup_stop_after_min"])  # token goes over SSH stdin, not pod env
+    except PodError as e:  # nothing was created, or create_pod saved the id in pod.json for the next start
+        print(f"explain: pod-setup: FAILED at {e}")
         return 1
-    pod = runpod.create_pod("scriptgen-setup", cfg["setup_stop_after_min"])  # token goes over SSH stdin, not pod env
     print(f"explain: pod-setup: pod {pod['id']} on {pod['gpu']}")
     try:
-        host, port = runpod.wait_ssh(pod["id"])
+        host, port = prov.wait_ssh(pod["id"])
         m = cfg["volume_mount"]
-        runpod.ssh_run(host, port, f"mkdir -p {shlex.quote(rp_paths['adapter'])} {m}/scriptgen", "setup", 60)
+        remote.ssh_run(host, port, f"mkdir -p {shlex.quote(rp_paths['adapter'])} {m}/scriptgen", "setup", 60)
         keep = ("adapter_config.json", "adapter_model.safetensors", "tokenizer.json", "tokenizer_config.json",
                 "special_tokens_map.json", "chat_template.jinja")
         for name in keep:
             if (adapter / name).exists():
-                runpod.scp_to(host, port, adapter / name, rp_paths["adapter"] + "/", "setup")
-        runpod.scp_to(host, port, POD_DIR / "gen_one.py", rp_paths["gen"], "setup")
+                remote.scp_to(host, port, adapter / name, rp_paths["adapter"] + "/", "setup")
+        remote.scp_to(host, port, POD_DIR / "gen_one.py", rp_paths["gen"], "setup")
         print("explain: pod-setup: adapter and gen_one.py uploaded; installing and downloading the base model")
-        runpod.ssh_run(host, port,
+        remote.ssh_run(host, port,
                        f"read -r HF_TOKEN && export HF_TOKEN && "
                        f"(test -x {rp_paths['py']} || python -m venv --system-site-packages {m}/venv); "
                        f"{rp_paths['py']} -m pip install -q 'transformers>=4.50' 'peft>=0.15' accelerate "
@@ -213,15 +215,15 @@ def cmd_pod_setup() -> int:
                        "setup", 2400, stdin=hf_token_file.read_text(encoding="utf-8").strip() + "\n")
         req = {"messages": smoke["brief"], "base": cfg["base"], "adapter_path": rp_paths["adapter"],
                "samples": 1, "seed": cfg["seed"], "sampling": {**cfg["sampling"], "max_new_tokens": 120}}
-        out = runpod.ssh_run(host, port, f"HF_HOME={rp_paths['hf']} HF_HUB_OFFLINE=1 {rp_paths['py']} {rp_paths['gen']}",
+        out = remote.ssh_run(host, port, f"HF_HOME={rp_paths['hf']} HF_HUB_OFFLINE=1 {rp_paths['py']} {rp_paths['gen']}",
                              "setup", cfg["timeouts_s"]["generate"], stdin=json.dumps(req))
         print("explain: pod-setup: smoke sample:\n" + out.strip()[:600])
     except (PodError, OSError) as e:  # OSError: ssh or scp missing or not runnable on this PC
         print(f"explain: pod-setup: FAILED at {type(e).__name__}: {e}")
         return 1
     finally:
-        ok = runpod.terminate(pod["id"], "pod-setup finished")
-        secs, cost = runpod.seconds_and_cost(pod)
+        ok = prov.terminate(pod["id"], "pod-setup finished")
+        secs, cost = remote.seconds_and_cost(pod)
         print(f"explain: pod-setup: pod {'terminated' if ok else 'TERMINATE UNCONFIRMED, check the console'}; "
               f"{secs:.0f} s, ${cost}")
     return 0

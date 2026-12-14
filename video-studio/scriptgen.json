@@ -1,5 +1,6 @@
 {
-  "_note": "SPEC-scriptgen. The fine-tuned script model on RunPod: one new pod per draft on a network volume that holds the base model, the adapter and gen_one.py. volume_id is set once, after you create the volume in the RunPod console (pick a data center that has A40s). Weights never go to git.",
+  "_note": "SPEC-scriptgen. The fine-tuned script model on RunPod: one new pod per draft on a network volume that holds the base model, the adapter and gen_one.py. volume_id is set once, after you create the volume in the RunPod console (pick a data center that has A40s). Weights never go to git. provider names the host module in tools/scriptgen/ (create_pod, wait_ssh, terminate, see remote.py); image, gpus, cloud, container_disk_gb and volume_id are read by that module.",
+  "provider": "runpod",
   "base": "google/gemma-3-12b-it",
   "adapter": "reels-sft-v1",
   "checkpoint": "checkpoint-210",
@@ -11,7 +12,7 @@
   "gpus": ["NVIDIA A40", "NVIDIA L40S", "NVIDIA RTX A6000"],
   "cloud": "SECURE",
   "container_disk_gb": 20,
-  "volume_id": "",
+  "volume_id": "oh87cmn5tu",
   "volume_mount": "/workspace",
   "stop_after_min": 30,
   "setup_stop_after_min": 45,

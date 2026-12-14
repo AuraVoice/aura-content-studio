@@ -113,7 +113,9 @@ field this needs.
       `budget.py:rp`), GPU list `scriptgen.json` `gpus` tried in order, network volume
       `scriptgen.json` `volume_id` mounted at `/workspace` holding the base model cache, the adapter
       and `gen_one.py`, `stopAt` now + 30 min, `startSsh`. Key `RUNPOD_API_KEY` from the repo `.env`.
-   3. `wait_ssh()` polls `budget.get_pod` until `publicIp` and port 22 map (from `train_pod.py:ssh`).
+   3. `wait_ssh()` polls `GET /v2/pods/{id}` until `status` is RUNNING with `ssh.direct` host and port
+      (v1's `publicIp`/`portMappings` are gone; BUG-scriptgen-runpod-v2-shape). The host is pluggable via
+      `scriptgen.json` `provider` (`scriptgen/remote.py`).
    4. `ssh -i ~/.ssh/runpod-ssh root@<ip> -p <port> python /workspace/scriptgen/gen_one.py` with
       the brief on stdin; `gen_one.py` (lifted from `reels_gen_pod.py` + `train/sft.py load_model`)
       loads base + adapter once, writes 3 samples as JSONL to stdout: `{n, seed, text, new_tokens,
@@ -121,7 +123,7 @@ field this needs.
    5. `terminate()` in a `finally` (from `budget.py:terminate`, its retry and confirm loop). An
       unconfirmed terminate goes to Telegram with the pod id.
    6. `ledger.py` writes `model` (base, adapter, checkpoint, sampling, seed, pod id, GPU, seconds,
-      cost from `costPerHr`) and `samples` verbatim, `status: generated`.
+      cost from the pod's `cost` per hour) and `samples` verbatim, `status: generated`.
    On any failure in 2 to 5 the command exits 3, writes `writer: claude`, `pod_failed: <step>:
    <reason>` to the row, and the bot runs step B with no samples, which tells the agent to write the
    script itself as today.
@@ -169,7 +171,7 @@ pricing page at approval, not assumed here). Nothing large enters git: `brief.js
 | RunPod create pod | Resilient | 60 s | next GPU in `gpus` on a 4xx; after a 5xx or lost reply, look the pod up by name first (adopt it), then 1 retry; 401/403 stop at once | writer: claude, reason logged | Ctrl+C runs terminate | `create: no GPU could be created: <gpu>: HTTP <code> ...` |
 | wait for SSH | Resilient | 6 min | poll every 10 s | terminate, writer: claude | Ctrl+C runs terminate | `ssh: no SSH address after 360 s (last: <status>)` |
 | ssh generate | Resilient | 8 min | 3 on a connect failure only (exit 255 within 25 s); a drop mid-run is not retried | terminate, writer: claude | Ctrl+C runs terminate | `generate: exited <code>: <stderr tail>` |
-| terminate | Resilient (budget.py loop, bounded) | 30 s per try, 60 s confirm per try | 3 tries (budget.py retries forever, which would freeze the bot) | `stopAt` stops it at 30 min; pod id stays in `.scriptgen/pod.json` and is terminated on the next draft or bot start | none: must finish | `scriptgen: terminate unconfirmed for pod <id>; check the RunPod console` to Telegram |
+| terminate | Resilient (budget.py loop, bounded) | 15 s per call (DELETE, then action terminate), 60 s confirm per try | 3 tries (budget.py retries forever, which would freeze the bot) | `stopAt` stops it at 30 min; pod id stays in `.scriptgen/pod.json` and is terminated on the next draft or bot start | none: must finish | `scriptgen: terminate unconfirmed for pod <id>; check the <provider> console` to Telegram |
 | judge (`claude -p`, gate) | Resilient | 300 s per sample | 1 on non-zero exit or `is_error` | none | Ctrl+C | `gate: judge failed on sample <n>: <reason>` |
 | one-time `explain pod-setup` (owner asks) | Resilient | 45 min `stopAt` | 0 | none | Ctrl+C runs terminate | each step's stderr tail |
 | missing RUNPOD_API_KEY or volume id | FastFail | n/a | 0 | writer: claude | | `scriptgen: RUNPOD_API_KEY is not set (.env at the repo root)` |

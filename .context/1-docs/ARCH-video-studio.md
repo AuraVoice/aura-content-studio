@@ -68,8 +68,12 @@ Sources: `video-studio/README.md`, `video-studio/studio.json`, `video-studio/too
 
 9. Script step (SPEC-scriptgen, `tools/scriptgen/`): for a new Telegram run, `bot.py prepare_script` runs
    `claude -p` with `agent_brief.md` (writes only `brief.json`), then `studio.py explain draft`
-   (`scriptgen/draft.py`: new RunPod pod on the network volume in `scriptgen.json`, `pod/gen_one.py` over
-   SSH, 3 samples, terminate in `finally`; exit 3 = pod failed, writer claude). The build run's
+   (`scriptgen/draft.py`: new pod on the network volume in `scriptgen.json`, `pod/gen_one.py` over
+   SSH, 3 samples, terminate in `finally`; exit 3 = pod failed, writer claude). The pod host is
+   `scriptgen.json` `provider`: `scriptgen/remote.py` holds SSH, scp, `pod.json`, events and cost and
+   loads the host module, which only has `create_pod`, `wait_ssh`, `terminate`. Today that is
+   `scriptgen/runpod.py`, on RunPod REST v2 (`mounts.network`, `dataCenterIds` from the volume,
+   `ssh.direct`, `cost`, `DELETE /v2/pods/{id}`; v1 is retired, BUG-scriptgen-runpod-v2-shape). The build run's
    `agent_prompt.md` step 1 runs `studio.py explain gate` (`scriptgen/gate.py`: one fresh tool-less
    `claude -p --json-schema` judge per sample, decision by brief-id set membership), then writes episode.json
    from `script.md`. Every step updates its row in `scripts-ledger.jsonl` (`scriptgen/ledger.py`).
@@ -108,8 +112,9 @@ Sources: `video-studio/README.md`, `video-studio/studio.json`, `video-studio/too
 | Telegram Bot API (bot.py) | Resilient | 30 s long poll, 40 s socket | 2: 429 (retry_after), 5xx, connect errors; read timeout retried for getUpdates only, never for send* | none | Ctrl+C; queue resumes from `.bot/state.json` | stage, reason and agent.log tail sent to the chat |
 | headless agent run (`claude -p`) | Resilient | none, one at a time | 0 | none | Ctrl+C on the bot | tools limited per phase (`bot.py agent_tools`): read/list/search only `video-studio/` (`.env` and home folder denied); brief: write brief.json, run nothing; build: write episode.json, script.md, edits.json, run its `explain gate` and `explain run`; redo: write episode.json, run its `explain run`. `explain run` refuses a pipeline slug whose gate did not pass or whose script.md changed after it (`scriptgen/gate.py build_blocked`) |
 | missing key | FastFail | n/a | none | none | | `<stage>: <KEY> is not set (.env at the repo root or the environment)` |
-| RunPod create / SSH / generate (`explain draft`) | Resilient | 60 s / 6 min / 8 min | next GPU in `gpus`; 1 on 5xx; ssh connect 3 | writer claude, `pod_failed` in the ledger and Telegram | terminate in `finally`, `stopAt` 30 min | `explain: draft: pod failed, the agent writes the script (<step>: <reason>)` |
-| RunPod terminate | Resilient | 60 s confirm per try | 3 tries | pod id kept in `.scriptgen/pod.json`, terminated at next start; `stopAt` | none | `scriptgen: terminate unconfirmed for pod <id>; check the RunPod console` |
+| RunPod create / SSH / generate (`explain draft`) | Resilient | 60 s / 6 min / 8 min | next GPU on 400/403; 401, 402, 409, 413, 422 stop at once; 429 waits Retry-After (60 s cap), same GPU once; 5xx lists pods by name, then 1 retry; SSH wait ends early on ERROR, TERMINATED or 404; ssh connect 3 | writer claude, `pod_failed` in the ledger and Telegram | terminate in `finally`, `stopAt` 30 min (stops, does not terminate) | `explain: draft: pod failed, the agent writes the script (<step>: <reason>)` |
+| RunPod network volume read (before create) | Resilient | 15 s | 0 | writer claude, no pod created | Ctrl+C | `config: network volume '<id>' could not be read: HTTP <code> ...` |
+| RunPod terminate | Resilient | 60 s confirm per try | 3 tries (DELETE, then action terminate; a 429 is not waited out, so 3 tries stay under 5 min) | pod id kept in `.scriptgen/pod.json` with its provider, terminated at next start; `stopAt` stops it meanwhile | none | `scriptgen: terminate unconfirmed for pod <id>; check the runpod console` |
 | gate judge (`claude -p --tools "" --json-schema`) | Resilient | 300 s | 1 | none | Ctrl+C | `gate: judge failed on <sample>: <reason>` |
 
 ## 5. Non-Negotiable Invariants, Micro-Rules & Must-Not-Fire Edge Cases

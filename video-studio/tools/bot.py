@@ -35,7 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from explainer.common import REPO, STUDIO, VIDEOS, load_env, read_json, update_video  # noqa: E402
 from scriptgen import gate, ledger  # noqa: E402
-from scriptgen import runpod as scriptgen_pod  # noqa: E402
+from scriptgen import remote as scriptgen_pod  # noqa: E402
 
 BOT_DIR = STUDIO / ".bot"
 EVENTS = BOT_DIR / "bot.jsonl"
@@ -262,7 +262,7 @@ def prepare_script(slug: str, topic: str, log: Path) -> tuple[str, str]:
         term = str((ledger.get(slug) or {}).get("pod_terminate") or "")
         if term.startswith("unconfirmed"):  # a pod may still bill: the owner hears it now, not in a log
             event("terminate_unconfirmed", slug=slug, pod=term.split()[-1])
-            say(f"scriptgen: terminate unconfirmed for pod {term.split()[-1]}; check the RunPod console")
+            say(f"scriptgen: terminate unconfirmed for pod {term.split()[-1]}; check the {scriptgen_pod.config()['provider']} console")
         if r.returncode == 3:
             event("pod_failed", slug=slug, reason=pod_reason(slug))
             say(f"{slug}: the script model's pod failed, so Claude writes this one.\n{pod_reason(slug)}")
