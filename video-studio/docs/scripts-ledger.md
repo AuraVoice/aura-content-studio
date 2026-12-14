@@ -24,6 +24,16 @@ row: a rejected topic keeps its reason.
 | `results` | 48 h numbers, the same ones `studio.py results` writes to `video.json` |
 | `sources`, `left_out` | pages every brief fact was read on, and facts dropped because sources disagree |
 | `status` | `briefed`, `generated`, `rejected`, `in_build`, `rendered`, `posted` |
+| `writer` | `gemma` (pod drafts) or `claude` (pod failed, the agent wrote it); pipeline rows only |
+| `pod_failed` | `<step>: <reason>` when the pod could not draft, else null |
+| `gate` | `{version, result: pass / needs_fix / rejected: <claims>, tries, script_sha}` from `explain gate`; `script_sha` (sha256 of `script.md`, 16 hex) is what `explain run` checks before building |
+| `pod_terminate` | `confirmed`, or `unconfirmed <pod id>` (a pod may still bill: the bot says it in Telegram) |
+| `verdict` | `{owner: yes/no, reason, date}`, written by `studio.py verdict` |
+
+Since SPEC-scriptgen (2026-12-13) the pipeline writes its rows itself: `explain draft` (briefed,
+generated, model, samples), `explain gate` (picked_sample, edits, facts, final_script, in_build or
+rejected), `verdict`, and `results` (posted, results). `model` then also carries `pod`, `gpu`,
+`ssh_ready_s`, `generate_s`, `pod_seconds`, `cost_usd` and `terminate_confirmed`. Row ids are the slug.
 
 Counters anyone can read off it: scripts generated, picked, rejected (with reason), facts fixed per
 script, posted, and their results.

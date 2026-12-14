@@ -11,8 +11,19 @@ generated files.
 
 The steps and limits live in their own files. Read all three before writing anything, and follow
 them; this skill only adds what an interactive session needs on top:
-- `video-studio/tools/explainer/agent_prompt.md`: the steps (research, episode.json, run, look),
-  the same ones the Telegram bot runs headless. `{slug}`, `{topic}` and `{redo}` are yours to fill.
+- `video-studio/tools/explainer/agent_brief.md` and `agent_prompt.md`: the steps the Telegram bot
+  runs headless (brief, draft, gate, episode.json, run, look). In a session, for a new topic:
+  1. Follow `agent_brief.md` to write `videos/<slug>/brief.json`.
+  2. Run `python video-studio/tools/studio.py explain draft <slug>`. This creates a paid RunPod pod
+     for a few minutes, so ask the user first unless they asked for the fine-tuned model. Exit 0:
+     use the bot's `SCRIPT_STEP_GEMMA` text from `video-studio/tools/bot.py` as `{script_step}`.
+     Exit 3 (pod failed, ledger says writer claude): use `SCRIPT_STEP_CLAUDE`. If the user does not
+     want a pod, skip `explain draft` and use `SCRIPT_STEP_CLAUDE` too; the gate still checks the
+     script against the brief.
+  3. Fill `{lines_rule}` with the bot's `LINES_RULE`. For a redo, use `SCRIPT_STEP_REDO` and an
+     empty `{lines_rule}`. Fill `{slug}`, `{topic}` and `{redo}` as before.
+  `explain run` refuses a slug whose ledger row did not pass `explain gate`; never edit
+  `script.md`, `gate.json` or the ledger by hand to get past it.
 - `video-studio/docs/explainer-pipeline.md`: the episode.json format, stages, caches, keys, limits.
 - `video-studio/docs/style-visual-explainer.md`: the look.
 

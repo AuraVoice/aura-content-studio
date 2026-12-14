@@ -1,0 +1,20 @@
+{
+  "_note": "SPEC-scriptgen. The fine-tuned script model on RunPod: one new pod per draft on a network volume that holds the base model, the adapter and gen_one.py. volume_id is set once, after you create the volume in the RunPod console (pick a data center that has A40s). Weights never go to git.",
+  "base": "google/gemma-3-12b-it",
+  "adapter": "reels-sft-v1",
+  "checkpoint": "checkpoint-210",
+  "adapter_local": "C:/Users/varun/aura-training-data/reels/runs/reels-sft-v1/gemma3-12b/full/checkpoint-210",
+  "samples": 3,
+  "seed": 1000,
+  "sampling": {"do_sample": true, "temperature": 0.7, "top_p": 0.9, "max_new_tokens": 900},
+  "image": "runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404",
+  "gpus": ["NVIDIA A40", "NVIDIA L40S", "NVIDIA RTX A6000"],
+  "cloud": "SECURE",
+  "container_disk_gb": 20,
+  "volume_id": "",
+  "volume_mount": "/workspace",
+  "stop_after_min": 30,
+  "setup_stop_after_min": 45,
+  "ssh_key": "~/.ssh/runpod-ssh",
+  "timeouts_s": {"create": 60, "ssh_ready": 360, "generate": 480, "judge": 300}
+}

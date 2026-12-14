@@ -117,3 +117,9 @@ Problem: In the explainer pipeline's dry run, every caption of line 2 came about
 Issue: hyperframes transcribe (Whisper small.en) folds the silence before a word into that word's start, so "This" started at 4.8 s although the mix only places line 2 at 5.72 s (ffmpeg silencedetect: speech resumes at 5.69 s). Filtering transcript words by "start inside the line's window" dropped them, and the gap filler then spread the line late.
 Solution: Assign each transcript word to the line whose window holds its midpoint (or the nearest line), clamp its start to the line's real start, then align it to the script (tools/explainer/words.py).
 Justification: The mix knows exactly where each line starts, which is more reliable than Whisper's word starts after a pause. Check word timings against silencedetect before trusting a transcript at line edges.
+
+2026-12-13
+Problem: The first scriptgen build let an untrusted build agent get past the claims gate. The model judge can word the same sample differently from run to run, the gate could be run again until it passed, and nothing in code tied the voiced lines in episode.json to the script.md the gate passed. The evaluator rejected it three times.
+Issue: The gate's "stop" depended on the agent obeying a prompt, and the agent reads untrusted web pages. A non-deterministic judge that can be re-run is a retry-until-pass loop.
+Solution: One judgement per sample, ever (gate.json; refuse_rerun), and explain run refuses to build unless the ledger row passed, script.md still matches the passed sha, and on the first build the episode line texts are script.md word for word (tools/scriptgen/gate.py build_blocked). Pod create also looks a pod up by name before any retry after a 5xx or lost reply.
+Justification: A gate is only a gate if the code downstream checks the artifact it passed. Bind the build to the gated file's hash and its words, not to the agent's instructions.

@@ -138,6 +138,12 @@ def cmd_run(slug: str, start: str | None, render: bool) -> int:
     names = list(STAGES)
     if start and start not in names:
         raise SystemExit(f"explain: unknown stage {start!r}; stages: {', '.join(names)}")
+    from scriptgen import gate, ledger  # noqa: PLC0415 - SPEC-scriptgen: no build without a passed gate
+    blocked = gate.build_blocked(slug)
+    if blocked:
+        update_video(vdir, status="failed", failed_stage="gate", failed_reason=blocked)
+        print(f"explain: FAILED at gate: {blocked}")
+        return 1
     update_video(vdir, status="building", failed_stage=None, failed_reason=None)
     t_all = time.time()
     # lint always runs, also with --from: episode.json may have changed since the last full run
@@ -172,6 +178,10 @@ def cmd_run(slug: str, start: str | None, render: bool) -> int:
     log_run(vdir, "score", "ok", time.time() - t0)
     update_video(vdir, status="waiting_review", deliverables={"vertical": "renders/vertical-1080x1920.mp4"}, score=sc)
     log_run(vdir, "pipeline", "ok", time.time() - t_all)
+    lrow = ledger.get(slug)
+    if lrow and lrow.get("writer") and lrow.get("status") == "in_build":
+        ledger.upsert(slug, status="rendered",
+                      videos=[{"slug": slug, "duration_s": sc["duration_s"]}])
     studio("catalog")
     print(f"explain: done: {(vdir / 'renders' / 'vertical-1080x1920.mp4').relative_to(STUDIO.parent)}")
     return 0
@@ -186,6 +196,9 @@ def cmd_verdict(slug: str, verdict: str, reason: str) -> None:
     with (vdir / "README.md").open("a", encoding="utf-8") as f:
         f.write(f"| {today} | {verdict} | {reason or ''} |\n")
     log_run(vdir, "verdict", f"{'approved' if verdict == 'yes' else 'rejected'}", 0, reason=reason)
+    from scriptgen import ledger  # noqa: PLC0415 - SPEC-scriptgen: the ledger row follows the video
+    if ledger.get(slug):
+        ledger.upsert(slug, verdict={"owner": verdict, "reason": reason or None, "date": today})
     studio("catalog")
     print(f"explain: {slug}: verdict {verdict}")
 
@@ -198,6 +211,13 @@ def cmd_results(slug: str, platform: str, hold3: float | None, watch: float | No
     results = [r for r in meta.get("results", []) if r["platform"] != platform] + [row]
     update_video(vdir, results=results, status="posted")
     log_run(vdir, "results", "ok", 0, **row)
+    from scriptgen import ledger  # noqa: PLC0415 - SPEC-scriptgen: the ledger row follows the video
+    lrow = ledger.get(slug)
+    if lrow:
+        posted = [p for p in lrow.get("posted") or [] if p.get("platform") != platform]
+        posted.append({"platform": platform, "slug": slug, "date": row["read"], "note": "recorded by studio.py results"})
+        lres = [r for r in lrow.get("results") or [] if r.get("platform") != platform] + [row]
+        ledger.upsert(slug, posted=posted, results=lres, status="posted")
     studio("catalog")
     print(f"explain: {slug}: {platform} recorded: {json.dumps(row)}")
 
@@ -222,4 +242,23 @@ def explainer_summary() -> str:
             f"rejected {len(rejected)}, failed {sum(m['status'] == 'failed' for m in ex)}, "
             f"posted {sum(bool(m.get('results')) for m in ex)}. "
             f"Median 3 s hold {med(holds)}, median average viewed {med(watch)}.\n"
-            + "".join(f"- rejected: {re.sub(r'\\s+', ' ', r)[:120]}\n" for r in rejected))
+            + "".join(f"- rejected: {re.sub(r'\\s+', ' ', r)[:120]}\n" for r in rejected)
+            + scriptgen_summary())
+
+
+def scriptgen_summary() -> str:
+    """SPEC-scriptgen counters per writer: runs, pod failures, facts fixed rate, gate rejects, owner approvals."""
+    from scriptgen import ledger  # noqa: PLC0415
+    runs = [r for r in ledger.rows() if r.get("writer")]
+    if not runs:
+        return ""
+    out = []
+    for w in sorted({r["writer"] for r in runs}):
+        rs = [r for r in runs if r["writer"] == w]
+        total = sum(r.get("facts_total") or 0 for r in rs)
+        fixed = sum(r.get("facts_fixed") or 0 for r in rs)
+        verdicts = [r["verdict"]["owner"] for r in rs if r.get("verdict")]
+        out.append(f"{w}: {len(rs)} runs, pod failed {sum(bool(r.get('pod_failed')) for r in rs)}, "
+                   f"facts fixed {fixed}/{total}, gate rejected {sum(r.get('status') == 'rejected' for r in rs)}, "
+                   f"approved {verdicts.count('yes')}/{len(verdicts)}")
+    return "\nScript writers (scripts-ledger.jsonl): " + "; ".join(out) + ".\n"

@@ -34,22 +34,57 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from explainer.common import REPO, STUDIO, VIDEOS, load_env, read_json, update_video  # noqa: E402
+from scriptgen import gate, ledger  # noqa: E402
+from scriptgen import runpod as scriptgen_pod  # noqa: E402
 
 BOT_DIR = STUDIO / ".bot"
 EVENTS = BOT_DIR / "bot.jsonl"
 STATE = BOT_DIR / "state.json"
 PROMPT = STUDIO / "tools" / "explainer" / "agent_prompt.md"
+BRIEF_PROMPT = STUDIO / "tools" / "explainer" / "agent_brief.md"
 STUDIO_PY = STUDIO / "tools" / "studio.py"
 
+LINES_RULE = ("The spoken lines are the lines of videos/{slug}/script.md in order, word for word; you may split a "
+              "long line in two, never change or add a fact.")
+SCRIPT_STEP_GEMMA = (
+    "1. Script. videos/{slug}/samples.json holds drafts from the fine-tuned model, written from "
+    "videos/{slug}/brief.json. Run `python video-studio/tools/studio.py explain gate {slug}`. It judges every draft "
+    "against the brief. Exit 0: script.md is written, go to 2 (exit 1 saying it already passed means the same, on a resumed run). Exit 4: it names one draft and the claims in it that no "
+    "brief point states. Copy that draft to videos/{slug}/script.md, cut or rewrite only those claims using brief "
+    "points (never add a number, name or fact), list every change as {{\"change\", \"why\"}} in "
+    "videos/{slug}/edits.json, then run `python video-studio/tools/studio.py explain gate {slug} --script`. Exit 5, or "
+    "exit 4 after your fix: stop and end with `RESULT: failed gate: <reason>`.")
+SCRIPT_STEP_CLAUDE = (
+    "1. Script. The fine-tuned model was not available ({reason}). Write videos/{slug}/script.md yourself from "
+    "videos/{slug}/brief.json: 8 to 10 lines, 40 to 60 s spoken, the hook first, only facts the brief states. Run "
+    "`python video-studio/tools/studio.py explain gate {slug} --script`. Exit 4: fix only the named claims, list "
+    "each change as {{\"change\", \"why\"}} in videos/{slug}/edits.json, and run it once more. Exit 5: stop and end "
+    "with `RESULT: failed gate: <reason>`.")
+SCRIPT_STEP_PASSED = ("1. Script. videos/{slug}/script.md already passed the claims gate (a resumed run). Do not change "
+                      "it and do not run explain gate; go to 2.")
+SCRIPT_STEP_REDO = ("1. The script was already checked against the brief. Change episode.json only as the owner "
+                    "asks; any fact you add needs its exact quote from a source page.")
+
+
 # The run reads web pages, so it is treated as untrusted: it may read only video-studio/ (no secrets live
-# there), write only its own episode.json, and run only `explain run` for its own slug (bare, or with
-# --from). No acceptEdits mode: anything not listed is denied.
-def agent_tools(slug: str) -> tuple[str, str]:
-    ep = f"./video-studio/videos/{slug}/episode.json"
-    run = f"python video-studio/tools/studio.py explain run {slug}"
+# there), write only its own files, and run only its own studio.py commands. No acceptEdits mode: anything
+# not listed is denied. Per phase: "brief" writes brief.json only and runs nothing; "build" writes the
+# script, edits and episode and runs the gate and explain run; "redo" writes episode.json and runs explain run.
+def agent_tools(slug: str, phase: str = "build") -> tuple[str, str]:
+    vdir = f"./video-studio/videos/{slug}"
+    run = [f"python video-studio/tools/studio.py explain run {slug}",
+           f"python video-studio/tools/studio.py explain run {slug} --from:*"]
+    files, cmds = {
+        "brief": ([f"{vdir}/brief.json"], []),
+        "build": ([f"{vdir}/episode.json", f"{vdir}/script.md", f"{vdir}/edits.json"],
+                  run + [f"python video-studio/tools/studio.py explain gate {slug}",
+                         f"python video-studio/tools/studio.py explain gate {slug} --script"]),
+        "redo": ([f"{vdir}/episode.json"], run),
+    }[phase]
     allowed = ",".join(["Read(./video-studio/**)", "Glob(./video-studio/**)", "Grep(./video-studio/**)",
-                        "WebSearch", "WebFetch", f"Write({ep})", f"Edit({ep})",
-                        f"Bash({run})", f"Bash({run} --from:*)", f"PowerShell({run})", f"PowerShell({run} --from:*)"])
+                        "WebSearch", "WebFetch"]
+                       + [f"{t}({f})" for f in files for t in ("Write", "Edit")]
+                       + [f"{shell}({c})" for c in cmds for shell in ("Bash", "PowerShell")])
     denied = ",".join(["Read(**/.env)", "Read(**/.env.*)", "Read(~/**)", "Read(//c/Users/*/.claude/**)"])
     return allowed, denied
 
@@ -150,26 +185,32 @@ def run_job(job: dict) -> None:
         if r.returncode:
             raise RuntimeError(f"explain new failed: {(r.stderr or r.stdout).strip()[-300:]}")
     redo = f"\nThis is a redo. The owner asked: {job['redo']}\nThe folder already exists; change episode.json, then rerun.\n" if job.get("redo") else ""
-    prompt = PROMPT.read_text(encoding="utf-8").format(slug=slug, topic=topic, redo=redo)
     log = vdir / "agent.log"
     t0 = time.time()
     # a redo must not send back the previous run's MP4: reset the status, and require a fresh file below
     update_video(vdir, status="building", failed_stage=None, failed_reason=None)
-    allowed, denied = agent_tools(slug)
-    with log.open("a", encoding="utf-8") as f:
-        f.write(f"$ claude -p <agent_prompt.md for {slug}>  ({datetime.now().isoformat(timespec='seconds')})\n")
-        f.flush()
-        code = subprocess.call(["claude", "-p", prompt, "--allowedTools", allowed, "--disallowedTools", denied],
-                               cwd=REPO, stdout=f, stderr=subprocess.STDOUT)
-        f.write(f"exit={code}\n")
+    if job.get("redo"):
+        script_step, lines_rule = SCRIPT_STEP_REDO, ""
+    else:
+        script_step, lines_rule = prepare_script(slug, topic, log)
+    prompt = PROMPT.read_text(encoding="utf-8").format(
+        slug=slug, topic=topic, redo=redo, script_step=script_step.format(slug=slug, reason=pod_reason(slug)),
+        lines_rule=lines_rule.format(slug=slug))
+    code = run_agent(slug, prompt, "redo" if job.get("redo") else "build", log)
     meta = read_json(vdir / "video.json")
     mp4 = vdir / "renders" / "vertical-1080x1920.mp4"
     minutes = (time.time() - t0) / 60
+    row = ledger.get(slug) or {}
+    blocked = gate.build_blocked(slug)
+    if blocked:
+        meta = {**meta, "status": "failed", "failed_stage": "gate", "failed_reason": blocked}
     if meta.get("status") == "waiting_review" and mp4.exists() and mp4.stat().st_mtime > t0:
         sc = meta.get("score", {})
+        writer = (f"\nwriter {row['writer']}, facts fixed {row.get('facts_fixed')}/{row.get('facts_total')}"
+                  + (f" (pod failed: {row['pod_failed'][:120]})" if row.get("pod_failed") else "")) if row.get("writer") else ""
         caption = (f"{meta['title']}\n{slug}\n{sc.get('duration_s')} s, {sc.get('shots')} shots, first cut "
                    f"{sc.get('first_cut_s')} s, claims {sc.get('claims_sourced')}/{sc.get('claims_total')}, "
-                   f"built in {minutes:.0f} min")
+                   f"built in {minutes:.0f} min{writer}")
         if mp4.stat().st_size > 50 * 1024 * 1024:
             say(caption + f"\nThe MP4 is over Telegram's 50 MB limit; it is at {mp4.relative_to(REPO)}",
                 [{"text": "Approve", "callback_data": f"v|yes|{slug}"}, {"text": "Reject", "callback_data": f"v|no|{slug}"}])
@@ -180,10 +221,59 @@ def run_job(job: dict) -> None:
                timeout=300, files={"video": str(mp4)})
         event("sent", slug=slug, minutes=round(minutes, 1))
     else:
-        reason = meta.get("failed_reason") or f"claude exited {code} without a render"
+        gate_rejected = row.get("status") == "rejected"
+        reason = ((row.get("gate") or {}).get("result") if gate_rejected else None) or meta.get("failed_reason") \
+            or f"claude exited {code} without a render"
+        stage = "gate" if gate_rejected else (meta.get("failed_stage") or "agent")
         tail = "\n".join(log.read_text(encoding="utf-8", errors="replace").splitlines()[-20:])
-        say(f"Failed: {slug}\nStage: {meta.get('failed_stage') or 'agent'}\n{reason[:1500]}\n\nLast lines of agent.log:\n{tail[-1800:]}")
-        event("failed", slug=slug, stage=meta.get("failed_stage") or "agent", reason=reason[:300], minutes=round(minutes, 1))
+        say(f"Failed: {slug}\nStage: {stage}\n{reason[:1500]}\n\nLast lines of agent.log:\n{tail[-1800:]}")
+        event("failed", slug=slug, stage=stage, reason=reason[:300], minutes=round(minutes, 1))
+
+
+def run_agent(slug: str, prompt: str, phase: str, log: Path) -> int:
+    allowed, denied = agent_tools(slug, phase)
+    with log.open("a", encoding="utf-8") as f:
+        f.write(f"$ claude -p <{phase} prompt for {slug}>  ({datetime.now().isoformat(timespec='seconds')})\n")
+        f.flush()
+        code = subprocess.call(["claude", "-p", prompt, "--allowedTools", allowed, "--disallowedTools", denied],
+                               cwd=REPO, stdout=f, stderr=subprocess.STDOUT)
+        f.write(f"exit={code}\n")
+    return code
+
+
+def pod_reason(slug: str) -> str:
+    return ((ledger.get(slug) or {}).get("pod_failed") or "no reason recorded")[:300]
+
+
+def prepare_script(slug: str, topic: str, log: Path) -> tuple[str, str]:
+    """SPEC-scriptgen steps A and draft: the brief (Claude), then drafts on RunPod. Each step is skipped when
+    its output exists, so a run resumed after a restart does not pay for a second pod."""
+    vdir = VIDEOS / slug
+    if not (vdir / "brief.json").exists():
+        code = run_agent(slug, BRIEF_PROMPT.read_text(encoding="utf-8").format(slug=slug, topic=topic), "brief", log)
+        if not (vdir / "brief.json").exists():
+            tail = "\n".join(log.read_text(encoding="utf-8", errors="replace").splitlines()[-12:])
+            raise RuntimeError(f"brief: the agent wrote no brief.json (exit {code})\n{tail[-1200:]}")
+    row = ledger.get(slug) or {}
+    if not (vdir / "samples.json").exists() and not row.get("writer"):
+        r = studio("explain", "draft", slug)
+        with log.open("a", encoding="utf-8") as f:
+            f.write(f"$ studio.py explain draft {slug}\n{r.stdout}{r.stderr}exit={r.returncode}\n")
+        term = str((ledger.get(slug) or {}).get("pod_terminate") or "")
+        if term.startswith("unconfirmed"):  # a pod may still bill: the owner hears it now, not in a log
+            event("terminate_unconfirmed", slug=slug, pod=term.split()[-1])
+            say(f"scriptgen: terminate unconfirmed for pod {term.split()[-1]}; check the RunPod console")
+        if r.returncode == 3:
+            event("pod_failed", slug=slug, reason=pod_reason(slug))
+            say(f"{slug}: the script model's pod failed, so Claude writes this one.\n{pod_reason(slug)}")
+        elif r.returncode:
+            raise RuntimeError(f"explain draft failed: {(r.stderr or r.stdout).strip()[-600:]}")
+        else:
+            event("drafted", slug=slug)
+    row = ledger.get(slug) or {}
+    if (row.get("gate") or {}).get("result") == "pass":
+        return SCRIPT_STEP_PASSED, LINES_RULE
+    return (SCRIPT_STEP_GEMMA if row.get("writer") == "gemma" else SCRIPT_STEP_CLAUDE), LINES_RULE
 
 
 def worker() -> None:
@@ -289,6 +379,10 @@ def handle_callback(cb: dict) -> None:
 def main() -> None:
     if not TOKEN or not CHAT:
         sys.exit("bot: EXPLAINER_BOT_TOKEN and EXPLAINER_CHAT_ID must be set in .env")
+    stale = scriptgen_pod.cleanup_stale()  # a pod left running by a crash: terminate before any new job
+    if stale:
+        event("stale_pod", result=stale)
+        say(stale)
     threading.Thread(target=worker, daemon=True).start()
     st = load_state()
     for job in st["pending"]:  # runs that were queued or running when the bot stopped

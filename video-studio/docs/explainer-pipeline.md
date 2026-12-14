@@ -12,6 +12,30 @@ from it by `studio.py explain run`; edit `episode.json` and rerun, never the gen
 | Add a line to `video-studio/topics.txt`, then tell Claude Code "make the next explainer" | same run in your session; `studio.py explain next` prints the next untaken topic |
 | By hand | `studio.py explain new <slug> --topic "..."`, write `episode.json`, `studio.py explain run <slug>` |
 
+## The script: fine-tuned draft, then the claims gate (SPEC-scriptgen)
+
+A Telegram `/explain` run writes the script in three steps before the build:
+
+1. **Brief (Claude).** `tools/explainer/agent_brief.md`: research, then `videos/<slug>/brief.json` with
+   8 to 14 key points `c1..`, each one fact of at most 14 words with its `source_url` and exact `quote`.
+2. **Draft (RunPod).** `studio.py explain draft <slug>`: a new pod on the network volume
+   (`scriptgen.json`), Gemma 3 12B + `reels-sft-v1` checkpoint-210 writes 3 samples into
+   `samples.json`, the pod is terminated. If any pod step fails (no volume, no key, no GPU, SSH, timeout),
+   it exits 3, the ledger row says `writer: claude` with `pod_failed`, and the agent writes `script.md`.
+3. **Gate (Claude judge).** `studio.py explain gate <slug>`: a fresh, tool-less `claude -p` lists every
+   claim and call to action in each sample with the brief id it comes from, or `new`. The first sample with
+   nothing new becomes `script.md`. Otherwise the agent fixes the named items from brief points only, logs
+   each change in `edits.json`, and `explain gate <slug> --script` judges it again. One fix for a Gemma draft,
+   two tries for a Claude script; then the run stops and the ledger row is `rejected`.
+
+The episode's spoken lines are then `script.md`, word for word: on the first build `explain run` refuses
+when the `episode.json` line texts, joined, are not `script.md` word for word (case and punctuation
+aside, splitting a line is fine), or a line's `tts` changes a number. A `/redo` may change the words.
+`/redo` and `explain run` never wake the pod. One time, before the first draft: create a network volume in the RunPod console in a data center with
+A40s, put its id in `scriptgen.json` `volume_id`, add `RUNPOD_API_KEY` to `.env`, and run
+`studio.py explain pod-setup` (uploads the adapter and `gen_one.py`, downloads the base model, smoke-tests,
+terminates). Counters: `video-studio/.scriptgen/events.jsonl`, the ledger row, and a line in `CATALOG.md`.
+
 Where things land: `videos/<slug>/renders/vertical-1080x1920.mp4`, review sheets in
 `videos/<slug>/.snapshots/review/vertical/`, status and numbers in `videos/<slug>/video.json`,
 totals in `video-studio/CATALOG.md`.
@@ -110,8 +134,12 @@ Reject asks for a reason; your next message is saved as it. One run at a time; o
 is `claude -p` with the prompt in `tools/explainer/agent_prompt.md`. It reads web pages, so it is
 treated as untrusted (`bot.py` `agent_tools`): it may read, list and search only `video-studio/`
 (no secrets live there; `.env` files and your home folder are also denied), search and fetch the
-web, write only `videos/<slug>/episode.json`, and run only `studio.py explain run <slug>` (bare or
-with `--from`); no edit-accept mode, so anything else is denied. Its output goes to `videos/<slug>/agent.log`. Bot
+web, and per phase: the brief run writes only `videos/<slug>/brief.json` and runs nothing; the build
+run writes only `episode.json`, `script.md` and `edits.json` and runs only `studio.py explain gate <slug>`
+(bare or `--script`) and `studio.py explain run <slug>` (bare or with `--from`); a `/redo` run writes only
+`episode.json` and runs only `explain run`. No edit-accept mode, so anything else is denied. `explain run`
+refuses to build a pipeline-written slug whose ledger row has not passed the gate, or whose `script.md`
+changed after it passed. Its output goes to `videos/<slug>/agent.log`. Bot
 events: `video-studio/.bot/bot.jsonl`.
 
 Start it at login (run once in PowerShell):

@@ -66,7 +66,23 @@ Sources: `video-studio/README.md`, `video-studio/studio.json`, `video-studio/too
    the two docs for the steps and limits and adds only slug choice, `--from` reruns, reporting and
    bookkeeping; CLAUDE.md routes explainer requests there, not to `aura-promo-video`.
 
+9. Script step (SPEC-scriptgen, `tools/scriptgen/`): for a new Telegram run, `bot.py prepare_script` runs
+   `claude -p` with `agent_brief.md` (writes only `brief.json`), then `studio.py explain draft`
+   (`scriptgen/draft.py`: new RunPod pod on the network volume in `scriptgen.json`, `pod/gen_one.py` over
+   SSH, 3 samples, terminate in `finally`; exit 3 = pod failed, writer claude). The build run's
+   `agent_prompt.md` step 1 runs `studio.py explain gate` (`scriptgen/gate.py`: one fresh tool-less
+   `claude -p --json-schema` judge per sample, decision by brief-id set membership), then writes episode.json
+   from `script.md`. Every step updates its row in `scripts-ledger.jsonl` (`scriptgen/ledger.py`).
+   A live pod id sits in gitignored `video-studio/.scriptgen/pod.json` until confirmed gone; the next draft
+   or bot start terminates a stale one. `/redo` and `explain run` never create a RunPod pod; `explain run`
+   does call `scriptgen.gate.build_blocked`, which refuses a pipeline slug whose gate did not pass, whose
+   `script.md` changed after it passed, or, on the first build (ledger `in_build`), whose `episode.json` line
+   texts are not `script.md` word for word, whose `tts` changes a number, or that has no `episode.json`.
+
 ```
+ Telegram /explain --> bot.py --> claude -p (agent_brief.md) --> brief.json
+   --> explain draft: RunPod pod (Gemma + adapter, 3 samples) --> terminate  [pod failed: writer claude]
+   --> claude -p (agent_prompt.md): explain gate (fresh judge per sample) --> script.md --> episode.json
  topics.txt / Telegram /explain --> bot.py --> claude -p (agent_prompt.md) --> episode.json
    --> studio.py explain run: lint > proof > voice > mix > words > mood > compose > audio
    --> check > render > review > score --> MP4 to Telegram --> verdict --> results --> CATALOG.md
@@ -90,8 +106,11 @@ Sources: `video-studio/README.md`, `video-studio/studio.json`, `video-studio/too
 | Fish TTS | Resilient | 120 s | 2 on 429/5xx | none | Ctrl+C, per-line cache | `voice: Fish HTTP <code> on line N` |
 | Gemini judge / image | Resilient | 30 s / 120 s | 1 on 429/5xx | no judge, no image | Ctrl+C, per-prompt cache | `mood: Gemini HTTP <code> on ...` |
 | Telegram Bot API (bot.py) | Resilient | 30 s long poll, 40 s socket | 2: 429 (retry_after), 5xx, connect errors; read timeout retried for getUpdates only, never for send* | none | Ctrl+C; queue resumes from `.bot/state.json` | stage, reason and agent.log tail sent to the chat |
-| headless agent run (`claude -p`) | Resilient | none, one at a time | 0 | none | Ctrl+C on the bot | tools limited per run: read/list/search only `video-studio/` (`.env` and home folder denied), write only its episode.json, run only its `explain run` |
+| headless agent run (`claude -p`) | Resilient | none, one at a time | 0 | none | Ctrl+C on the bot | tools limited per phase (`bot.py agent_tools`): read/list/search only `video-studio/` (`.env` and home folder denied); brief: write brief.json, run nothing; build: write episode.json, script.md, edits.json, run its `explain gate` and `explain run`; redo: write episode.json, run its `explain run`. `explain run` refuses a pipeline slug whose gate did not pass or whose script.md changed after it (`scriptgen/gate.py build_blocked`) |
 | missing key | FastFail | n/a | none | none | | `<stage>: <KEY> is not set (.env at the repo root or the environment)` |
+| RunPod create / SSH / generate (`explain draft`) | Resilient | 60 s / 6 min / 8 min | next GPU in `gpus`; 1 on 5xx; ssh connect 3 | writer claude, `pod_failed` in the ledger and Telegram | terminate in `finally`, `stopAt` 30 min | `explain: draft: pod failed, the agent writes the script (<step>: <reason>)` |
+| RunPod terminate | Resilient | 60 s confirm per try | 3 tries | pod id kept in `.scriptgen/pod.json`, terminated at next start; `stopAt` | none | `scriptgen: terminate unconfirmed for pod <id>; check the RunPod console` |
+| gate judge (`claude -p --tools "" --json-schema`) | Resilient | 300 s | 1 | none | Ctrl+C | `gate: judge failed on <sample>: <reason>` |
 
 ## 5. Non-Negotiable Invariants, Micro-Rules & Must-Not-Fire Edge Cases
 - Real app only: rename, re-time or remove real UI, never invent it; log every pixel edit in the

@@ -14,6 +14,9 @@ HyperFrames CLI against it.
   python video-studio/tools/studio.py review <slug> [--format F]  # contact + phone sheets, export check
   python video-studio/tools/studio.py catalog                   # regenerate CATALOG.md
   python video-studio/tools/studio.py explain new <slug> --topic "..."   # explainer folder from topics.txt
+  python video-studio/tools/studio.py explain draft <slug>               # brief.json -> RunPod -> 3 samples (SPEC-scriptgen)
+  python video-studio/tools/studio.py explain gate <slug> [--script]     # every claim must come from the brief
+  python video-studio/tools/studio.py explain pod-setup                  # one time: fill the RunPod network volume
   python video-studio/tools/studio.py explain run <slug> [--from STAGE] [--no-render]
   python video-studio/tools/studio.py verdict <slug> yes|no --reason "..."
   python video-studio/tools/studio.py results <slug> --platform youtube --hold3 64 --watch 52 --views 1200
@@ -365,6 +368,21 @@ def cmd_explain(a):
         if not SLUG_RE.match(a.slug or "") or not a.topic:
             die("explain new <YYYY-MM-DD-slug> --topic \"...\"")
         pipeline.cmd_new(a.slug, a.topic, a.trigger)
+    elif a.action == "pod-setup":
+        from scriptgen import draft  # noqa: PLC0415
+        sys.exit(draft.cmd_pod_setup())
+    elif a.action in ("draft", "gate"):
+        if not a.slug:
+            die(f"explain {a.action} <slug>")
+        load_video(a.slug)
+        from explainer.common import StageError  # noqa: PLC0415
+        from scriptgen import draft, gate  # noqa: PLC0415 - SPEC-scriptgen
+        try:
+            if a.action == "draft":
+                sys.exit(draft.cmd_draft(a.slug))
+            sys.exit(gate.cmd_gate_script(a.slug) if a.script else gate.cmd_gate_samples(a.slug))
+        except StageError as e:
+            die(f"explain {a.action}: {e}")
     else:
         if not a.slug:
             die("explain run <slug>")
@@ -400,8 +418,9 @@ def main():
     p.set_defaults(fn=cmd_render)
     p = sub.add_parser("review"); p.add_argument("slug"); p.add_argument("--format"); p.set_defaults(fn=cmd_review)
     p = sub.add_parser("catalog"); p.set_defaults(fn=cmd_catalog)
-    p = sub.add_parser("explain", help="explainer pipeline: new, run, next")
-    p.add_argument("action", choices=["new", "run", "next"]); p.add_argument("slug", nargs="?")
+    p = sub.add_parser("explain", help="explainer pipeline: new, draft, gate, run, next, pod-setup")
+    p.add_argument("action", choices=["new", "draft", "gate", "run", "next", "pod-setup"]); p.add_argument("slug", nargs="?")
+    p.add_argument("--script", action="store_true", help="gate: judge videos/<slug>/script.md instead of the samples")
     p.add_argument("--topic"); p.add_argument("--trigger", default="session", choices=["session", "telegram"])
     p.add_argument("--from", dest="start", help="rerun from this stage"); p.add_argument("--no-render", action="store_true")
     p.set_defaults(fn=cmd_explain)
