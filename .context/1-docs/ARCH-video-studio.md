@@ -48,6 +48,12 @@ Sources: `video-studio/README.md`, `video-studio/studio.json`, `video-studio/too
    It also prints a pace line (`pace()`: ffmpeg scene cuts above 0.25, average shot, longest hold),
    print only; on ffmpeg failure it prints `pace: unavailable (...)` and review continues.
    The critic pass and fix format are in `docs/scene-authoring.md` (Review after render).
+6b. Sound synced to picture (first used in `videos/2026-12-15-desktop-launch-film`, SPEC-desktop-launch-film): the
+   film pushes cues (`window.__cues`) as it builds its timeline; the video's `recipes/cues.js` runs the composition in
+   Playwright with gsap and writes `recipes/cues.json`; `recipes/sfx.py` synthesizes each cue on its frame into
+   gitignored `assets/music/sfx.mp3`, played as a second `<audio id="sfx">` beside `id="music"` (`--silent` drops only
+   the song). A single world canvas (`#w`) with one `shot()` camera replaces per-beat fades in that film; `check`
+   reports its windows as `escaped_container` by design.
 7. Faceless explainers (no app screens) follow `docs/style-visual-explainer.md`: source-page proof
    screenshots, photo cards and full-frame graphics, cut on word timings from
    `hyperframes transcribe`, small captions. Reference: `videos/2026-12-11-sindarov-visual`.

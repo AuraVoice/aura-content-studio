@@ -1,0 +1,627 @@
+<template>
+  <!--
+    Aura Desktop launch film, 39 s of story (the end card is endcard.html). 1920x1080.
+    One evening on one desktop: every window lives once on a single world canvas (#w) and one camera
+    travels it. No fades between beats. Spec: .context/2-specs/SPEC-desktop-launch-film.md.
+    Real Aura pixels: assets/screens/*.png (2x screenshots of real components with demo data) and
+    assets/live/*.mp4 (the right-edge lens and the dictation pill recorded frame by frame).
+    Rebuilt in HTML from source values (owner exception 2026-12-14; they draw over other apps):
+    ghost text, circle ink and lead-in pill, Operator cursor halo, pill and click ring.
+    Third-party windows are generic and unbranded. World coordinates: the Operator desk is the
+    original trailer's screen space; the other desks sit 2100 px left, 1300 px down or 2300 px right.
+  -->
+  <style>
+    @font-face { font-family: "Outfit"; src: url("assets/fonts/Outfit-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "PlusJakartaSans"; src: url("assets/fonts/PlusJakartaSans-Regular.ttf"); font-weight: 400; }
+    @font-face { font-family: "PlusJakartaSans"; src: url("assets/fonts/PlusJakartaSans-Medium.ttf"); font-weight: 500; }
+    @font-face { font-family: "PlusJakartaSans"; src: url("assets/fonts/PlusJakartaSans-SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "PlusJakartaSans"; src: url("assets/fonts/PlusJakartaSans-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "GeistMono"; src: url("assets/fonts/GeistMono-Medium.ttf"); font-weight: 500; }
+
+    #root { position: absolute; inset: 0; font-family: "PlusJakartaSans", sans-serif; }
+    #fl-layout { position: absolute; inset: 0; overflow: hidden; }
+    #stage { position: absolute; inset: 0; }
+    #w { position: absolute; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; will-change: transform, filter; }
+
+    /* Windows 11 style window: light app content on the dark stage */
+    .win { position: absolute; background: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 24px 60px rgba(0, 0, 0, 0.25), 0 70px 160px rgba(0, 0, 0, 0.5); }
+    .tb { height: 48px; display: flex; align-items: center; gap: 12px; padding-left: 18px; background: #f3f3f3; border-bottom: 1px solid #e4e4e4; }
+    .tb .ai { width: 20px; height: 20px; border-radius: 5px; flex: none; }
+    .tb .tt { font-size: 17px; font-weight: 500; color: #2b2b2b; }
+    .tb .ctl { margin-left: auto; display: flex; height: 48px; }
+    .tb .ctl i { width: 56px; height: 48px; display: flex; align-items: center; justify-content: center; }
+    .tb .ctl svg { width: 12px; height: 12px; }
+    .win.dark { background: #1f2023; border-color: rgba(255, 255, 255, 0.10); }
+    .win.dark .tb { background: #2a2b2f; border-bottom-color: #34353a; }
+    .win.dark .tb .tt { color: #e8eaed; }
+    .shot { position: absolute; display: block; }
+    .shot-win { border-radius: 14px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 24px 60px rgba(0, 0, 0, 0.25), 0 70px 160px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+    .shot-card { filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.5)); }
+
+    /* the story line: one kinetic line per beat, bottom left */
+    #shade-b { position: absolute; left: 0; right: 0; bottom: 0; height: 420px; pointer-events: none;
+      background: radial-gradient(ellipse 1050px 250px at 600px 330px, rgba(11, 13, 16, 0.94) 0%, rgba(11, 13, 16, 0.82) 42%, rgba(11, 13, 16, 0) 100%); }
+    #shade-t { position: absolute; left: 0; right: 0; top: 0; height: 200px; pointer-events: none;
+      background: linear-gradient(0deg, rgba(11, 13, 16, 0) 0%, rgba(11, 13, 16, 0.7) 100%); }
+    .ln { position: absolute; left: 120px; bottom: 92px; white-space: nowrap; font-family: "Outfit", sans-serif; font-weight: 600;
+      font-size: 84px; line-height: 1; letter-spacing: -0.035em; color: #f4f4f0; }
+    .ln span { display: inline-block; margin-right: 0.24em; }
+    .ln span.dim { color: rgba(244, 244, 240, 0.5); }
+    #clock { position: absolute; left: 104px; top: 50px; }
+    #clock .ck { position: absolute; left: 0; top: 0; padding: 12px 20px; border-radius: 999px; background: rgba(16, 18, 22, 0.8); border: 1px solid rgba(255, 255, 255, 0.08); font-family: "GeistMono", monospace; font-weight: 500; font-size: 28px;
+      letter-spacing: 0.08em; color: rgba(236, 238, 240, 0.62); white-space: nowrap; }
+    #clock .ck b { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #2ee0c4; margin-right: 16px; vertical-align: 3px;
+      box-shadow: 0 0 12px rgba(46, 224, 196, 0.8); }
+
+    /* the hook: your sentence, huge, before anything else */
+    #hook { position: absolute; inset: 0; background: radial-gradient(ellipse at 40% 45%, rgba(11, 13, 16, 0.70) 0%, rgba(11, 13, 16, 0.9) 75%); }
+    #hook .q { position: absolute; left: 160px; top: 380px; width: 1640px; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 92px;
+      line-height: 1.12; letter-spacing: -0.03em; color: #f4f4f0; }
+    #hook .who { position: absolute; left: 162px; top: 300px; font-family: "GeistMono", monospace; font-size: 28px; letter-spacing: 0.1em; color: #2ee0c4; }
+    #hook .caret { background: #2ee0c4; width: 6px; }
+
+    /* film captions for keys and speech: dark glass, not Aura UI */
+    .keys { position: absolute; display: flex; gap: 12px; align-items: center; }
+    .key { min-width: 84px; height: 68px; padding: 0 22px; border-radius: 20px; background: #1c1f24; color: #eceef0; border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: "GeistMono", monospace; font-weight: 500; font-size: 28px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 5px 0 #0d0f12, 0 14px 30px rgba(0, 0, 0, 0.45); }
+    .plus { font-family: "GeistMono", monospace; font-size: 28px; color: rgba(236, 238, 240, 0.85); }
+    .said { position: absolute; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 26px 10px 12px; border-radius: 999px;
+      background: rgba(22, 24, 28, 0.82); border: 1px solid rgba(255, 255, 255, 0.12); color: #eceef0;
+      font-size: 28px; font-weight: 500; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); white-space: nowrap; }
+    .said i { width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.10); display: flex; align-items: center; justify-content: center; flex: none; }
+    .said i svg { width: 22px; height: 22px; }
+    .said .gray { color: rgba(236, 238, 240, 0.6); font-style: italic; }
+
+    /* your pointer */
+    .cur { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 40; }
+    .cur .arrow { position: absolute; left: -3px; top: -2px; width: 30px; height: 40px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)); transform-origin: 3px 2px; }
+    .cur .rip { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.85); opacity: 0; }
+
+    .lensv { position: absolute; right: 0; top: 324px; width: 77px; height: 432px; }
+    .caret { display: inline-block; width: 3px; height: 1.05em; background: #1f2328; margin-left: 1px; vertical-align: -0.15em; }
+
+    /* mail */
+    .field { display: flex; gap: 14px; padding: 14px 40px; border-bottom: 1px solid #ededed; font-size: 26px; color: #6b7280; }
+    .field b { font-weight: 500; color: #1f2328; }
+    .mbody { padding: 20px 40px; font-size: 28px; line-height: 1.38; color: #1f2328; }
+    .sendb { position: absolute; left: 40px; bottom: 24px; height: 50px; padding: 0 26px; border-radius: 999px; background: #0f6cbd; color: #fff; font-size: 22px; font-weight: 600; display: flex; align-items: center; }
+    .ghost { color: rgba(138, 138, 138, 0.902); background-image: linear-gradient(90deg, rgba(30, 200, 176, 0) 0%, rgba(30, 200, 176, 0.38) 50%, rgba(30, 200, 176, 0) 100%);
+      background-size: 30% 100%; background-repeat: no-repeat; background-position: -40% 0; }
+
+    /* notes and sheet */
+    .nrow { display: flex; justify-content: space-between; padding: 0 40px; height: 42px; align-items: center; font-size: 28px; color: #1f2328; border-radius: 4px; }
+    .nhead { padding: 22px 40px 12px; font-family: "Outfit", sans-serif; font-size: 32px; font-weight: 600; color: #1f2328; }
+    .grid { margin: 18px 24px; border-top: 1px solid #d9dde1; border-left: 1px solid #d9dde1; display: grid; grid-template-columns: 70px 200px 200px; }
+    .grid div { height: 42px; border-right: 1px solid #d9dde1; border-bottom: 1px solid #d9dde1; font-size: 26px; display: flex; align-items: center; padding: 0 12px; color: #1f2328; }
+    .grid .gh { background: #f3f5f7; color: #4b4f56; font-size: 26px; }
+
+    /* doc */
+    .doc-body { padding: 40px 60px; }
+    .doc-h { font-family: "Outfit", sans-serif; font-size: 40px; font-weight: 600; color: #1f2328; letter-spacing: -0.02em; }
+    .para { position: relative; margin-top: 26px; font-size: 34px; line-height: 1.55; }
+    .para .layer { color: #1f2328; }
+    .para #fixed3 { position: absolute; left: 0; top: 0; }
+    .para .w { border-radius: 3px; }
+    #bar3 { position: absolute; left: 0; top: -10px; bottom: -10px; width: 18px; border-radius: 9px; background: #1ec8b0;
+      box-shadow: 0 0 24px rgba(30, 200, 176, 0.9), 0 0 60px rgba(30, 200, 176, 0.5); }
+
+    /* chat */
+    .msgs { padding: 28px 34px 0; display: flex; flex-direction: column; gap: 24px; }
+    .msg { display: flex; gap: 16px; }
+    .msg .av { width: 50px; height: 50px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; font-size: 22px; }
+    .msg .who { font-size: 22px; font-weight: 700; color: #1f2328; }
+    .msg .tx { font-size: 30px; color: #374151; margin-top: 4px; line-height: 1.4; }
+    .composer { position: absolute; left: 34px; right: 34px; bottom: 30px; height: 88px; border: 1.5px solid #d6d6d0; border-radius: 14px; padding: 0 24px; display: flex; align-items: center; font-size: 30px; color: #1f2328; }
+    .composer .ph { color: #8f95a0; position: absolute; left: 24px; }
+
+    /* chart */
+    .axis-l { font-family: "GeistMono", monospace; font-size: 20px; fill: #6b7280; }
+    #lead { position: absolute; height: 64px; padding: 0 18px 0 12px; border-radius: 999px; background: rgba(10, 10, 10, 0.86);
+      border: 2px solid rgba(255, 255, 255, 0.38); box-shadow: 0 16px 56px rgba(0, 0, 0, 0.26); color: #e9fffb; font-size: 28px; font-weight: 500;
+      display: flex; align-items: center; gap: 12px; white-space: nowrap; z-index: 30; }
+
+    /* call */
+    .ctiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 20px; height: 520px; }
+    .ctile { background: #2d2f33; border-radius: 14px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .ctile .av { width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 50px; font-weight: 600; color: #fff; }
+    .ctile .nm { position: absolute; left: 14px; bottom: 12px; font-size: 24px; color: #e8eaed; background: rgba(0, 0, 0, 0.45); padding: 4px 12px; border-radius: 8px; }
+    .cctrl { display: flex; justify-content: center; gap: 14px; margin-top: 8px; }
+    .cbtn { width: 56px; height: 56px; border-radius: 50%; background: #3c4043; }
+    .cleave { height: 56px; padding: 0 28px; border-radius: 999px; background: #d93025; color: #fff; font-size: 24px; font-weight: 600; display: flex; align-items: center; }
+
+    /* Operator presence (PresenceRoot.css:246-327), drawn 1.6x for the film */
+    #agent { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 50; }
+    #agent .ag { position: absolute; left: 0; top: 0; transform: scale(1.6); transform-origin: 0 0; }
+    .ag-halo { position: absolute; left: -16px; top: -14px; width: 44px; height: 44px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(46, 224, 196, .55) 0%, rgba(46, 224, 196, .28) 38%, rgba(46, 224, 196, 0) 70%); box-shadow: 0 0 18px rgba(46, 224, 196, .35); }
+    .ag-ring { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #2ee0c4; opacity: 0; }
+    .ag-pill { position: absolute; left: 22px; top: 24px; white-space: nowrap; background: #2ee0c4; color: #04241f; font: 500 18px/1 "PlusJakartaSans", sans-serif;
+      padding: 10px 15px; border-radius: 6px 18px 18px 18px; box-shadow: 0 0 18px rgba(46, 224, 196, .55), 0 4px 14px rgba(0, 0, 0, .28); }
+    .op { position: absolute; left: 1170px; top: 230px; width: 700px; }
+  </style>
+
+  <div id="root" data-composition-id="film">
+    <div id="fl-layout">
+      <div id="stage" class="clip" data-start="0" data-duration="39" data-track-index="1">
+
+        <!-- ================= the world: every window of the evening, placed once ================= -->
+        <div id="w">
+
+          <!-- desk A (0,0): the Operator task, later the chart -->
+          <div class="win" id="notes7" style="left:120px; top:330px; width:620px; height:470px;" data-layout-allow-overlap data-layout-allow-occlusion>
+            <div class="tb" data-layout-ignore><span class="ai" style="background:#7719aa"></span><span class="tt">Lab notes</span><span class="ctl"><i><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="#333" stroke-width="1"/></svg></i></span></div>
+            <div class="nhead">Plant height, cm</div>
+            <div id="rows7"></div>
+          </div>
+          <div class="win" id="sheet7" style="left:300px; top:380px; width:640px; height:466px;" data-layout-allow-overlap data-layout-allow-occlusion>
+            <div class="tb" data-layout-ignore><span class="ai" style="background:#107c41"></span><span class="tt">Class results.xlsx</span><span class="ctl"><i><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="#333" stroke-width="1"/></svg></i></span></div>
+            <div class="grid" id="grid7"></div>
+          </div>
+          <div class="win" id="mail7" style="left:460px; top:290px; width:640px; height:540px;" data-layout-allow-overlap data-layout-allow-occlusion>
+            <div class="tb" data-layout-ignore><span class="ai" style="background:#0f6cbd"></span><span class="tt">New message</span><span class="ctl"><i><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="#333" stroke-width="1"/></svg></i></span></div>
+            <div class="field">To <b>Emma Johnson</b></div>
+            <div class="field">Subject <b id="subj7" data-layout-allow-occlusion></b></div>
+            <div class="mbody" data-layout-allow-occlusion><span id="mbody7"></span><span id="more2" data-layout-allow-occlusion><br><br><span id="typed2"></span><span class="caret" id="caretA2"></span><span class="ghost" id="ghost2"> the week 5 numbers before class?</span><span class="caret" id="caret2"></span></span></div>
+            <div class="sendb">Send</div>
+          </div>
+          <div class="win" id="chart5" style="left:300px; top:210px; width:1100px; height:700px;" data-layout-allow-overlap data-layout-allow-occlusion>
+            <div class="tb" data-layout-ignore><span class="ai" style="background:#107c41"></span><span class="tt">Class results.xlsx, Chart 1</span><span class="ctl"><i><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="#333" stroke-width="1"/></svg></i></span></div>
+            <svg style="position:absolute; left:50px; top:110px;" width="1000" height="487" viewBox="0 0 780 380">
+              <g stroke="#ecece8" stroke-width="1.5"><line x1="60" y1="40" x2="760" y2="40"/><line x1="60" y1="130" x2="760" y2="130"/><line x1="60" y1="220" x2="760" y2="220"/><line x1="60" y1="310" x2="760" y2="310"/></g>
+              <path d="M60 280 L160 240 L260 200 L360 170 L460 290 L560 150 L660 110 L760 80" fill="none" stroke="#5b8def" stroke-width="5" stroke-linejoin="round"/>
+              <g fill="#5b8def"><circle cx="60" cy="280" r="7"/><circle cx="160" cy="240" r="7"/><circle cx="260" cy="200" r="7"/><circle cx="360" cy="170" r="7"/><circle cx="460" cy="290" r="7"/><circle cx="560" cy="150" r="7"/><circle cx="660" cy="110" r="7"/><circle cx="760" cy="80" r="7"/></g>
+              <g class="axis-l" data-layout-allow-occlusion><text data-layout-allow-occlusion x="50" y="360">W1</text><text data-layout-allow-occlusion x="250" y="360">W3</text><text data-layout-allow-occlusion x="450" y="360">W5</text><text data-layout-allow-occlusion x="650" y="360">W7</text></g>
+              <path id="ink-glow" d="M462 228 C512 222 548 262 540 304 C532 344 480 360 438 346 C396 330 386 288 404 256 C418 234 446 226 474 230" fill="none" stroke="rgba(30,200,176,0.55)" stroke-opacity="0.16" stroke-width="24" stroke-linecap="butt"/>
+              <path id="ink" d="M462 228 C512 222 548 262 540 304 C532 344 480 360 438 346 C396 330 386 288 404 256 C418 234 446 226 474 230" fill="none" stroke="#74ddce" stroke-width="7" stroke-linecap="butt"/>
+            </svg>
+          </div>
+          <div id="lead" style="left:1010px; top:790px;"><svg width="40" height="40" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="rgba(116,221,206,0.2)" stroke-width="2.2"/><circle id="lead-ring" cx="10" cy="10" r="8" fill="none" stroke="#74ddce" stroke-width="2.2" stroke-linecap="butt" transform="rotate(-90 10 10)"/><circle cx="10" cy="10" r="2.6" fill="#74ddce"/></svg>Aura is about to look</div>
+          <div id="agent"><div class="ag"><span class="ag-ring" id="agring"></span><span class="ag-halo" id="aghalo"></span>
+            <svg style="position:absolute; left:-3px; top:-2px; width:19px; height:25px;" viewBox="0 0 30 40"><path d="M3 2 L3 32 L10 25 L15 37 L20 35 L15 23 L25 23 Z" fill="#fff" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></svg>
+            <span class="ag-pill" id="pl-look">Looking at the screen...</span><span class="ag-pill" id="pl-copy">Copying text...</span><span class="ag-pill" id="pl-click">Clicking...</span><span class="ag-pill" id="pl-type">Typing...</span>
+          </div></div>
+
+          <!-- desk B (0,+1300): the group call, then the real Meetings page -->
+          <div id="call6" class="win dark" style="left:360px; top:1540px; width:1200px; height:700px;" data-layout-allow-overlap data-layout-allow-occlusion>
+            <div class="tb" data-layout-ignore><span class="ai" style="background:#00897b"></span><span class="tt">Group project sync, 2 in call</span><span class="ctl"><i><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="#ccc" stroke-width="1"/></svg></i></span></div>
+            <div class="ctiles">
+              <div class="ctile"><div class="av" style="background:#5b8def">E</div><div class="nm">Emma</div></div>
+              <div class="ctile"><div class="av" style="background:#e0884a">Y</div><div class="nm">You</div></div>
+            </div>
+            <div class="cctrl"><div class="cbtn"></div><div class="cbtn"></div><div class="cleave" id="leave6">Leave</div></div>
+          </div>
+          <img id="meet6" class="shot shot-win" src="assets/screens/meetings.png" alt="" style="left:300px; top:1530px; width:1320px; height:825px;" data-layout-allow-overlap data-layout-allow-occlusion />
+          <div class="cur" id="cur6"><span class="rip"></span><svg class="arrow" viewBox="0 0 30 40"><path d="M3 2 L3 32 L10 25 L15 37 L20 35 L15 23 L25 23 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg></div>
+
+          <!-- desk C (-2100,+1300): the group doc and Writing Assist -->
+          <div class="win" style="left:-1940px; top:1560px; width:960px; height:520px;" data-layout-allow-overlap data-layout-allow-occlusion>
+            <div class="tb" data-layout-ignore><span class="ai" style="background:#185abd"></span><span class="tt">Group presentation.docx</span><span class="ctl"><i><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="#333" stroke-width="1"/></svg></i></span></div>
+            <div class="doc-body">
+              <div class="doc-h">Notes for the group</div>
+              <div class="para">
+                <div class="layer" id="messy3"></div>
+                <div class="layer" id="fixed3">Can we move the presentation to Monday? We still have two slides to fix before the class sees it.</div>
+                <div id="bar3"></div>
+              </div>
+            </div>
+          </div>
+          <img id="wa3" class="shot shot-card" src="assets/screens/writing.png" alt="" style="left:-990px; top:1590px; width:760px; height:585px;" data-layout-allow-overlap data-layout-allow-occlusion />
+          <div class="cur" id="cur3"><span class="rip"></span><svg class="arrow" viewBox="0 0 30 40"><path d="M3 2 L3 32 L10 25 L15 37 L20 35 L15 23 L25 23 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg></div>
+
+          <!-- desk D (-2100,0): the group chat, dictation -->
+          <div class="win" id="chat4" style="left:-1740px; top:250px; width:1100px; height:700px;" data-layout-allow-overlap data-layout-allow-occlusion>
+            <div class="tb" data-layout-ignore><span class="ai" style="background:#4a154b"></span><span class="tt"># group-project</span><span class="ctl"><i><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11" stroke="#333" stroke-width="1"/></svg></i></span></div>
+            <div class="msgs">
+              <div class="msg"><div class="av" style="background:#3b6fd8">E</div><div><div class="who">Emma</div><div class="tx">Slides are due tonight. Where are we?</div></div></div>
+              <div class="msg"><div class="av" style="background:#23845b">D</div><div><div class="who">Diego</div><div class="tx">Mine are in the folder.</div></div></div>
+            </div>
+            <div class="composer"><span class="ph" id="ph4">Message #group-project</span><span id="out4">The slides are done. Please check the shared folder.</span><span class="caret" id="caret4"></span></div>
+          </div>
+
+          <!-- desk E (+2300,0): next morning, mock interview practice -->
+          <img id="iv-setup" class="shot shot-win" src="assets/screens/interview-setup.png" alt="" style="left:2620px; top:250px; width:1280px; height:800px;" data-layout-allow-overlap data-layout-allow-occlusion />
+          <img id="iv-call" class="shot shot-win" src="assets/screens/interview.png" alt="" style="left:2620px; top:250px; width:1280px; height:800px;" data-layout-allow-overlap data-layout-allow-occlusion />
+          <div class="cur" id="cur8"><span class="rip"></span><svg class="arrow" viewBox="0 0 30 40"><path d="M3 2 L3 32 L10 25 L15 37 L20 35 L15 23 L25 23 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        </div>
+
+        <!-- ================= screen space ================= -->
+        <img id="op0" class="shot shot-card op" src="assets/screens/operator-0.png" alt="" style="height:626px;" data-layout-allow-overlap data-layout-allow-occlusion />
+        <img id="op1" class="shot shot-card op" src="assets/screens/operator-1.png" alt="" style="height:664px;" data-layout-allow-overlap data-layout-allow-occlusion />
+        <img id="op2" class="shot shot-card op" src="assets/screens/operator-2.png" alt="" style="height:626px;" data-layout-allow-overlap data-layout-allow-occlusion />
+        <img id="op3" class="shot shot-card op" src="assets/screens/operator-check.png" alt="" style="height:626px;" data-layout-allow-overlap data-layout-allow-occlusion />
+
+        <div class="keys" id="k2" style="left:1560px; top:720px;" data-layout-allow-overlap><div class="key">Tab</div></div>
+        <div class="keys" id="k4" style="left:380px; top:44px;" data-layout-allow-overlap><div class="key">Ctrl</div><span class="plus">+</span><div class="key">Win</div></div>
+        <div class="said" id="said4" style="left:700px; top:46px;" data-layout-allow-overlap><i><svg viewBox="0 0 24 24" fill="none" stroke="#eceef0" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/></svg></i><span class="gray" id="speech4"></span></div>
+        <div class="keys" id="k5" style="left:380px; top:44px;" data-layout-allow-overlap><div class="key">Win</div><span class="plus">+</span><div class="key">Alt</div></div>
+        <div class="said" id="said5" style="left:700px; top:46px;" data-layout-allow-overlap><i><svg viewBox="0 0 24 24" fill="none" stroke="#eceef0" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/></svg></i>"Why does it drop here?"</div>
+
+        <div id="shade-t" data-layout-ignore></div>
+        <div id="shade-b" data-layout-ignore></div>
+        <div id="clock" data-layout-allow-overlap><div id="clk"></div></div>
+        <div id="lines"></div>
+
+        <div id="hook" data-layout-allow-overlap><div class="who">YOU, TO AURA</div><div class="q"><span id="hq"></span><span class="caret" id="hcaret"></span></div></div>
+      </div>
+
+      <!-- real Aura components recorded frame by frame from the local build (capture/live) -->
+      <video id="lensA" class="clip lensv" src="assets/live/lens.mp4" muted playsinline data-start="1.2" data-duration="2.2" data-media-start="0" data-track-index="3"></video>
+      <video id="dict4" class="clip" src="assets/live/dict.mp4" muted playsinline data-start="23.75" data-duration="2.5" data-media-start="0" data-track-index="4"
+        style="position:absolute; right:8px; top:443px; width:72px; height:195px;"></video>
+      <video id="lens5" class="clip lensv" src="assets/live/lens.mp4" muted playsinline data-start="29.6" data-duration="2.2" data-media-start="0" data-track-index="5"></video>
+      <video id="lensE" class="clip lensv" src="assets/live/lens.mp4" muted playsinline data-start="36.9" data-duration="2.1" data-media-start="0.4" data-track-index="6"></video>
+    </div>
+  </div>
+
+  <script>
+    const main = gsap.timeline({ paused: true });
+    const tl = {
+      fromTo: (a, b, d, p) => main.fromTo(a, b, d, p),
+      to: (a, b, p) => main.to(a, b, p),
+      set: (a, b, p) => main.set(a, b, p),
+    };
+    const SPRING = "power4.out";
+    const TRAVEL = "expo.inOut";
+    // sound cues: recipes/cues.js reads window.__cues and recipes/sfx.py synthesizes each one on its frame
+    const CUES = [];
+    const cue = (kind, t, extra = {}) => CUES.push({ kind, t: Math.round(t * 1000) / 1000, ...extra });
+    let seed = 20261215;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+    // ---------- helpers ----------
+    const pos = {};
+    function place(sel, x, y, t) { pos[sel] = [x, y]; tl.set(sel, { x, y }, t); }
+    function glide(sel, x, y, t, dur = 0.5) {
+      const [fx, fy] = pos[sel];
+      const bendY = Math.abs(y - fy) > Math.abs(x - fx) ? "power2.inOut" : "sine.out";
+      tl.fromTo(sel, { x: fx }, { x, duration: dur, ease: "power2.inOut", immediateRender: false }, t);
+      tl.fromTo(sel, { y: fy }, { y, duration: dur, ease: bendY, immediateRender: false }, t);
+      pos[sel] = [x, y];
+      return t + dur;
+    }
+    function click(sel, t) {
+      cue("click", t);
+      tl.fromTo(`${sel} .arrow`, { scale: 1 }, { scale: 0.86, duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, t);
+      tl.fromTo(`${sel} .rip`, { scale: 0.3, opacity: 0.9 }, { scale: 1.7, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+    }
+    function type(el, text, t, cps = 16) {
+      el.textContent = "";
+      const t0 = t;
+      for (const ch of text) {
+        const s = document.createElement("span");
+        s.textContent = ch;
+        s.style.display = "none";
+        el.appendChild(s);
+        tl.set(s, { display: "inline" }, t);
+        if (ch !== " ") cue("key", t);
+        t += (1 / cps) * (0.55 + 0.9 * rnd()) + (ch === " " ? 0.012 : 0) + (",.".includes(ch) ? 0.07 : 0);
+      }
+      return t;
+    }
+    function blink(sel, from, to) {
+      const n = Math.max(1, Math.floor((to - from) / 0.5));
+      tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: 0.01, repeat: n, yoyo: true, repeatDelay: 0.49, immediateRender: false }, from);
+    }
+    function draw(sel, at, dur) {
+      const el = document.querySelector(sel);
+      const L = el.getTotalLength();
+      el.setAttribute("stroke-dasharray", `${L} ${L}`);
+      tl.fromTo(el, { attr: { "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: dur, ease: "power1.inOut" }, at);
+    }
+    // the one camera: put world point (cx, cy) at the screen centre at zoom z
+    let camNow = null;
+    const camV = (cx, cy, z) => ({ x: 960 - cx * z, y: 540 - cy * z, scale: z });
+    function shot(t, cx, cy, z, dur = 0.8, ease = TRAVEL, blur = 0) {
+      const to = camV(cx, cy, z);
+      if (!camNow || dur === 0) { tl.set("#w", to, t); }
+      else { tl.fromTo("#w", camNow, { ...to, duration: dur, ease, immediateRender: false }, t); }
+      if (blur) {
+        cue("whoosh", t, { dur });
+        tl.fromTo("#w", { filter: "blur(0px)" }, { filter: `blur(${blur}px)`, duration: dur * 0.5, ease: "sine.in", immediateRender: false }, t);
+        tl.fromTo("#w", { filter: `blur(${blur}px)` }, { filter: "blur(0px)", duration: dur * 0.5, ease: "sine.out", immediateRender: false }, t + dur * 0.5);
+      }
+      camNow = to;
+    }
+    // the story line: words rise in, 40 ms apart, and leave together
+    const LINES = [];
+    function line(text, s, e, dimFrom = 99) {
+      const el = document.createElement("div");
+      el.className = "ln";
+      el.setAttribute("data-layout-allow-overlap", "");
+      text.split(" ").forEach((w, i) => { const sp = document.createElement("span"); sp.textContent = w; if (i >= dimFrom) sp.className = "dim"; el.appendChild(sp); });
+      document.getElementById("lines").appendChild(el);
+      const words = el.querySelectorAll("span");
+      tl.set(el, { opacity: 0 }, 0);
+      tl.set(el, { opacity: 1 }, s);
+      tl.fromTo(words, { y: 46, opacity: 0, clipPath: "inset(0 0 100% 0)" }, { y: 0, opacity: 1, clipPath: "inset(0 0 -20% 0)", duration: 0.5, ease: "expo.out", stagger: 0.045, immediateRender: false }, s);
+      tl.fromTo(words, { opacity: 1, y: 0 }, { opacity: 0, y: -18, duration: 0.18, ease: "power1.in", stagger: 0.015, immediateRender: false }, e - 0.22);
+      tl.set(el, { opacity: 0 }, e);
+      LINES.push([text, s, e]);
+    }
+    // the clock: one span per time, so seeking backwards always shows the right one
+    const CLK = [];
+    function clock(text, t) {
+      const s = document.createElement("span");
+      s.className = "ck";
+      s.innerHTML = `<b></b>${text}`;
+      document.getElementById("clk").appendChild(s);
+      tl.set(s, { opacity: 0 }, 0);
+      if (CLK.length) tl.set(CLK[CLK.length - 1], { opacity: 0 }, t);
+      tl.fromTo(s, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, t);
+      CLK.push(s);
+    }
+
+    // ---------- build the content ----------
+    const NOTES = [["Week 1", "4.1"], ["Week 2", "5.0"], ["Week 3", "6.2"], ["Week 4", "7.4"], ["Week 5", "6.1"], ["Week 6", "8.9"], ["Week 7", "10.2"], ["Week 8", "11.0"]];
+    const rows = document.getElementById("rows7");
+    const rowEls = NOTES.map(([w, v]) => { const r = document.createElement("div"); r.className = "nrow"; r.innerHTML = `<span data-layout-allow-occlusion>${w}</span><span data-layout-allow-occlusion>${v}</span>`; rows.appendChild(r); return r; });
+    const grid = document.getElementById("grid7");
+    const cell = (txt, cls) => { const c = document.createElement("div"); if (cls) c.className = cls; c.textContent = txt; c.setAttribute("data-layout-allow-occlusion", ""); grid.appendChild(c); return c; };
+    cell("", "gh"); cell("A", "gh"); cell("B", "gh");
+    cell("1", "gh"); cell("Week", ""); const head = cell("", "");
+    const headTxt = document.createElement("span"); headTxt.textContent = "Height (cm)"; head.appendChild(headTxt);
+    const valCells = [];
+    for (let i = 0; i < 8; i++) {
+      cell(String(i + 2), "gh"); cell(NOTES[i][0], "");
+      const c = cell("", ""); const v = document.createElement("span"); v.setAttribute("data-layout-allow-occlusion", ""); v.textContent = NOTES[i][1]; c.appendChild(v); valCells.push(v);
+    }
+
+    // initial state of everything that appears later
+    tl.set([headTxt, ...valCells], { opacity: 0 }, 0);
+    tl.set(["#op0", "#op1", "#op2", "#op3", "#agent", "#chart5", "#lead", "#wa3", "#meet6", "#iv-call", "#bar3", "#k2", "#k4", "#k5", "#said4", "#said5", "#more2", "#cur3", "#cur6", "#cur8"], { opacity: 0 }, 0);
+    ["#pl-look", "#pl-copy", "#pl-click", "#pl-type"].forEach((p) => tl.set(p, { opacity: 0 }, 0));
+    const Z = { "#notes7": 1, "#sheet7": 2, "#mail7": 3, "#chart5": 7, "#lead": 8 };
+    Object.entries(Z).forEach(([s, z]) => tl.set(s, { zIndex: z }, 0));
+    const raise = (s, t, z) => { tl.set(s, { zIndex: z }, t); tl.fromTo(s, { y: 0 }, { y: -6, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.out", immediateRender: false }, t); };
+
+    // ---------- 0.0-1.25 the hook: your sentence, already being typed ----------
+    const TASK = "Copy the week 1 to 8 results from my lab notes into the class sheet, then draft an email to Emma with them.";
+    const hq = document.getElementById("hq");
+    const PRE = 22; // characters already on screen on frame 0, so the first frame is never empty
+    hq.textContent = "";
+    [...TASK].forEach((ch, i) => {
+      const s = document.createElement("span"); s.textContent = ch; hq.appendChild(s);
+      if (i >= PRE) { const at = 0.05 + (i - PRE) * (0.86 / (TASK.length - PRE)); s.style.display = "none"; tl.set(s, { display: "inline" }, at); if (ch !== " ") cue("key", at); }
+    });
+    const CUT = 1.25;
+    cue("hit", CUT);
+    cue("whoosh", CUT - 0.1, { dur: 0.5 });
+    tl.fromTo("#hook .q", { scale: 1, transformOrigin: "0% 50%" }, { scale: 1.04, duration: CUT, ease: "none" }, 0);
+    tl.fromTo("#hook", { opacity: 1 }, { opacity: 0, duration: 0.22, ease: "power2.in", immediateRender: false }, CUT);
+    tl.set("#hook", { display: "none" }, CUT + 0.25);
+    clock("6:02 PM", 0);
+
+    // ---------- 1.25-9.4 the Operator: it does the whole chore ----------
+    shot(0, 520, 600, 1.9, 0);
+    shot(0.001, 430, 560, 1.7, CUT - 0.001, "sine.inOut");
+    tl.fromTo("#w", { filter: "blur(10px)" }, { filter: "blur(0px)", duration: 0.5, ease: "power2.out", immediateRender: true }, CUT - 0.1);
+    shot(CUT, 960, 545, 1.0, 1.0, "expo.out");
+    shot(CUT + 1.0, 940, 548, 1.035, 5.2, "sine.inOut");
+    tl.fromTo("#op0", { opacity: 0, scale: 1.12, x: 40, transformOrigin: "100% 40%" }, { opacity: 1, scale: 1, x: 0, duration: 0.55, ease: "expo.out", immediateRender: false }, CUT + 0.05);
+    tl.fromTo("#lensA", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, CUT - 0.05);
+    tl.fromTo("#lensA", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 3.05);
+    line("Say it once.", 1.5, 3.05);
+
+    const pill7 = (id, t) => ["#pl-look", "#pl-copy", "#pl-click", "#pl-type"].forEach((p) => tl.set(p, { opacity: p === id ? 1 : 0 }, t));
+    const a0 = CUT + 0.2;
+    place("#agent", 560, 640, a0);
+    tl.fromTo("#agent", { opacity: 0 }, { opacity: 1, duration: 0.2 }, a0);
+    pill7("#pl-look", a0);
+    tl.fromTo("#aghalo", { scale: 0.92, opacity: 0.75 }, { scale: 1.08, opacity: 1, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 9 }, a0);
+    raise("#notes7", a0 + 0.1, 4);
+    let ta = glide("#agent", 170, 468, a0 + 0.12, 0.42);
+    pill7("#pl-copy", ta);
+    rowEls.forEach((r, i) => tl.set(r, { backgroundColor: "rgba(0, 120, 215, 0.22)" }, ta + 0.03 + i * 0.035));
+    ta = glide("#agent", 690, 772, ta + 0.32, 0.4);
+    tl.fromTo("#op1", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, ta);
+    tl.set("#op0", { opacity: 0 }, ta + 0.2);
+    raise("#sheet7", ta + 0.05, 5);
+    rowEls.forEach((r) => tl.set(r, { backgroundColor: "rgba(0, 120, 215, 0)" }, ta + 0.2));
+    pill7("#pl-look", ta + 0.05);
+    ta = glide("#agent", 640, 545, ta + 0.1, 0.35) + 0.05;
+    pill7("#pl-click", ta);
+    tl.fromTo("#agring", { scale: 0.4, opacity: 0.9 }, { scale: 1.6, opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, ta);
+    tl.set(head, { boxShadow: "inset 0 0 0 2px #107c41" }, ta);
+    tl.set(headTxt, { opacity: 1 }, ta + 0.15);
+    pill7("#pl-type", ta + 0.25);
+    const cellsAt = ta + 0.25;
+    valCells.forEach((v, i) => { tl.set(v, { opacity: 1 }, cellsAt + i * 0.075); cue("tick", cellsAt + i * 0.075, { n: i }); });
+    window.__cells = [cellsAt, 0.075];
+    const afterSheet = cellsAt + 8 * 0.075;
+    line("It does the busywork.", 3.05, 7.25);
+    tl.fromTo("#op2", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, afterSheet + 0.1);
+    tl.set("#op1", { opacity: 0 }, afterSheet + 0.3);
+    tl.fromTo(["#op0", "#op1", "#op2", "#op3"], { scale: 1 }, { scale: 1.12, transformOrigin: "100% 60%", duration: 0.45, ease: SPRING, immediateRender: false }, afterSheet + 0.1);
+    tl.fromTo(["#op0", "#op1", "#op2", "#op3"], { scale: 1.12 }, { scale: 1, transformOrigin: "100% 60%", duration: 0.5, ease: "power2.inOut", immediateRender: false }, afterSheet + 1.2);
+    raise("#mail7", afterSheet + 0.25, 6);
+    pill7("#pl-look", afterSheet + 0.25);
+    let tm = glide("#agent", 760, 460, afterSheet + 0.3, 0.35) + 0.05;
+    pill7("#pl-click", tm);
+    tl.fromTo("#agring", { scale: 0.4, opacity: 0.9 }, { scale: 1.6, opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, tm);
+    pill7("#pl-type", tm + 0.2);
+    tm = type(document.getElementById("subj7"), "Lab results, weeks 1 to 8", tm + 0.2, 70);
+    tm = glide("#agent", 590, 590, tm, 0.3);
+    tm = type(document.getElementById("mbody7"), "Hi Emma, the week 1 to 8 heights are in the class sheet. Week 5 dipped, so I flagged it.", tm + 0.03, 92);
+    tl.fromTo("#op3", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, tm + 0.15);
+    cue("chime", tm + 0.15);
+    tl.set("#op2", { opacity: 0 }, tm + 0.35);
+    pill7("#pl-look", tm + 0.15);
+    tl.to("#agent", { opacity: 0, duration: 0.25 }, tm + 0.9);
+    window.__opEnd = tm;
+    line("Drafted. You hit send.", 7.25, 9.45);
+    tl.fromTo(["#op0", "#op1", "#op2", "#op3"], { x: 0 }, { x: 90, duration: 0.35, ease: "power2.in", immediateRender: false }, 9.15);
+    tl.to(["#op3"], { opacity: 0, duration: 0.3 }, 9.15);
+
+    // ---------- 9.45-13.4 same email: you add a line, ghost text, Tab ----------
+    shot(9.45, 790, 600, 1.42, 0.85, TRAVEL);
+    tl.set("#more2", { opacity: 1 }, 10.0);
+    tl.set("#caret2", { opacity: 0 }, 0);
+    tl.set("#caretA2", { opacity: 0 }, 0);
+    tl.set("#caretA2", { opacity: 1 }, 10.0);
+    let t2 = type(document.getElementById("typed2"), "Can you double check", 10.25, 17);
+    blink("#caretA2", t2 + 0.05, t2 + 0.8);
+    const ghostAt = t2 + 0.2;
+    tl.fromTo("#ghost2", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.out" }, ghostAt);
+    tl.fromTo("#k2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, immediateRender: false }, ghostAt + 0.3);
+    tl.fromTo("#k2 .key", { y: 0 }, { y: 5, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.in", immediateRender: false }, ghostAt + 0.65);
+    tl.fromTo("#ghost2", { backgroundPosition: "-40% 0" }, { backgroundPosition: "140% 0", duration: 0.4, ease: "power1.inOut", immediateRender: false }, ghostAt + 0.7);
+    tl.set("#caretA2", { display: "none" }, ghostAt + 0.8);
+    tl.set("#caret2", { opacity: 1 }, ghostAt + 0.8);
+    tl.fromTo("#ghost2", { color: "rgba(138,138,138,0.902)" }, { color: "#1f2328", duration: 0.2, ease: "none", immediateRender: false }, ghostAt + 0.8);
+    tl.fromTo("#k2", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, ghostAt + 1.3);
+    window.__tab = ghostAt + 0.65;
+    cue("tab", ghostAt + 0.65);
+    cue("sweep", ghostAt + 0.7, { dur: 0.4 });
+    shot(ghostAt + 0.15, 790, 655, 2.05, 0.7, "expo.out");
+    shot(ghostAt + 0.85, 792, 657, 2.12, 13.4 - ghostAt - 0.85, "sine.inOut");
+    line("It finishes your sentence.", 10.15, 13.4);
+
+    // ---------- 13.4-18.4 the call ends; the notes are already there ----------
+    clock("6:48 PM", 14.05);
+    shot(13.4, 960, 1880, 1.2, 0.75, TRAVEL, 3);
+    tl.set("#cur6", { opacity: 1 }, 13.4);
+    place("#cur6", 1300, 1900, 13.4);
+    let t6 = glide("#cur6", 1040, 2168, 13.85, 0.5) + 0.08;
+    click("#cur6", t6);
+    window.__leave = t6;
+    tl.fromTo("#leave6", { scale: 1 }, { scale: 0.93, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, t6);
+    tl.to("#cur6", { opacity: 0, duration: 0.15 }, t6 + 0.2);
+    cue("flip", t6 + 0.25);
+    tl.fromTo("#call6", { rotationY: 0, transformPerspective: 1800 }, { rotationY: 90, duration: 0.26, ease: "power2.in", immediateRender: false }, t6 + 0.25);
+    tl.set("#call6", { opacity: 0 }, t6 + 0.51);
+    tl.fromTo("#meet6", { opacity: 1, rotationY: -90, transformPerspective: 1800 }, { rotationY: 0, duration: 0.4, ease: SPRING, immediateRender: false }, t6 + 0.51);
+    tl.set("#meet6", { opacity: 0 }, 0);
+    tl.set("#meet6", { opacity: 1 }, t6 + 0.51);
+    shot(t6 + 0.95, 838, 1888, 2.42, 0.95, "expo.out");
+    shot(t6 + 1.9, 841, 1890, 2.5, 18.4 - t6 - 1.9, "sine.inOut");
+    line("No bot joined. Notes anyway.", t6 + 0.6, 18.4);
+
+    // ---------- 18.4-23.0 the message to the group, fixed ----------
+    clock("6:52 PM", 19.1);
+    const DX = -2100, DY = 1300;
+    shot(18.4, -1140, 1860, 1.0, 0.8, TRAVEL, 3);
+    const MESSY = "hey can we pushed the presentation to monday? we still got two slides to fixed before the class sees it.";
+    const messy = document.getElementById("messy3");
+    const words = MESSY.split(" ").map((w, i, a) => { const s = document.createElement("span"); s.className = "w"; s.textContent = w + (i < a.length - 1 ? " " : ""); messy.appendChild(s); return s; });
+    tl.set("#fixed3", { clipPath: "inset(0 100% 0 0)" }, 0);
+    tl.set("#cur3", { opacity: 1 }, 18.4);
+    place("#cur3", 700 + DX, 820 + DY, 18.4);
+    let t3 = glide("#cur3", 222 + DX, 452 + DY, 19.0, 0.4) + 0.08;
+    click("#cur3", t3);
+    words.forEach((w, i) => tl.set(w, { backgroundColor: "rgba(0, 120, 215, 0.24)" }, t3 + 0.04 + i * 0.022));
+    let tg = t3 + 0.04;
+    [[1040, 452], [1040, 505], [560, 558]].forEach(([x, y]) => { tg = glide("#cur3", x + DX, y + DY, tg, 0.15); });
+    const popAt = tg + 0.05;
+    tl.fromTo("#wa3", { opacity: 0, y: 14, clipPath: "inset(0 0 49% 0 round 14px)" }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out", immediateRender: false }, popAt);
+    shot(popAt + 0.05, -1100, 1865, 1.06, 0.7, "expo.out");
+    let t3b = glide("#cur3", -990 + 114, 1590 + 179, popAt + 0.2, 0.35) + 0.08;
+    click("#cur3", t3b);
+    tl.fromTo("#wa3", { clipPath: "inset(0 0 49% 0 round 14px)" }, { clipPath: "inset(0 0 0% 0 round 14px)", duration: 0.35, ease: SPRING, immediateRender: false }, t3b + 0.2);
+    shot(t3b + 0.2, -640, 1890, 1.36, 0.6, "expo.out");
+    let t3c = glide("#cur3", -990 + 93, 1590 + 527, t3b + 0.65, 0.3) + 0.08;
+    click("#cur3", t3c);
+    window.__replace = t3c;
+    tl.fromTo("#wa3", { opacity: 1 }, { opacity: 0, y: 10, duration: 0.2, ease: "power1.in", immediateRender: false }, t3c + 0.12);
+    tl.to("#cur3", { opacity: 0, duration: 0.2 }, t3c + 0.15);
+    shot(t3c + 0.15, -1300, 1830, 1.18, 0.6, "expo.out");
+    words.forEach((w) => tl.set(w, { backgroundColor: "rgba(0, 120, 215, 0)" }, t3c + 0.25));
+    const sweep = t3c + 0.4;
+    window.__sweep = sweep;
+    cue("sweep", sweep, { dur: 0.6 });
+    tl.fromTo("#bar3", { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, sweep);
+    tl.fromTo("#bar3", { x: -20 }, { x: 850, duration: 0.6, ease: "power2.inOut", immediateRender: false }, sweep);
+    tl.fromTo("#messy3", { clipPath: "inset(0 0 0 0%)" }, { clipPath: "inset(0 0 0 100%)", duration: 0.6, ease: "power2.inOut", immediateRender: false }, sweep);
+    tl.fromTo("#fixed3", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power2.inOut", immediateRender: false }, sweep);
+    tl.to("#bar3", { opacity: 0, duration: 0.15 }, sweep + 0.58);
+    line("Typos gone. Tone right.", 19.2, 23.0);
+
+    // ---------- 23.0-27.2 talk to the group chat ----------
+    clock("6:53 PM", 23.65);
+    shot(23.0, -1190, 661, 1.12, 0.75, TRAVEL, 3);
+    tl.set("#out4", { clipPath: "inset(0 100% 0 0)" }, 0);
+    tl.set("#caret4", { opacity: 0 }, 0);
+    tl.fromTo("#k4", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.2, immediateRender: false }, 23.45);
+    tl.fromTo("#k4 .key", { y: 0 }, { y: 5, duration: 0.1, ease: "power1.in", immediateRender: false }, 23.7);
+    tl.fromTo("#dict4", { scaleY: 0.3, opacity: 0, transformOrigin: "100% 50%" }, { scaleY: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 23.75);
+    tl.fromTo("#said4", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 23.95);
+    const sEnd = type(document.getElementById("speech4"), "um tell everyone the slides are uh done and check the shared folder", 24.05, 36);
+    tl.fromTo("#k4 .key", { y: 5 }, { y: 0, duration: 0.1, ease: "power1.out", immediateRender: false }, sEnd + 0.1);
+    tl.fromTo("#dict4", { opacity: 1, scaleY: 1 }, { opacity: 0, scaleY: 0.3, duration: 0.2, ease: "power1.in", immediateRender: false }, sEnd + 0.05);
+    tl.fromTo(["#said4", "#k4"], { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, sEnd + 0.25);
+    shot(sEnd + 0.1, -1260, 760, 1.25, 0.7, "expo.out");
+    tl.fromTo("#ph4", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, sEnd + 0.3);
+    tl.fromTo("#out4", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: SPRING, immediateRender: false }, sEnd + 0.32);
+    window.__land4 = sEnd + 0.32;
+    cue("mic", 23.75);
+    cue("land", sEnd + 0.32);
+    tl.set("#caret4", { opacity: 1 }, sEnd + 0.72);
+    blink("#caret4", sEnd + 0.72, 27.1);
+    line("Talk. It types clean.", 23.5, 27.2);
+
+    // ---------- 27.2-31.8 back to tonight's numbers, now a chart: circle it, ask ----------
+    clock("7:10 PM", 27.9);
+    tl.set("#chart5", { opacity: 1 }, 26.0);
+    shot(27.2, 900, 600, 1.0, 0.8, TRAVEL, 3);
+    tl.fromTo("#k5", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.2, immediateRender: false }, 27.9);
+    tl.fromTo("#k5 .key", { y: 0 }, { y: 5, duration: 0.1, ease: "power1.in", immediateRender: false }, 28.15);
+    shot(28.1, 930, 625, 1.15, 1.0, "expo.out");
+    tl.fromTo("#lead", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, 28.25);
+    draw("#lead-ring", 28.3, 0.5);
+    tl.fromTo("#lead", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 28.85);
+    draw("#ink", 28.95, 0.8);
+    draw("#ink-glow", 28.95, 0.8);
+    window.__ink = 28.95;
+    cue("ink", 28.95, { dur: 0.8 });
+    cue("glow", 29.6);
+    tl.fromTo("#said5", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 29.25);
+    tl.fromTo("#lens5", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 29.6);
+    tl.fromTo("#lens5", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 31.55);
+    tl.fromTo(["#k5", "#said5"], { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 31.45);
+    shot(29.3, 932, 622, 1.17, 2.5, "sine.inOut");
+    line("Ask about anything on screen.", 27.85, 31.75);
+
+    // ---------- 31.8-36.4 next morning: practice ----------
+    clock("NEXT MORNING, 9:00 AM", 32.1);
+    shot(31.8, 3400, 760, 1.2, 0.55, TRAVEL, 2);
+    tl.set("#cur8", { opacity: 1 }, 31.8);
+    place("#cur8", 3420, 800, 31.8);
+    shot(32.35, 3620, 880, 1.55, 0.6, "expo.out");
+    let t8 = glide("#cur8", 3710, 1027, 32.45, 0.5) + 0.1;
+    click("#cur8", t8);
+    window.__join = t8;
+    cue("room", t8 + 0.35);
+    tl.to("#cur8", { opacity: 0, duration: 0.15 }, t8 + 0.2);
+    tl.fromTo("#iv-setup", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, t8 + 0.2);
+    tl.fromTo("#iv-call", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out", immediateRender: false }, t8 + 0.35);
+    shot(t8 + 0.3, 3260, 640, 1.0, 0.6, "expo.out");
+    shot(t8 + 1.0, 3262, 905, 1.92, 0.9, "expo.inOut");
+    shot(t8 + 1.9, 3262, 908, 1.98, 36.4 - t8 - 1.9, "sine.inOut");
+    line("Practice the hard part.", 32.05, 36.4);
+
+    // ---------- 36.4-39.0 the whole evening, then it all goes home to the edge ----------
+    tl.to("#clock", { opacity: 0, duration: 0.25 }, 33.9);
+    tl.set("#iv-setup", { opacity: 0 }, 36.4);
+    shot(36.55, 900, 1250, 0.5, 1.0, TRAVEL, 2);
+    line("One AI. Your whole desktop.", 36.45, 39.0, 2);
+    cue("rise", 37.65, { dur: 1.3 });
+    cue("hit", 38.95);
+    const EDGE = [900 + (1890 - 960) / 0.5, 1250]; // world point under the right-edge lens at zoom 0.5
+    const FLY = ["#chat4", "#notes7", "#sheet7", "#mail7", "#chart5", "#meet6", "#iv-call"].map((s) => [s, document.querySelector(s)]);
+    const docWin = document.querySelector("#w > .win[style*='-1940px']");
+    FLY.splice(1, 0, ["doc", docWin]);
+    FLY.forEach(([, el], i) => {
+      const r = { l: parseFloat(el.style.left), t: parseFloat(el.style.top), w: parseFloat(el.style.width), h: parseFloat(el.style.height) };
+      const dx = EDGE[0] - (r.l + r.w / 2), dy = EDGE[1] - (r.t + r.h / 2);
+      tl.to(el, { x: dx, y: dy, scale: 0.05, opacity: 0.0, duration: 0.55, ease: "power3.in" }, 37.95 + i * 0.045);
+    });
+    tl.fromTo("#lensE", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 36.9);
+    tl.fromTo("#lensE", { scaleY: 1, transformOrigin: "100% 50%" }, { scaleY: 1.25, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 38.55);
+    tl.fromTo("#lensE", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 38.85);
+
+    window.__lines = LINES;
+    window.__cues = CUES;
+    window.__timelines["film"] = main;
+  </script>
+</template>
