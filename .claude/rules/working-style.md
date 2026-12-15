@@ -29,6 +29,7 @@ Carried from `CLAUDE.md` (Working style) and the user's global instructions.
 - The user runs PowerShell only: every command handed over uses PowerShell syntax.
 - Never use the em dash character anywhere: UI copy, code, comments, docs, replies.
 - Plain human phrasing, not AI-sounding wording. Explain plans with examples and user data flow.
+- Ask for approval in direct, short English: a numbered list of what will change, then one yes/no question.
 - Never ship the default OS scrollbar; portal into `.db-app`, never `document.body` (CLAUDE.md).
   CLAUDE.md names a `.db-app *::-webkit-scrollbar` rule in `dashboard.css`, but no such rule
   exists in `src/` as of 2026-11-23 (see IN-FLIGHT-AUDIT.md).

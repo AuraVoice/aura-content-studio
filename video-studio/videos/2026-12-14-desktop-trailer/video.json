@@ -1,0 +1,118 @@
+{
+  "slug": "2026-12-14-desktop-trailer",
+  "title": "Aura Desktop: 70s trailer",
+  "status": "rendered",
+  "created": "2026-12-14",
+  "campaign": "70 s launch trailer for Aura Desktop on X and LinkedIn, 1920x1080, ad-kit song (license unverified): six unpriced paid apps collapse into Aura's real right-edge lens, then Desktop Operator first, autocomplete, Writing Assist, dictation, circle to ask, no-bot meeting notes, mock interviews. Real Aura components screenshotted or recorded frame by frame from a local build; ghost text, circle ink and Operator presence rebuilt in HTML (owner exception, 2026-12-14). Dark studio ground (owner brief).",
+  "app": {
+    "name": "Aura Desktop (Windows and Mac)",
+    "version": "Aura-Desktop source as of 2026-12-14 (local Vite build, demo data)",
+    "device": "headless Chromium via Playwright, harness Aura-Desktop/.context/4-scratchpad/promo-shots (gitignored)"
+  },
+  "duration_s": 63.6,
+  "formats": {
+    "landscape": {
+      "root": "index.html",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "landscape-1920x1080.mp4"
+    }
+  },
+  "voice": {
+    "status": "not in this cut (owner: video first, audio later)",
+    "provider": "Fish Audio",
+    "preferred_sample": "assets/voice/samples/energetic-male.mp3 (802e3bc2b27e49c2995d23ef70e6ac89), owner liked it 2026-12-14",
+    "recipe": "none in this cut"
+  },
+  "music": {
+    "file": "assets/music/bed.mp3",
+    "source": "song_570.mp3 from the Aura ad kit (same as 2026-11-21-play-store-launch), excerpt 110.62-174.22 s cut by recipes/music.py so its lift meets the Operator drop at 5.53 s",
+    "license": "UNVERIFIED: confirm the track's license allows ads before publishing",
+    "committed": false
+  },
+  "deliverables": {
+    "landscape": "renders/landscape-1920x1080.mp4"
+  },
+  "pixel_edits": [
+    {
+      "what": "Real components screenshotted with demo data: Writing Assist popover, Desktop task card (4 states), Meetings page, mock interview setup and room",
+      "where": "capture/components/*.png -> assets/screens/ (recipes/prepare.py copies unchanged)",
+      "why": "real pixels from the local build; rewrite result and task status are mocked IPC"
+    },
+    {
+      "what": "Real call lens (NotchBar edge right with CallFog) and real dictation pill (DictationHud, listening) recorded frame by frame; levels from a voice clip's loudness",
+      "where": "capture/live/lens.mp4, dict.mp4 -> assets/live/ (harness shoot_live.py, Playwright fake clock)",
+      "why": "owner 2026-12-14: the HTML redraws looked wrong; real components"
+    },
+    {
+      "what": "Lens shown 1.2x and dictation pill 3x real size; the pill opens and closes with a 0.3 s vertical scale (film transition)",
+      "where": "film.html #lens1 #lens5 #dict4",
+      "why": "readable at feed size"
+    },
+    {
+      "what": "Ghost text, circle ink and lead-in pill, Operator halo/pill/click ring rebuilt in HTML from source values",
+      "where": "compositions/film.html",
+      "why": "owner exception 2026-12-14; they draw over other apps"
+    },
+    {
+      "what": "Buttons in staged windows rounded (Send pill, keycaps 20 px radius)",
+      "where": "film.html .sendb .key",
+      "why": "owner 2026-12-14"
+    },
+    {
+      "what": "Writing Assist popover drawn 760 px wide (about 1.65x real); its bottom held back until Fix grammar is clicked",
+      "where": "film.html beat 3 #wa3",
+      "why": "the screenshot is the after-click state"
+    },
+    {
+      "what": "Teal sweep bars over accepted ghost text and over the corrected paragraph",
+      "where": "film.html beats 2-3",
+      "why": "film effect; the app types the text in place"
+    },
+    {
+      "what": "Operator cursor 1.6x and Desktop task card about 1.7x real size, pushed a further 1.3x (about 2.2x), held about 1.3 s, at the second verified milestone; actions staged in generic windows",
+      "where": "film.html beat 7",
+      "why": "readability; the windows stand in for the user's apps"
+    },
+    {
+      "what": "Meeting notes re-timed to under 1 s after Leave",
+      "where": "film.html beat 6",
+      "why": "synthesis takes minutes in the app"
+    },
+    {
+      "what": "Camera punches 1.06x to 2.0x (1.06x Operator stage drift, 1.35x mail, 1.1x popover, 1.15x chat, 1.35x chart, 2.0x Meetings, 1.7x interview setup, 1.4x then 1.9x interview follow-up caption)",
+      "where": "film.html beats 2-8",
+      "why": "readable at feed size"
+    },
+    {
+      "what": "Keycaps, 'you said' chips, typed task box",
+      "where": "film.html .key .said #prompt7",
+      "why": "film captions; the app draws no key hints"
+    },
+    {
+      "what": "Generic unbranded third-party windows, demo names",
+      "where": "film.html .win",
+      "why": "no brand, no real person"
+    },
+    {
+      "what": "Six generic unpriced '/month' tiles collapsing into the lens",
+      "where": "film.html beat 1",
+      "why": "film graphic; owner chose no prices"
+    },
+    {
+      "what": "Whole film re-timed 1.085x faster; Operator typing about 1.7x faster, cells every 0.09 s",
+      "where": "film.html SPEED and beat 7",
+      "why": "owner 2026-12-14: a bit faster"
+    }
+  ],
+  "open_items": [
+    "Autocomplete and Writing Assist are Windows only (Aura-Desktop/src/lib/settingsMap.ts:68-69) while the end card shows Windows and macOS badges; owner chose no tag (2026-12-14); end card macOS badge is per the owner's brief, overriding src/lib/product.ts:18-19",
+    "Mac download on auravoiceapp.com/desktop shows only when the latest release has a DMG (Aura-Web/src/app/desktop/page.tsx:36-43); confirm before posting",
+    "Mock interviews carry a Beta badge in the app (Interview page), like Writing Assist",
+    "Writing Assist is beta (settingsMap.ts:69)",
+    "Circle to ask answers by voice; the film shows no answer text",
+    "music license UNVERIFIED (ad-kit song_570): do not publish until confirmed"
+  ]
+}

@@ -123,3 +123,9 @@ Problem: The first scriptgen build let an untrusted build agent get past the cla
 Issue: The gate's "stop" depended on the agent obeying a prompt, and the agent reads untrusted web pages. A non-deterministic judge that can be re-run is a retry-until-pass loop.
 Solution: One judgement per sample, ever (gate.json; refuse_rerun), and explain run refuses to build unless the ledger row passed, script.md still matches the passed sha, and on the first build the episode line texts are script.md word for word (tools/scriptgen/gate.py build_blocked). Pod create also looks a pod up by name before any retry after a 5xx or lost reply.
 Justification: A gate is only a gate if the code downstream checks the artifact it passed. Bind the build to the gated file's hash and its words, not to the agent's instructions.
+
+2026-12-14 | video-studio: camera zooms landed in different places depending on which frame was rendered
+Problem: in the 70 s desktop trailer, stills at 8.5 s and 11 s (and 26 s vs 27.5 s, 51.5 s vs 52.8 s) showed the same held camera framed differently.
+Issue: the camera punches were plain gsap `tl.to(..., { scale, transformOrigin })`. A `to` tween reads its start values when it first renders, so `snapshot --at` and the renderer, which seek to arbitrary times, could initialise it from different states.
+Solution: every camera move is a `fromTo` with explicit from values tracked in script (`camStart` sets scale 1 at the beat start, `cam()` remembers the last scale and origin), with `immediateRender: false`.
+Justification: after the change, every re-seeked still matched and the render matched the stills. Same rule as the existing note in docs/scene-authoring.md about stacked fromTo tweens, now applied to transformOrigin too.

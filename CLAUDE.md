@@ -8,6 +8,7 @@
 - End a task with a brief status update: what changed, what was left untouched, what needs the user's attention next.
 - Log in [`lessons-learnt.txt`](./lessons-learnt.txt) at the repo root ONLY when a real problem was overcome: a bug, a silent failure, a non-obvious constraint that broke (or would have broken) something, or a review finding - with problem, issue, solution, justification, date. Do NOT log routine feature work, additive changes, or design decisions that shipped without a problem being solved; a task producing working code is not a lesson. If nothing failed or surprised you, add nothing.
 - when explaining a plan: potray in examples and user data flow rather than lengthy text.
+- Ask for approval in direct, short English: a numbered list of what will change, then one yes/no question.
 - NEVER Push code to github without me explicitly saying, this doesn't include a plan where you propose to push commits to git. Always advice me to push. 
 
 ## Skill routing
